@@ -1,0 +1,29 @@
+import '../domain/scent.dart';
+
+class CatalogPerfume {
+  const CatalogPerfume({
+    required this.id,
+    required this.name,
+    required this.brand,
+    this.gender,
+    required this.brandGroup,
+    required this.ratingCount,
+    required this.popularityScore,
+    required this.isPopular,
+    required this.accords,
+    required this.notes,
+  });
+
+  final int id;
+  final String name;
+  final String brand;
+  final String? gender;
+  final BrandGroup brandGroup;
+  final int ratingCount;
+  final double popularityScore;
+  final bool isPopular;
+  final List<AccordWeight> accords;
+  final Map<NoteLayer, List<String>> notes;
+
+  List<String> get accordNames => [for (final a in accords) a.accord];
+}

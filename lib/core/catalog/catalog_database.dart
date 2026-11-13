@@ -4,6 +4,7 @@ part 'catalog_database.g.dart';
 
 const kCatalogVersion = 1;
 
+@DataClassName('CatalogPerfumeRow')
 @TableIndex(name: 'idx_catalog_search', columns: {#searchKey})
 class CatalogPerfumes extends Table {
   IntColumn get id => integer().autoIncrement()();

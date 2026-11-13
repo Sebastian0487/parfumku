@@ -4,7 +4,7 @@ part of 'catalog_database.dart';
 
 // ignore_for_file: type=lint
 class $CatalogPerfumesTable extends CatalogPerfumes
-    with TableInfo<$CatalogPerfumesTable, CatalogPerfume> {
+    with TableInfo<$CatalogPerfumesTable, CatalogPerfumeRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -179,7 +179,7 @@ class $CatalogPerfumesTable extends CatalogPerfumes
   static const String $name = 'catalog_perfumes';
   @override
   VerificationContext validateIntegrity(
-    Insertable<CatalogPerfume> instance, {
+    Insertable<CatalogPerfumeRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -282,9 +282,9 @@ class $CatalogPerfumesTable extends CatalogPerfumes
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  CatalogPerfume map(Map<String, dynamic> data, {String? tablePrefix}) {
+  CatalogPerfumeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return CatalogPerfume(
+    return CatalogPerfumeRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -346,7 +346,8 @@ class $CatalogPerfumesTable extends CatalogPerfumes
   }
 }
 
-class CatalogPerfume extends DataClass implements Insertable<CatalogPerfume> {
+class CatalogPerfumeRow extends DataClass
+    implements Insertable<CatalogPerfumeRow> {
   final int id;
   final String name;
   final String brand;
@@ -360,7 +361,7 @@ class CatalogPerfume extends DataClass implements Insertable<CatalogPerfume> {
   final bool isPopular;
   final double popularityScore;
   final String searchKey;
-  const CatalogPerfume({
+  const CatalogPerfumeRow({
     required this.id,
     required this.name,
     required this.brand,
@@ -426,12 +427,12 @@ class CatalogPerfume extends DataClass implements Insertable<CatalogPerfume> {
     );
   }
 
-  factory CatalogPerfume.fromJson(
+  factory CatalogPerfumeRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return CatalogPerfume(
+    return CatalogPerfumeRow(
       id: serializer.fromJson<int>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       brand: serializer.fromJson<String>(json['brand']),
@@ -467,7 +468,7 @@ class CatalogPerfume extends DataClass implements Insertable<CatalogPerfume> {
     };
   }
 
-  CatalogPerfume copyWith({
+  CatalogPerfumeRow copyWith({
     int? id,
     String? name,
     String? brand,
@@ -481,7 +482,7 @@ class CatalogPerfume extends DataClass implements Insertable<CatalogPerfume> {
     bool? isPopular,
     double? popularityScore,
     String? searchKey,
-  }) => CatalogPerfume(
+  }) => CatalogPerfumeRow(
     id: id ?? this.id,
     name: name ?? this.name,
     brand: brand ?? this.brand,
@@ -496,8 +497,8 @@ class CatalogPerfume extends DataClass implements Insertable<CatalogPerfume> {
     popularityScore: popularityScore ?? this.popularityScore,
     searchKey: searchKey ?? this.searchKey,
   );
-  CatalogPerfume copyWithCompanion(CatalogPerfumesCompanion data) {
-    return CatalogPerfume(
+  CatalogPerfumeRow copyWithCompanion(CatalogPerfumesCompanion data) {
+    return CatalogPerfumeRow(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       brand: data.brand.present ? data.brand.value : this.brand,
@@ -524,7 +525,7 @@ class CatalogPerfume extends DataClass implements Insertable<CatalogPerfume> {
 
   @override
   String toString() {
-    return (StringBuffer('CatalogPerfume(')
+    return (StringBuffer('CatalogPerfumeRow(')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('brand: $brand, ')
@@ -561,7 +562,7 @@ class CatalogPerfume extends DataClass implements Insertable<CatalogPerfume> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is CatalogPerfume &&
+      (other is CatalogPerfumeRow &&
           other.id == this.id &&
           other.name == this.name &&
           other.brand == this.brand &&
@@ -577,7 +578,7 @@ class CatalogPerfume extends DataClass implements Insertable<CatalogPerfume> {
           other.searchKey == this.searchKey);
 }
 
-class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfume> {
+class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
   final Value<int> id;
   final Value<String> name;
   final Value<String> brand;
@@ -624,7 +625,7 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfume> {
        brand = Value(brand),
        brandGroup = Value(brandGroup),
        searchKey = Value(searchKey);
-  static Insertable<CatalogPerfume> custom({
+  static Insertable<CatalogPerfumeRow> custom({
     Expression<int>? id,
     Expression<String>? name,
     Expression<String>? brand,
@@ -1566,7 +1567,7 @@ final class $$CatalogPerfumesTableReferences
         BaseReferences<
           _$CatalogDatabase,
           $CatalogPerfumesTable,
-          CatalogPerfume
+          CatalogPerfumeRow
         > {
   $$CatalogPerfumesTableReferences(
     super.$_db,
@@ -1924,14 +1925,14 @@ class $$CatalogPerfumesTableTableManager
         RootTableManager<
           _$CatalogDatabase,
           $CatalogPerfumesTable,
-          CatalogPerfume,
+          CatalogPerfumeRow,
           $$CatalogPerfumesTableFilterComposer,
           $$CatalogPerfumesTableOrderingComposer,
           $$CatalogPerfumesTableAnnotationComposer,
           $$CatalogPerfumesTableCreateCompanionBuilder,
           $$CatalogPerfumesTableUpdateCompanionBuilder,
-          (CatalogPerfume, $$CatalogPerfumesTableReferences),
-          CatalogPerfume,
+          (CatalogPerfumeRow, $$CatalogPerfumesTableReferences),
+          CatalogPerfumeRow,
           PrefetchHooks Function({
             bool catalogAccordsRefs,
             bool catalogNotesRefs,
@@ -2013,7 +2014,7 @@ class $$CatalogPerfumesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$CatalogPerfumesTable, CatalogPerfume>(table),
+                  e.readTable<$CatalogPerfumesTable, CatalogPerfumeRow>(table),
                   $$CatalogPerfumesTableReferences(db, table, e),
                 ),
               )
@@ -2031,7 +2032,7 @@ class $$CatalogPerfumesTableTableManager
                     return [
                       if (catalogAccordsRefs)
                         await $_getPrefetchedDataByColumns<
-                          CatalogPerfume,
+                          CatalogPerfumeRow,
                           $CatalogPerfumesTable,
                           CatalogAccord,
                           $CatalogAccordsTable
@@ -2051,7 +2052,7 @@ class $$CatalogPerfumesTableTableManager
                         ),
                       if (catalogNotesRefs)
                         await $_getPrefetchedDataByColumns<
-                          CatalogPerfume,
+                          CatalogPerfumeRow,
                           $CatalogPerfumesTable,
                           CatalogNote,
                           $CatalogNotesTable
@@ -2081,14 +2082,14 @@ typedef $$CatalogPerfumesTableProcessedTableManager =
     ProcessedTableManager<
       _$CatalogDatabase,
       $CatalogPerfumesTable,
-      CatalogPerfume,
+      CatalogPerfumeRow,
       $$CatalogPerfumesTableFilterComposer,
       $$CatalogPerfumesTableOrderingComposer,
       $$CatalogPerfumesTableAnnotationComposer,
       $$CatalogPerfumesTableCreateCompanionBuilder,
       $$CatalogPerfumesTableUpdateCompanionBuilder,
-      (CatalogPerfume, $$CatalogPerfumesTableReferences),
-      CatalogPerfume,
+      (CatalogPerfumeRow, $$CatalogPerfumesTableReferences),
+      CatalogPerfumeRow,
       PrefetchHooks Function({bool catalogAccordsRefs, bool catalogNotesRefs})
     >;
 typedef $$CatalogAccordsTableCreateCompanionBuilder =
