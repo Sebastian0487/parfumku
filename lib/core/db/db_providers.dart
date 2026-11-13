@@ -6,6 +6,7 @@ import '../../features/collection/data/collection_repository.dart';
 import '../../features/collection/domain/collection_models.dart';
 import '../../features/settings/data/settings_repository.dart';
 import '../../features/usage/data/usage_repository.dart';
+import '../../features/today/data/occasion_repository.dart';
 import '../catalog/catalog_database.dart';
 import '../catalog/catalog_loader.dart';
 import '../catalog/catalog_repository.dart';
@@ -48,4 +49,8 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
 
 final bottleSnapshotsProvider = StreamProvider<List<BottleSnapshot>>(
   (ref) => ref.watch(collectionRepositoryProvider).watchBottleSnapshots(),
+);
+
+final occasionRepositoryProvider = Provider<OccasionRepository>(
+  (ref) => OccasionRepository(ref.watch(appDatabaseProvider)),
 );

@@ -448,6 +448,228 @@ class PerfumesCompanion extends UpdateCompanion<PerfumeRow> {
   }
 }
 
+class $PerfumeOccasionsTable extends PerfumeOccasions
+    with TableInfo<$PerfumeOccasionsTable, PerfumeOccasionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PerfumeOccasionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _perfumeIdMeta = const VerificationMeta(
+    'perfumeId',
+  );
+  @override
+  late final GeneratedColumn<int> perfumeId = GeneratedColumn<int>(
+    'perfume_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES perfumes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _occasionMeta = const VerificationMeta(
+    'occasion',
+  );
+  @override
+  late final GeneratedColumn<String> occasion = GeneratedColumn<String>(
+    'occasion',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [perfumeId, occasion];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'perfume_occasions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PerfumeOccasionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('perfume_id')) {
+      context.handle(
+        _perfumeIdMeta,
+        perfumeId.isAcceptableOrUnknown(data['perfume_id']!, _perfumeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_perfumeIdMeta);
+    }
+    if (data.containsKey('occasion')) {
+      context.handle(
+        _occasionMeta,
+        occasion.isAcceptableOrUnknown(data['occasion']!, _occasionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_occasionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {perfumeId, occasion};
+  @override
+  PerfumeOccasionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PerfumeOccasionRow(
+      perfumeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}perfume_id'],
+      )!,
+      occasion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}occasion'],
+      )!,
+    );
+  }
+
+  @override
+  $PerfumeOccasionsTable createAlias(String alias) {
+    return $PerfumeOccasionsTable(attachedDatabase, alias);
+  }
+}
+
+class PerfumeOccasionRow extends DataClass
+    implements Insertable<PerfumeOccasionRow> {
+  final int perfumeId;
+  final String occasion;
+  const PerfumeOccasionRow({required this.perfumeId, required this.occasion});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['perfume_id'] = Variable<int>(perfumeId);
+    map['occasion'] = Variable<String>(occasion);
+    return map;
+  }
+
+  PerfumeOccasionsCompanion toCompanion(bool nullToAbsent) {
+    return PerfumeOccasionsCompanion(
+      perfumeId: Value(perfumeId),
+      occasion: Value(occasion),
+    );
+  }
+
+  factory PerfumeOccasionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PerfumeOccasionRow(
+      perfumeId: serializer.fromJson<int>(json['perfumeId']),
+      occasion: serializer.fromJson<String>(json['occasion']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'perfumeId': serializer.toJson<int>(perfumeId),
+      'occasion': serializer.toJson<String>(occasion),
+    };
+  }
+
+  PerfumeOccasionRow copyWith({int? perfumeId, String? occasion}) =>
+      PerfumeOccasionRow(
+        perfumeId: perfumeId ?? this.perfumeId,
+        occasion: occasion ?? this.occasion,
+      );
+  PerfumeOccasionRow copyWithCompanion(PerfumeOccasionsCompanion data) {
+    return PerfumeOccasionRow(
+      perfumeId: data.perfumeId.present ? data.perfumeId.value : this.perfumeId,
+      occasion: data.occasion.present ? data.occasion.value : this.occasion,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PerfumeOccasionRow(')
+          ..write('perfumeId: $perfumeId, ')
+          ..write('occasion: $occasion')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(perfumeId, occasion);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PerfumeOccasionRow &&
+          other.perfumeId == this.perfumeId &&
+          other.occasion == this.occasion);
+}
+
+class PerfumeOccasionsCompanion extends UpdateCompanion<PerfumeOccasionRow> {
+  final Value<int> perfumeId;
+  final Value<String> occasion;
+  final Value<int> rowid;
+  const PerfumeOccasionsCompanion({
+    this.perfumeId = const Value.absent(),
+    this.occasion = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PerfumeOccasionsCompanion.insert({
+    required int perfumeId,
+    required String occasion,
+    this.rowid = const Value.absent(),
+  }) : perfumeId = Value(perfumeId),
+       occasion = Value(occasion);
+  static Insertable<PerfumeOccasionRow> custom({
+    Expression<int>? perfumeId,
+    Expression<String>? occasion,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (perfumeId != null) 'perfume_id': perfumeId,
+      if (occasion != null) 'occasion': occasion,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PerfumeOccasionsCompanion copyWith({
+    Value<int>? perfumeId,
+    Value<String>? occasion,
+    Value<int>? rowid,
+  }) {
+    return PerfumeOccasionsCompanion(
+      perfumeId: perfumeId ?? this.perfumeId,
+      occasion: occasion ?? this.occasion,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (perfumeId.present) {
+      map['perfume_id'] = Variable<int>(perfumeId.value);
+    }
+    if (occasion.present) {
+      map['occasion'] = Variable<String>(occasion.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PerfumeOccasionsCompanion(')
+          ..write('perfumeId: $perfumeId, ')
+          ..write('occasion: $occasion, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $PerfumeAccordsTable extends PerfumeAccords
     with TableInfo<$PerfumeAccordsTable, PerfumeAccordRow> {
   @override
@@ -2954,6 +3176,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $PerfumesTable perfumes = $PerfumesTable(this);
+  late final $PerfumeOccasionsTable perfumeOccasions = $PerfumeOccasionsTable(
+    this,
+  );
   late final $PerfumeAccordsTable perfumeAccords = $PerfumeAccordsTable(this);
   late final $PerfumeNotesTable perfumeNotes = $PerfumeNotesTable(this);
   late final $BottlesTable bottles = $BottlesTable(this);
@@ -2967,6 +3192,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     perfumes,
+    perfumeOccasions,
     perfumeAccords,
     perfumeNotes,
     bottles,
@@ -2977,6 +3203,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'perfumes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('perfume_occasions', kind: UpdateKind.delete)],
+    ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
         'perfumes',
@@ -3046,6 +3279,26 @@ typedef $$PerfumesTableUpdateCompanionBuilder =
 final class $$PerfumesTableReferences
     extends BaseReferences<_$AppDatabase, $PerfumesTable, PerfumeRow> {
   $$PerfumesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$PerfumeOccasionsTable, List<PerfumeOccasionRow>>
+  _perfumeOccasionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.perfumeOccasions,
+    aliasName: 'perfumes__id__perfume_occasions__perfume_id',
+  );
+
+  $$PerfumeOccasionsTableProcessedTableManager get perfumeOccasionsRefs {
+    final manager = $$PerfumeOccasionsTableTableManager(
+      $_db,
+      $_db.perfumeOccasions,
+    ).filter((f) => f.perfumeId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _perfumeOccasionsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 
   static MultiTypedResultKey<$PerfumeAccordsTable, List<PerfumeAccordRow>>
   _perfumeAccordsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
@@ -3146,6 +3399,31 @@ class $$PerfumesTableFilterComposer
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
+
+  Expression<bool> perfumeOccasionsRefs(
+    Expression<bool> Function($$PerfumeOccasionsTableFilterComposer f) f,
+  ) {
+    final $$PerfumeOccasionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.perfumeOccasions,
+      getReferencedColumn: (t) => t.perfumeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PerfumeOccasionsTableFilterComposer(
+            $db: $db,
+            $table: $db.perfumeOccasions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 
   Expression<bool> perfumeAccordsRefs(
     Expression<bool> Function($$PerfumeAccordsTableFilterComposer f) f,
@@ -3300,6 +3578,31 @@ class $$PerfumesTableAnnotationComposer
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
+  Expression<T> perfumeOccasionsRefs<T extends Object>(
+    Expression<T> Function($$PerfumeOccasionsTableAnnotationComposer a) f,
+  ) {
+    final $$PerfumeOccasionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.perfumeOccasions,
+      getReferencedColumn: (t) => t.perfumeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PerfumeOccasionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.perfumeOccasions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<T> perfumeAccordsRefs<T extends Object>(
     Expression<T> Function($$PerfumeAccordsTableAnnotationComposer a) f,
   ) {
@@ -3390,6 +3693,7 @@ class $$PerfumesTableTableManager
           (PerfumeRow, $$PerfumesTableReferences),
           PerfumeRow,
           PrefetchHooks Function({
+            bool perfumeOccasionsRefs,
             bool perfumeAccordsRefs,
             bool perfumeNotesRefs,
             bool bottlesRefs,
@@ -3452,6 +3756,7 @@ class $$PerfumesTableTableManager
               .toList(),
           prefetchHooksCallback:
               ({
+                perfumeOccasionsRefs = false,
                 perfumeAccordsRefs = false,
                 perfumeNotesRefs = false,
                 bottlesRefs = false,
@@ -3459,6 +3764,7 @@ class $$PerfumesTableTableManager
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
+                    if (perfumeOccasionsRefs) db.perfumeOccasions,
                     if (perfumeAccordsRefs) db.perfumeAccords,
                     if (perfumeNotesRefs) db.perfumeNotes,
                     if (bottlesRefs) db.bottles,
@@ -3466,6 +3772,26 @@ class $$PerfumesTableTableManager
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
                     return [
+                      if (perfumeOccasionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PerfumeRow,
+                          $PerfumesTable,
+                          PerfumeOccasionRow,
+                          $PerfumeOccasionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PerfumesTableReferences
+                              ._perfumeOccasionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PerfumesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).perfumeOccasionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'perfume_id',
+                          typedResults: items,
+                        ),
                       if (perfumeAccordsRefs)
                         await $_getPrefetchedDataByColumns<
                           PerfumeRow,
@@ -3547,10 +3873,286 @@ typedef $$PerfumesTableProcessedTableManager =
       (PerfumeRow, $$PerfumesTableReferences),
       PerfumeRow,
       PrefetchHooks Function({
+        bool perfumeOccasionsRefs,
         bool perfumeAccordsRefs,
         bool perfumeNotesRefs,
         bool bottlesRefs,
       })
+    >;
+typedef $$PerfumeOccasionsTableCreateCompanionBuilder =
+    PerfumeOccasionsCompanion Function({
+      required int perfumeId,
+      required String occasion,
+      Value<int> rowid,
+    });
+typedef $$PerfumeOccasionsTableUpdateCompanionBuilder =
+    PerfumeOccasionsCompanion Function({
+      Value<int> perfumeId,
+      Value<String> occasion,
+      Value<int> rowid,
+    });
+
+final class $$PerfumeOccasionsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $PerfumeOccasionsTable,
+          PerfumeOccasionRow
+        > {
+  $$PerfumeOccasionsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $PerfumesTable _perfumeIdTable(_$AppDatabase db) =>
+      db.perfumes.createAlias('perfume_occasions__perfume_id__perfumes__id');
+
+  $$PerfumesTableProcessedTableManager get perfumeId {
+    final $_column = $_itemColumn<int>('perfume_id')!;
+
+    final manager = $$PerfumesTableTableManager(
+      $_db,
+      $_db.perfumes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_perfumeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PerfumeOccasionsTableFilterComposer
+    extends Composer<_$AppDatabase, $PerfumeOccasionsTable> {
+  $$PerfumeOccasionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get occasion => $composableBuilder(
+    column: $table.occasion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PerfumesTableFilterComposer get perfumeId {
+    final $$PerfumesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.perfumeId,
+      referencedTable: $db.perfumes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PerfumesTableFilterComposer(
+            $db: $db,
+            $table: $db.perfumes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PerfumeOccasionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PerfumeOccasionsTable> {
+  $$PerfumeOccasionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get occasion => $composableBuilder(
+    column: $table.occasion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PerfumesTableOrderingComposer get perfumeId {
+    final $$PerfumesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.perfumeId,
+      referencedTable: $db.perfumes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PerfumesTableOrderingComposer(
+            $db: $db,
+            $table: $db.perfumes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PerfumeOccasionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PerfumeOccasionsTable> {
+  $$PerfumeOccasionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get occasion =>
+      $composableBuilder(column: $table.occasion, builder: (column) => column);
+
+  $$PerfumesTableAnnotationComposer get perfumeId {
+    final $$PerfumesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.perfumeId,
+      referencedTable: $db.perfumes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PerfumesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.perfumes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PerfumeOccasionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PerfumeOccasionsTable,
+          PerfumeOccasionRow,
+          $$PerfumeOccasionsTableFilterComposer,
+          $$PerfumeOccasionsTableOrderingComposer,
+          $$PerfumeOccasionsTableAnnotationComposer,
+          $$PerfumeOccasionsTableCreateCompanionBuilder,
+          $$PerfumeOccasionsTableUpdateCompanionBuilder,
+          (PerfumeOccasionRow, $$PerfumeOccasionsTableReferences),
+          PerfumeOccasionRow,
+          PrefetchHooks Function({bool perfumeId})
+        > {
+  $$PerfumeOccasionsTableTableManager(
+    _$AppDatabase db,
+    $PerfumeOccasionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PerfumeOccasionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PerfumeOccasionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PerfumeOccasionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> perfumeId = const Value.absent(),
+                Value<String> occasion = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PerfumeOccasionsCompanion(
+                perfumeId: perfumeId,
+                occasion: occasion,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int perfumeId,
+                required String occasion,
+                Value<int> rowid = const Value.absent(),
+              }) => PerfumeOccasionsCompanion.insert(
+                perfumeId: perfumeId,
+                occasion: occasion,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PerfumeOccasionsTable, PerfumeOccasionRow>(
+                    table,
+                  ),
+                  $$PerfumeOccasionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({perfumeId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (perfumeId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.perfumeId,
+                                referencedTable:
+                                    $$PerfumeOccasionsTableReferences
+                                        ._perfumeIdTable(db),
+                                referencedColumn:
+                                    $$PerfumeOccasionsTableReferences
+                                        ._perfumeIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PerfumeOccasionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PerfumeOccasionsTable,
+      PerfumeOccasionRow,
+      $$PerfumeOccasionsTableFilterComposer,
+      $$PerfumeOccasionsTableOrderingComposer,
+      $$PerfumeOccasionsTableAnnotationComposer,
+      $$PerfumeOccasionsTableCreateCompanionBuilder,
+      $$PerfumeOccasionsTableUpdateCompanionBuilder,
+      (PerfumeOccasionRow, $$PerfumeOccasionsTableReferences),
+      PerfumeOccasionRow,
+      PrefetchHooks Function({bool perfumeId})
     >;
 typedef $$PerfumeAccordsTableCreateCompanionBuilder =
     PerfumeAccordsCompanion Function({
@@ -5941,6 +6543,8 @@ class $AppDatabaseManager {
   $AppDatabaseManager(this._db);
   $$PerfumesTableTableManager get perfumes =>
       $$PerfumesTableTableManager(_db, _db.perfumes);
+  $$PerfumeOccasionsTableTableManager get perfumeOccasions =>
+      $$PerfumeOccasionsTableTableManager(_db, _db.perfumeOccasions);
   $$PerfumeAccordsTableTableManager get perfumeAccords =>
       $$PerfumeAccordsTableTableManager(_db, _db.perfumeAccords);
   $$PerfumeNotesTableTableManager get perfumeNotes =>

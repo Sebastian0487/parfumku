@@ -10,6 +10,8 @@ import 'package:parfum_application_1/features/collection/data/collection_reposit
 import 'package:parfum_application_1/features/collection/domain/collection_models.dart';
 import 'package:parfum_application_1/features/finance/data/finance_repository.dart';
 import 'package:parfum_application_1/features/settings/data/settings_repository.dart';
+import 'package:parfum_application_1/features/today/data/occasion_repository.dart';
+import 'package:parfum_application_1/features/today/domain/occasion.dart';
 import 'package:parfum_application_1/features/usage/data/usage_repository.dart';
 
 Future<AppDatabase> _seeded() async {
@@ -78,6 +80,47 @@ void main() {
       await target.close();
     },
   );
+
+  group('schema v2 (perfume occasions)', () {
+    late AppDatabase db;
+    setUp(() async => db = await _seeded());
+    tearDown(() => db.close());
+
+    test('round-trip keeps occasions', () async {
+      final perfumeId = (await _snapshots(db)).single.perfumeId;
+      await OccasionRepository(db).setOccasions(perfumeId, {Occasion.kencan});
+      final json = await BackupService(db).exportJson();
+      final target = AppDatabase(NativeDatabase.memory());
+      addTearDown(target.close);
+      await BackupService(target).importJson(json);
+      expect((await OccasionRepository(target).watchAll().first)[perfumeId], {
+        Occasion.kencan,
+      });
+    });
+
+    test('a v1 backup without the occasions table still imports', () async {
+      final data =
+          jsonDecode(await BackupService(db).exportJson())
+              as Map<String, dynamic>;
+      data['schemaVersion'] = 1;
+      (data['tables'] as Map).remove('perfume_occasions');
+      final target = AppDatabase(NativeDatabase.memory());
+      addTearDown(target.close);
+      await BackupService(target).importJson(jsonEncode(data));
+      expect(await _snapshots(target), hasLength(1));
+    });
+
+    test('a v2 backup missing the occasions table is rejected', () async {
+      final data =
+          jsonDecode(await BackupService(db).exportJson())
+              as Map<String, dynamic>;
+      (data['tables'] as Map).remove('perfume_occasions');
+      await expectLater(
+        BackupService(db).importJson(jsonEncode(data)),
+        throwsA(isA<BackupFormatException>()),
+      );
+    });
+  });
 
   group('rejects bad files without touching existing data', () {
     late AppDatabase db;

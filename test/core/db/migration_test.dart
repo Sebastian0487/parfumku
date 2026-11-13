@@ -1,0 +1,52 @@
+import 'dart:io';
+
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:parfum_application_1/core/db/app_database.dart';
+import 'package:parfum_application_1/core/domain/scent.dart';
+import 'package:parfum_application_1/features/collection/data/collection_repository.dart';
+import 'package:parfum_application_1/features/today/data/occasion_repository.dart';
+import 'package:parfum_application_1/features/today/domain/occasion.dart';
+
+void main() {
+  setUpAll(() => driftRuntimeOptions.dontWarnAboutMultipleDatabases = true);
+
+  test(
+    'upgrading a v1 database keeps data and adds perfume_occasions',
+    () async {
+      final dir = Directory.systemTemp.createTempSync('migration');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final file = File('${dir.path}/parfum.db');
+
+      final v1 = AppDatabase(NativeDatabase(file));
+      final collection = CollectionRepository(v1);
+      final perfumeId = await collection.addPerfume(
+        name: 'Orgsm',
+        brand: 'HMNS',
+        brandGroup: BrandGroup.lokal,
+        accordsOrdered: ['fruity'],
+        notes: const {},
+      );
+      await collection.addBottle(
+        perfumeId: perfumeId,
+        sizeMl: 100,
+        initialMl: 100,
+        startedAt: DateTime(2026, 1, 1),
+      );
+      await v1.customStatement('DROP TABLE perfume_occasions');
+      await v1.customStatement('PRAGMA user_version = 1');
+      await v1.close();
+
+      final v2 = AppDatabase(NativeDatabase(file));
+      addTearDown(v2.close);
+      expect(
+        await CollectionRepository(v2).watchBottleSnapshots().first,
+        hasLength(1),
+      );
+      final occasions = OccasionRepository(v2);
+      await occasions.setOccasions(perfumeId, {Occasion.malam});
+      expect((await occasions.watchAll().first)[perfumeId], {Occasion.malam});
+    },
+  );
+}

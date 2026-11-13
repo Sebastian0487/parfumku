@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 import '../../../core/db/app_database.dart';
 
 const kBackupAppId = 'parfum';
+const kTablesAddedInV2 = {'perfume_occasions'};
 
 class BackupFormatException implements Exception {
   const BackupFormatException(this.message);
@@ -28,6 +29,7 @@ class BackupService {
 
   List<_TableSpec> get _tables => [
     ('perfumes', _db.perfumes, PerfumeRow.fromJson),
+    ('perfume_occasions', _db.perfumeOccasions, PerfumeOccasionRow.fromJson),
     ('perfume_accords', _db.perfumeAccords, PerfumeAccordRow.fromJson),
     ('perfume_notes', _db.perfumeNotes, PerfumeNoteRow.fromJson),
     ('bottles', _db.bottles, BottleRow.fromJson),
@@ -86,6 +88,10 @@ class BackupService {
     final result = <String, List<Insertable>>{};
     for (final (name, _, fromJson) in _tables) {
       final rows = tables[name];
+      if (rows == null && version < 2 && kTablesAddedInV2.contains(name)) {
+        result[name] = const [];
+        continue;
+      }
       if (rows is! List) {
         throw BackupFormatException('Tabel $name tidak ada di cadangan.');
       }

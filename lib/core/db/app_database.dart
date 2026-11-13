@@ -88,9 +88,20 @@ class Settings extends Table {
   Set<Column> get primaryKey => {key};
 }
 
+@DataClassName('PerfumeOccasionRow')
+class PerfumeOccasions extends Table {
+  IntColumn get perfumeId =>
+      integer().references(Perfumes, #id, onDelete: KeyAction.cascade)();
+  TextColumn get occasion => text()();
+
+  @override
+  Set<Column> get primaryKey => {perfumeId, occasion};
+}
+
 @DriftDatabase(
   tables: [
     Perfumes,
+    PerfumeOccasions,
     PerfumeAccords,
     PerfumeNotes,
     Bottles,
@@ -104,11 +115,14 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(perfumeOccasions);
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
