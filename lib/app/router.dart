@@ -6,6 +6,7 @@ import '../features/collection/ui/perfume_detail_screen.dart';
 import '../features/finance/ui/finance_screen.dart';
 import '../features/insights/ui/scent_profile_screen.dart';
 import '../features/recommendation/ui/recommendation_screen.dart';
+import '../features/home/ui/home_screen.dart';
 import 'placeholder_screen.dart';
 import 'shell.dart';
 
@@ -16,12 +17,7 @@ GoRouter buildRouter() => GoRouter(
       builder: (context, state, shell) => AppShell(shell: shell),
       branches: [
         StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/',
-              builder: (_, _) => const PlaceholderScreen('Beranda'),
-            ),
-          ],
+          routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())],
         ),
         StatefulShellBranch(
           routes: [
