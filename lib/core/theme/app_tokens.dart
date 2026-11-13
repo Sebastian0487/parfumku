@@ -6,6 +6,13 @@ abstract final class AppTokens {
   static const Color warning = Color(0xFFB3541E);
   static const Color success = Color(0xFF3E7C59);
 
+  static const Color familySegar = Color(0xFF4FA3A5);
+  static const Color familyManis = Color(0xFFE0A458);
+  static const Color familyBunga = Color(0xFFD97A9C);
+  static const Color familyKayu = Color(0xFF7A5C45);
+  static const Color familyHangat = Color(0xFFC2573A);
+  static const Color familyLainnya = Color(0xFFB8AFA6);
+
   static const String? fontFamily = null;
 
   static const double spacingXs = 4;
