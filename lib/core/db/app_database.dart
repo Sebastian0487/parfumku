@@ -68,9 +68,11 @@ class Calibrations extends Table {
 @DataClassName('SaleRow')
 class Sales extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get bottleId => integer()
-      .unique()
-      .references(Bottles, #id, onDelete: KeyAction.cascade)();
+  IntColumn get bottleId => integer().unique().references(
+    Bottles,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
   IntColumn get price => integer()();
   DateTimeColumn get soldAt => dateTime()();
   RealColumn get remainingMlAtSale => real()();
@@ -86,16 +88,18 @@ class Settings extends Table {
   Set<Column> get primaryKey => {key};
 }
 
-@DriftDatabase(tables: [
-  Perfumes,
-  PerfumeAccords,
-  PerfumeNotes,
-  Bottles,
-  UsageLogs,
-  Calibrations,
-  Sales,
-  Settings,
-])
+@DriftDatabase(
+  tables: [
+    Perfumes,
+    PerfumeAccords,
+    PerfumeNotes,
+    Bottles,
+    UsageLogs,
+    Calibrations,
+    Sales,
+    Settings,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
@@ -104,9 +108,9 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) => m.createAll(),
-        beforeOpen: (details) async {
-          await customStatement('PRAGMA foreign_keys = ON');
-        },
-      );
+    onCreate: (m) => m.createAll(),
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
 }

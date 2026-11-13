@@ -21,23 +21,35 @@ class CollectionRepository {
     required Map<NoteLayer, List<String>> notes,
   }) {
     return _db.transaction(() async {
-      final id = await _db.into(_db.perfumes).insert(PerfumesCompanion.insert(
-            name: name,
-            brand: brand,
-            catalogId: Value(catalogId),
-            gender: Value(gender),
-            brandGroup: brandGroup.name,
-            createdAt: DateTime.now(),
-          ));
+      final id = await _db
+          .into(_db.perfumes)
+          .insert(
+            PerfumesCompanion.insert(
+              name: name,
+              brand: brand,
+              catalogId: Value(catalogId),
+              gender: Value(gender),
+              brandGroup: brandGroup.name,
+              createdAt: DateTime.now(),
+            ),
+          );
       await _db.batch((b) {
         b.insertAll(_db.perfumeAccords, [
           for (final a in rankedAccords(accordsOrdered))
-            PerfumeAccordsCompanion.insert(perfumeId: id, accord: a.accord, weight: a.weight),
+            PerfumeAccordsCompanion.insert(
+              perfumeId: id,
+              accord: a.accord,
+              weight: a.weight,
+            ),
         ]);
         b.insertAll(_db.perfumeNotes, [
           for (final entry in notes.entries)
             for (final note in entry.value)
-              PerfumeNotesCompanion.insert(perfumeId: id, note: note, layer: entry.key.name),
+              PerfumeNotesCompanion.insert(
+                perfumeId: id,
+                note: note,
+                layer: entry.key.name,
+              ),
         ]);
       });
       return id;
@@ -54,58 +66,69 @@ class CollectionRepository {
     DateTime? purchaseDate,
     String? store,
   }) {
-    return _db.into(_db.bottles).insert(BottlesCompanion.insert(
-          perfumeId: perfumeId,
-          sizeMl: sizeMl,
-          initialMl: initialMl,
-          mlPerSpray: Value(mlPerSpray),
-          startedAt: startedAt,
-          purchasePrice: Value(purchasePrice),
-          purchaseDate: Value(purchaseDate),
-          store: Value(store),
-        ));
+    return _db
+        .into(_db.bottles)
+        .insert(
+          BottlesCompanion.insert(
+            perfumeId: perfumeId,
+            sizeMl: sizeMl,
+            initialMl: initialMl,
+            mlPerSpray: Value(mlPerSpray),
+            startedAt: startedAt,
+            purchasePrice: Value(purchasePrice),
+            purchaseDate: Value(purchaseDate),
+            store: Value(store),
+          ),
+        );
   }
 
   Stream<List<BottleSnapshot>> watchBottleSnapshots() => _db
-      .customSelect('SELECT 1', readsFrom: {
-        _db.perfumes,
-        _db.perfumeAccords,
-        _db.perfumeNotes,
-        _db.bottles,
-        _db.usageLogs,
-        _db.calibrations,
-      })
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {
+          _db.perfumes,
+          _db.perfumeAccords,
+          _db.perfumeNotes,
+          _db.bottles,
+          _db.usageLogs,
+          _db.calibrations,
+        },
+      )
       .watch()
       .asyncMap((_) => _loadSnapshots());
 
-  Stream<List<UsageEntry>> watchUsage(int bottleId) => (_db.select(_db.usageLogs)
-        ..where((l) => l.bottleId.equals(bottleId))
-        ..orderBy([(l) => OrderingTerm.desc(l.usedAt)]))
-      .watch()
-      .map((rows) => rows.map(_toEntry).toList());
+  Stream<List<UsageEntry>> watchUsage(int bottleId) =>
+      (_db.select(_db.usageLogs)
+            ..where((l) => l.bottleId.equals(bottleId))
+            ..orderBy([(l) => OrderingTerm.desc(l.usedAt)]))
+          .watch()
+          .map((rows) => rows.map(_toEntry).toList());
 
   Stream<List<UsageEntryWithBottle>> watchUsageSince(DateTime since) {
     final query = _db.select(_db.usageLogs).join([
       innerJoin(_db.bottles, _db.bottles.id.equalsExp(_db.usageLogs.bottleId)),
-    ])
-      ..where(_db.usageLogs.usedAt.isBiggerOrEqualValue(since));
-    return query.watch().map((rows) => [
-          for (final r in rows)
-            UsageEntryWithBottle(
-              entry: _toEntry(r.readTable(_db.usageLogs)),
-              bottleId: r.readTable(_db.bottles).id,
-              perfumeId: r.readTable(_db.bottles).perfumeId,
-            ),
-        ]);
+    ])..where(_db.usageLogs.usedAt.isBiggerOrEqualValue(since));
+    return query.watch().map(
+      (rows) => [
+        for (final r in rows)
+          UsageEntryWithBottle(
+            entry: _toEntry(r.readTable(_db.usageLogs)),
+            bottleId: r.readTable(_db.bottles).id,
+            perfumeId: r.readTable(_db.bottles).perfumeId,
+          ),
+      ],
+    );
   }
 
   Future<void> setStatus(int bottleId, BottleStatus status) =>
-      (_db.update(_db.bottles)..where((b) => b.id.equals(bottleId)))
-          .write(BottlesCompanion(status: Value(status.name)));
+      (_db.update(_db.bottles)..where((b) => b.id.equals(bottleId))).write(
+        BottlesCompanion(status: Value(status.name)),
+      );
 
   Future<void> ignoreUntil(int bottleId, DateTime until) =>
-      (_db.update(_db.bottles)..where((b) => b.id.equals(bottleId)))
-          .write(BottlesCompanion(ignoredUntil: Value(until)));
+      (_db.update(_db.bottles)..where((b) => b.id.equals(bottleId))).write(
+        BottlesCompanion(ignoredUntil: Value(until)),
+      );
 
   Future<void> deletePerfume(int perfumeId) =>
       (_db.delete(_db.perfumes)..where((p) => p.id.equals(perfumeId))).go();
@@ -114,10 +137,14 @@ class CollectionRepository {
       UsageEntry(id: r.id, sprays: r.sprays, ml: r.ml, usedAt: r.usedAt);
 
   Future<List<BottleSnapshot>> _loadSnapshots() async {
-    final perfumes = {for (final p in await _db.select(_db.perfumes).get()) p.id: p};
+    final perfumes = {
+      for (final p in await _db.select(_db.perfumes).get()) p.id: p,
+    };
     final accords = <int, List<AccordWeight>>{};
     for (final a in await _db.select(_db.perfumeAccords).get()) {
-      accords.putIfAbsent(a.perfumeId, () => []).add(AccordWeight(a.accord, a.weight));
+      accords
+          .putIfAbsent(a.perfumeId, () => [])
+          .add(AccordWeight(a.accord, a.weight));
     }
     final notes = <int, Map<NoteLayer, List<String>>>{};
     for (final n in await _db.select(_db.perfumeNotes).get()) {
@@ -131,18 +158,26 @@ class CollectionRepository {
       logs.putIfAbsent(l.bottleId, () => []).add(_toEntry(l));
     }
     final lastCalibration = <int, CalibrationRow>{};
-    for (final c in await (_db.select(_db.calibrations)
-          ..orderBy([(c) => OrderingTerm.asc(c.at)]))
-        .get()) {
+    for (final c in await (_db.select(
+      _db.calibrations,
+    )..orderBy([(c) => OrderingTerm.asc(c.at)])).get()) {
       lastCalibration[c.bottleId] = c;
     }
 
-    final bottles = await (_db.select(_db.bottles)..orderBy([(b) => OrderingTerm.asc(b.id)])).get();
+    final bottles = await (_db.select(
+      _db.bottles,
+    )..orderBy([(b) => OrderingTerm.asc(b.id)])).get();
     return [
       for (final b in bottles)
         if (perfumes[b.perfumeId] case final p?)
-          _snapshot(b, p, accords[p.id] ?? [], notes[p.id] ?? {}, logs[b.id] ?? [],
-              lastCalibration[b.id]),
+          _snapshot(
+            b,
+            p,
+            accords[p.id] ?? [],
+            notes[p.id] ?? {},
+            logs[b.id] ?? [],
+            lastCalibration[b.id],
+          ),
     ];
   }
 

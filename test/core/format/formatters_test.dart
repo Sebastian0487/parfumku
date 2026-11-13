@@ -25,6 +25,12 @@ void main() {
     expect(formatMl(0.04), '0 ml');
   });
 
+  test('formatMlPerSpray shows up to two decimals', () {
+    expect(formatMlPerSpray(0.1), '0,1 ml');
+    expect(formatMlPerSpray(0.083), '0,08 ml');
+    expect(formatMlPerSpray(0.2), '0,2 ml');
+  });
+
   test('formatRupiah formats without decimals', () {
     expect(formatRupiah(1250000), 'Rp1.250.000');
   });

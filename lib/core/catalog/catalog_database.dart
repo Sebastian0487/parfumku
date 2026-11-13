@@ -44,7 +44,9 @@ class CatalogMeta extends Table {
   Set<Column> get primaryKey => {key};
 }
 
-@DriftDatabase(tables: [CatalogPerfumes, CatalogAccords, CatalogNotes, CatalogMeta])
+@DriftDatabase(
+  tables: [CatalogPerfumes, CatalogAccords, CatalogNotes, CatalogMeta],
+)
 class CatalogDatabase extends _$CatalogDatabase {
   CatalogDatabase(super.e);
 

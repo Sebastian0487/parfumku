@@ -21,7 +21,8 @@ class SettingsRepository {
       .into(_db.settings)
       .insertOnConflictUpdate(SettingsCompanion.insert(key: key, value: value));
 
-  Stream<Set<BrandGroup>> watchFavoriteGroups() => _watch(_favoriteGroupsKey).map(
+  Stream<Set<BrandGroup>> watchFavoriteGroups() =>
+      _watch(_favoriteGroupsKey).map(
         (v) => v == null
             ? kDefaultFavoriteGroups
             : {
@@ -33,8 +34,9 @@ class SettingsRepository {
   Future<void> setFavoriteGroups(Set<BrandGroup> groups) =>
       _set(_favoriteGroupsKey, groups.map((g) => g.name).join(','));
 
-  Stream<int> watchIdleMonths() =>
-      _watch(_idleMonthsKey).map((v) => int.tryParse(v ?? '') ?? kDefaultIdleMonths);
+  Stream<int> watchIdleMonths() => _watch(
+    _idleMonthsKey,
+  ).map((v) => int.tryParse(v ?? '') ?? kDefaultIdleMonths);
 
   Future<void> setIdleMonths(int months) => _set(_idleMonthsKey, '$months');
 }

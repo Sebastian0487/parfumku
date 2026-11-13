@@ -49,7 +49,10 @@ void main() {
     expect(s.lastUsedAt, isNull);
     expect(s.status, BottleStatus.active);
     expect(s.catalogId, 7);
-    expect(s.accords, [const AccordWeight('citrus', 1.0), const AccordWeight('aromatic', 0.8)]);
+    expect(s.accords, [
+      const AccordWeight('citrus', 1.0),
+      const AccordWeight('aromatic', 0.8),
+    ]);
     expect(s.notes[NoteLayer.top], ['bergamot']);
   });
 
@@ -87,7 +90,9 @@ void main() {
   test('watchUsageSince returns entries with bottle and perfume ids', () async {
     await usage.logSprays(bottleId, 3, at: DateTime(2026, 2, 1));
     await usage.logSprays(bottleId, 2, at: DateTime(2025, 2, 1));
-    final recent = await collection.watchUsageSince(DateTime(2026, 1, 15)).first;
+    final recent = await collection
+        .watchUsageSince(DateTime(2026, 1, 15))
+        .first;
     expect(recent, hasLength(1));
     expect(recent.single.bottleId, bottleId);
     expect(recent.single.perfumeId, perfumeId);
@@ -109,8 +114,10 @@ void main() {
 
   test('settings defaults and updates', () async {
     final settings = SettingsRepository(db);
-    expect(await settings.watchFavoriteGroups().first,
-        {BrandGroup.lokal, BrandGroup.timurTengah});
+    expect(await settings.watchFavoriteGroups().first, {
+      BrandGroup.lokal,
+      BrandGroup.timurTengah,
+    });
     expect(await settings.watchIdleMonths().first, 6);
     await settings.setFavoriteGroups({BrandGroup.niche});
     await settings.setIdleMonths(12);

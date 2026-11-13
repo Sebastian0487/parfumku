@@ -68,7 +68,10 @@ class BuiltPerfume {
 
 String decodeCsvBytes(List<int> bytes) {
   var data = bytes;
-  if (data.length >= 3 && data[0] == 0xEF && data[1] == 0xBB && data[2] == 0xBF) {
+  if (data.length >= 3 &&
+      data[0] == 0xEF &&
+      data[1] == 0xBB &&
+      data[2] == 0xBF) {
     data = data.sublist(3);
   }
   try {
@@ -79,7 +82,10 @@ String decodeCsvBytes(List<int> bytes) {
 }
 
 List<Map<String, String>> readCsvRows(String content) {
-  final table = Csv(fieldDelimiter: kCsvDelimiter, autoDetect: false).decode(content);
+  final table = Csv(
+    fieldDelimiter: kCsvDelimiter,
+    autoDetect: false,
+  ).decode(content);
   if (table.isEmpty) return [];
   final header = table.first.map((h) => h.toString().trim()).toList();
   return [
@@ -122,12 +128,15 @@ RawCatalogRow? parseCsvRow(Map<String, String> row) {
     gender: kGenderMap[(row[CsvColumns.gender] ?? '').trim().toLowerCase()],
     year: int.tryParse((row[CsvColumns.year] ?? '').trim()),
     ratingValue: _parseRating(row[CsvColumns.ratingValue]),
-    ratingCount: int.tryParse(
-            (row[CsvColumns.ratingCount] ?? '').replaceAll(RegExp(r'[^0-9]'), '')) ??
+    ratingCount:
+        int.tryParse(
+          (row[CsvColumns.ratingCount] ?? '').replaceAll(RegExp(r'[^0-9]'), ''),
+        ) ??
         0,
     accords: [
       for (final column in CsvColumns.accords)
-        if ((row[column] ?? '').trim().isNotEmpty) row[column]!.trim().toLowerCase(),
+        if ((row[column] ?? '').trim().isNotEmpty)
+          row[column]!.trim().toLowerCase(),
     ],
     notes: {
       NoteLayer.top: _splitList(row[CsvColumns.top]),
@@ -158,19 +167,21 @@ Map<String, BrandGroup> parseBrandGroupOverrides(String json) {
   };
 }
 
-BuiltPerfume buildFromRow(RawCatalogRow row, Map<String, BrandGroup> overrides) =>
-    BuiltPerfume(
-      name: row.name,
-      brand: row.brand,
-      country: row.country,
-      gender: row.gender,
-      year: row.year,
-      ratingValue: row.ratingValue,
-      ratingCount: row.ratingCount,
-      brandGroup: resolveBrandGroup(row.brand, row.country, overrides),
-      accords: row.accords,
-      notes: row.notes,
-    );
+BuiltPerfume buildFromRow(
+  RawCatalogRow row,
+  Map<String, BrandGroup> overrides,
+) => BuiltPerfume(
+  name: row.name,
+  brand: row.brand,
+  country: row.country,
+  gender: row.gender,
+  year: row.year,
+  ratingValue: row.ratingValue,
+  ratingCount: row.ratingCount,
+  brandGroup: resolveBrandGroup(row.brand, row.country, overrides),
+  accords: row.accords,
+  notes: row.notes,
+);
 
 List<BuiltPerfume> parseCurated(String json) {
   final entries = (jsonDecode(json) as List).cast<Map<String, dynamic>>();
@@ -185,8 +196,10 @@ List<BuiltPerfume> parseCurated(String json) {
         accords: (e['accords'] as List).cast<String>(),
         notes: {
           for (final layer in NoteLayer.values)
-            layer: ((e['notes'] as Map<String, dynamic>?)?[layer.name] as List? ?? const [])
-                .cast<String>(),
+            layer:
+                ((e['notes'] as Map<String, dynamic>?)?[layer.name] as List? ??
+                        const [])
+                    .cast<String>(),
         },
         isCurated: true,
         curatedPopular: e['popular'] as bool? ?? false,
@@ -194,7 +207,10 @@ List<BuiltPerfume> parseCurated(String json) {
   ];
 }
 
-List<BuiltPerfume> mergeCurated(List<BuiltPerfume> base, List<BuiltPerfume> curated) {
+List<BuiltPerfume> mergeCurated(
+  List<BuiltPerfume> base,
+  List<BuiltPerfume> curated,
+) {
   final byKey = {for (final p in base) p.key: p};
   for (final c in curated) {
     final existing = byKey[c.key];
@@ -246,7 +262,9 @@ void assignPopularity(List<BuiltPerfume> items) {
 Future<void> writeCatalog(CatalogDatabase db, List<BuiltPerfume> items) async {
   await db.transaction(() async {
     for (final p in items) {
-      final id = await db.into(db.catalogPerfumes).insert(
+      final id = await db
+          .into(db.catalogPerfumes)
+          .insert(
             CatalogPerfumesCompanion.insert(
               name: p.name,
               brand: p.brand,
@@ -265,17 +283,30 @@ Future<void> writeCatalog(CatalogDatabase db, List<BuiltPerfume> items) async {
       await db.batch((b) {
         b.insertAll(db.catalogAccords, [
           for (final a in rankedAccords(p.accords))
-            CatalogAccordsCompanion.insert(perfumeId: id, accord: a.accord, weight: a.weight),
+            CatalogAccordsCompanion.insert(
+              perfumeId: id,
+              accord: a.accord,
+              weight: a.weight,
+            ),
         ]);
         b.insertAll(db.catalogNotes, [
           for (final entry in p.notes.entries)
             for (final note in entry.value)
-              CatalogNotesCompanion.insert(perfumeId: id, note: note, layer: entry.key.name),
+              CatalogNotesCompanion.insert(
+                perfumeId: id,
+                note: note,
+                layer: entry.key.name,
+              ),
         ]);
       });
     }
-    await db.into(db.catalogMeta).insertOnConflictUpdate(
-          CatalogMetaCompanion.insert(key: 'version', value: '$kCatalogVersion'),
+    await db
+        .into(db.catalogMeta)
+        .insertOnConflictUpdate(
+          CatalogMetaCompanion.insert(
+            key: 'version',
+            value: '$kCatalogVersion',
+          ),
         );
   });
 }

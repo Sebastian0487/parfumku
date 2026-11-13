@@ -8,9 +8,9 @@ enum BrandGroup {
   final String label;
 
   static BrandGroup fromName(String name) => BrandGroup.values.firstWhere(
-        (g) => g.name == name,
-        orElse: () => BrandGroup.designer,
-      );
+    (g) => g.name == name,
+    orElse: () => BrandGroup.designer,
+  );
 }
 
 enum NoteLayer {
@@ -41,11 +41,13 @@ class AccordWeight {
 const kAccordRankWeights = [1.0, 0.8, 0.6, 0.4, 0.2];
 
 List<AccordWeight> rankedAccords(List<String> accordsOrdered) => [
-      for (var i = 0;
-          i < accordsOrdered.length && i < kAccordRankWeights.length;
-          i++)
-        AccordWeight(accordsOrdered[i], kAccordRankWeights[i]),
-    ];
+  for (
+    var i = 0;
+    i < accordsOrdered.length && i < kAccordRankWeights.length;
+    i++
+  )
+    AccordWeight(accordsOrdered[i], kAccordRankWeights[i]),
+];
 
 const List<String> kCommonAccords = [
   'citrus',

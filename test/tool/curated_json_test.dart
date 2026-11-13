@@ -5,8 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:parfum_application_1/core/catalog/search_key.dart';
 
 void main() {
-  final entries = (jsonDecode(File('tool/data/curated.json').readAsStringSync()) as List)
-      .cast<Map<String, dynamic>>();
+  final entries =
+      (jsonDecode(File('tool/data/curated.json').readAsStringSync()) as List)
+          .cast<Map<String, dynamic>>();
 
   test('curated list is not empty', () {
     expect(entries, isNotEmpty);
@@ -28,7 +29,9 @@ void main() {
   });
 
   test('curated entries are unique by name+brand', () {
-    final keys = entries.map((e) => foldForSearch('${e['name']} ${e['brand']}')).toList();
+    final keys = entries
+        .map((e) => foldForSearch('${e['name']} ${e['brand']}'))
+        .toList();
     expect(keys.toSet().length, keys.length);
   });
 }

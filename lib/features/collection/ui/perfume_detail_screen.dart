@@ -1,0 +1,208 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/db/db_providers.dart';
+import '../../../core/domain/scent.dart';
+import '../../../core/format/formatters.dart';
+import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/section_header.dart';
+import '../domain/collection_models.dart';
+import 'bottle_form.dart';
+import 'remaining_bar.dart';
+
+class PerfumeDetailScreen extends ConsumerWidget {
+  const PerfumeDetailScreen({super.key, required this.perfumeId});
+
+  final int perfumeId;
+
+  Future<void> _addBottle(BuildContext context, WidgetRef ref) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (sheetContext) => Padding(
+        padding: EdgeInsets.only(
+          left: AppTokens.spacingMd,
+          right: AppTokens.spacingMd,
+          top: AppTokens.spacingMd,
+          bottom:
+              MediaQuery.of(sheetContext).viewInsets.bottom +
+              AppTokens.spacingMd,
+        ),
+        child: SingleChildScrollView(
+          child: BottleForm(
+            submitLabel: 'Tambah botol',
+            onSubmit: (data) async {
+              await ref
+                  .read(collectionRepositoryProvider)
+                  .addBottle(
+                    perfumeId: perfumeId,
+                    sizeMl: data.sizeMl,
+                    initialMl: data.initialMl,
+                    mlPerSpray: data.mlPerSpray,
+                    startedAt: data.startedAt,
+                    purchasePrice: data.purchasePrice,
+                    purchaseDate: data.purchaseDate,
+                    store: data.store,
+                  );
+              if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Hapus parfum?'),
+        content: const Text(
+          'Semua botol, riwayat pemakaian, dan transaksinya ikut terhapus.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await ref.read(collectionRepositoryProvider).deletePerfume(perfumeId);
+    if (context.mounted) Navigator.of(context).maybePop();
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final snapshots = ref.watch(bottleSnapshotsProvider);
+    return snapshots.when(
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
+      error: (e, _) => Scaffold(body: EmptyState(message: 'Gagal memuat: $e')),
+      data: (all) {
+        final bottles = all.where((b) => b.perfumeId == perfumeId).toList();
+        if (bottles.isEmpty) {
+          return Scaffold(
+            appBar: AppBar(),
+            body: const EmptyState(message: 'Parfum tidak ditemukan'),
+          );
+        }
+        final p = bottles.first;
+        final text = Theme.of(context).textTheme;
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(p.perfumeName),
+            actions: [
+              IconButton(
+                tooltip: 'Hapus parfum',
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => _delete(context, ref),
+              ),
+            ],
+          ),
+          floatingActionButton: FloatingActionButton.extended(
+            onPressed: () => _addBottle(context, ref),
+            icon: const Icon(Icons.add),
+            label: const Text('Tambah botol'),
+          ),
+          body: ListView(
+            padding: const EdgeInsets.all(AppTokens.spacingMd),
+            children: [
+              Text(
+                '${p.brand} · ${p.brandGroup.label}',
+                style: text.titleMedium,
+              ),
+              const SizedBox(height: AppTokens.spacingSm),
+              if (p.accords.isEmpty)
+                const Text(
+                  'Notes belum diisi, parfum ini belum ikut analisis aroma.',
+                )
+              else
+                Wrap(
+                  spacing: AppTokens.spacingSm,
+                  children: [
+                    for (final a in p.accords) Chip(label: Text(a.accord)),
+                  ],
+                ),
+              for (final layer in NoteLayer.values)
+                if ((p.notes[layer] ?? const []).isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppTokens.spacingSm),
+                    child: Text(
+                      '${_layerLabel(layer)}: ${p.notes[layer]!.join(', ')}',
+                    ),
+                  ),
+              const SectionHeader('Botol'),
+              for (final b in bottles) ...[
+                BottleCard(bottle: b),
+                const SizedBox(height: AppTokens.spacingSm),
+              ],
+              const SizedBox(height: 80),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  String _layerLabel(NoteLayer layer) => switch (layer) {
+    NoteLayer.top => 'Top',
+    NoteLayer.middle => 'Middle',
+    NoteLayer.base => 'Base',
+  };
+}
+
+class BottleCard extends StatelessWidget {
+  const BottleCard({super.key, required this.bottle, this.actions = const []});
+
+  final BottleSnapshot bottle;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final b = bottle;
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Botol ${formatMl(b.sizeMl)}',
+                  style: text.titleSmall,
+                ),
+              ),
+              Chip(label: Text(b.status.label)),
+            ],
+          ),
+          if (b.isActive) RemainingBar(b),
+          const SizedBox(height: AppTokens.spacingSm),
+          Text(
+            '${formatMlPerSpray(b.mlPerSpray)} per semprot',
+            style: text.bodySmall,
+          ),
+          if (b.purchasePrice != null)
+            Text(
+              'Dibeli ${formatRupiah(b.purchasePrice!)}'
+              '${b.purchaseDate != null ? ' · ${formatDate(b.purchaseDate!)}' : ''}'
+              '${b.store != null ? ' · ${b.store}' : ''}',
+              style: text.bodySmall,
+            ),
+          if (actions.isNotEmpty) ...[
+            const SizedBox(height: AppTokens.spacingSm),
+            Wrap(spacing: AppTokens.spacingSm, children: actions),
+          ],
+        ],
+      ),
+    );
+  }
+}

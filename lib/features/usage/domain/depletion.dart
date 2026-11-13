@@ -23,7 +23,9 @@ DepletionEstimate? estimateDepletion({
   required DateTime now,
 }) {
   if (logs.isEmpty) return null;
-  final earliest = logs.map((l) => l.usedAt).reduce((a, b) => a.isBefore(b) ? a : b);
+  final earliest = logs
+      .map((l) => l.usedAt)
+      .reduce((a, b) => a.isBefore(b) ? a : b);
   final spanDays = max(1, now.difference(earliest).inDays);
 
   final double rate;
@@ -32,7 +34,9 @@ DepletionEstimate? estimateDepletion({
     rate = logs.fold<double>(0, (s, l) => s + l.ml) / spanDays;
     rough = true;
   } else {
-    final windowStart = now.subtract(const Duration(days: kDepletionWindowDays));
+    final windowStart = now.subtract(
+      const Duration(days: kDepletionWindowDays),
+    );
     final recent = logs
         .where((l) => !l.usedAt.isBefore(windowStart))
         .fold<double>(0, (s, l) => s + l.ml);

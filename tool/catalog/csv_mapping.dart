@@ -20,11 +20,7 @@ abstract final class CsvColumns {
   ];
 }
 
-const kGenderMap = {
-  'men': 'male',
-  'women': 'female',
-  'unisex': 'unisex',
-};
+const kGenderMap = {'men': 'male', 'women': 'female', 'unisex': 'unisex'};
 
 const kMiddleEastCountries = {
   'United Arab Emirates',

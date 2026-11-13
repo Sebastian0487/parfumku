@@ -14,8 +14,11 @@ int? parseRupiah(String input) {
   return int.tryParse(digits);
 }
 
-final _rupiah =
-    NumberFormat.currency(locale: 'id_ID', symbol: 'Rp', decimalDigits: 0);
+final _rupiah = NumberFormat.currency(
+  locale: 'id_ID',
+  symbol: 'Rp',
+  decimalDigits: 0,
+);
 
 String formatRupiah(int amount) => _rupiah.format(amount);
 
@@ -24,6 +27,15 @@ String formatMl(double ml) {
   final text = rounded == rounded.truncateToDouble()
       ? rounded.toStringAsFixed(0)
       : rounded.toStringAsFixed(1).replaceAll('.', ',');
+  return '$text ml';
+}
+
+String formatMlPerSpray(double ml) {
+  final text = ml
+      .toStringAsFixed(2)
+      .replaceFirst(RegExp(r'0+$'), '')
+      .replaceFirst(RegExp(r'\.$'), '')
+      .replaceAll('.', ',');
   return '$text ml';
 }
 

@@ -12,18 +12,17 @@ BuiltPerfume _p(
   int count = 100,
   bool popular = true,
   List<String> accords = const ['citrus'],
-}) =>
-    BuiltPerfume(
-      name: name,
-      brand: brand,
-      ratingCount: count,
-      brandGroup: BrandGroup.designer,
-      accords: accords,
-      notes: const {
-        NoteLayer.top: ['bergamot'],
-        NoteLayer.base: ['ambroxan'],
-      },
-    )..isPopular = popular;
+}) => BuiltPerfume(
+  name: name,
+  brand: brand,
+  ratingCount: count,
+  brandGroup: BrandGroup.designer,
+  accords: accords,
+  notes: const {
+    NoteLayer.top: ['bergamot'],
+    NoteLayer.base: ['ambroxan'],
+  },
+)..isPopular = popular;
 
 void main() {
   late CatalogDatabase db;
@@ -70,7 +69,9 @@ void main() {
   });
 
   test('recommendation candidates are popular and have accords', () async {
-    final names = (await repo.loadRecommendationCandidates()).map((p) => p.name);
+    final names = (await repo.loadRecommendationCandidates()).map(
+      (p) => p.name,
+    );
     expect(names, containsAll(['Sauvage', 'Côte d Azur']));
     expect(names, isNot(contains('Obscure')));
     expect(names, isNot(contains('No Accords')));
