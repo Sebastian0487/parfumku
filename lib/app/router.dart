@@ -4,6 +4,7 @@ import '../features/collection/ui/add_perfume_screen.dart';
 import '../features/collection/ui/collection_screen.dart';
 import '../features/collection/ui/perfume_detail_screen.dart';
 import '../features/finance/ui/finance_screen.dart';
+import '../features/insights/ui/scent_profile_screen.dart';
 import 'placeholder_screen.dart';
 import 'shell.dart';
 
@@ -61,7 +62,7 @@ GoRouter buildRouter() => GoRouter(
     ),
     GoRoute(
       path: '/profil-aroma',
-      builder: (_, _) => const PlaceholderScreen('Profil Aroma'),
+      builder: (_, _) => const ScentProfileScreen(),
     ),
     GoRoute(
       path: '/pengaturan',
