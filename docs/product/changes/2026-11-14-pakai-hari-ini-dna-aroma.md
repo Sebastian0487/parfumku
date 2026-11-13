@@ -5,7 +5,7 @@
 | **ID / berkas** | `docs/product/changes/2026-11-14-pakai-hari-ini-dna-aroma.md` |
 | **Tipe** | `Fitur baru` |
 | **Pemohon** | pemilik proyek · **Tanggal:** 2026-11-14 · **Prioritas:** tinggi |
-| **Status** | `Disetujui` |
+| **Status** | `Dikerjakan` (kode selesai; menunggu uji manual di HP) |
 | **Ukuran (diisi agent)** | sedang: 1 tabel baru (additive), 2 fitur baru, beranda & profil aroma diperluas |
 
 ## 1. Ringkasan dan Alasan
@@ -106,7 +106,13 @@
 
 ## 9. Hasil *(diisi agent setelah selesai)*
 
--
+- **Ringkasan:** F5 "Pakai apa hari ini?" (kartu Beranda + pengatur suasana di detail parfum) dan F6 "DNA Aroma" (layar baru menggantikan Profil Aroma, kartu ringkas di Beranda, bagikan sebagai PNG) selesai di branch `feat/tahap1-pakai-hari-ini`.
+- **Dibuat:** `lib/features/today/` (domain, data, ui), `lib/features/insights/domain/scent_dna.dart`, `lib/features/insights/ui/{dna_wheel,dna_card}.dart`, `lib/core/widgets/share_image.dart`, test terkait.
+- **Diubah:** `app_database.dart` (tabel `perfume_occasions`, skema v2 + migrasi), `backup_service.dart` (tabel baru, cadangan v1 tetap diterima), `home_screen.dart`, `perfume_detail_screen.dart`, `scent_profile_screen.dart`, `insights_providers.dart`, `app_tokens.dart` (warna keluarga aroma).
+- **Diverifikasi:** `flutter analyze` bersih; `flutter test` 143/143; migrasi v1→v2 diuji dengan file DB nyata.
+- **Belum diverifikasi:** uji manual di HP; tombol Bagikan (butuh perangkat); tampilan roda di berbagai ukuran layar.
+- **Dokumen teknis diperbarui:** tidak (menunggu bootstrap dokumen).
+- **Tindak lanjut:** Tahap 2 (Ide untuk dicoba + Mau dicoba).
 
 ## 10. Persetujuan
 

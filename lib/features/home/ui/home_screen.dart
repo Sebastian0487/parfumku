@@ -12,6 +12,7 @@ import '../../collection/domain/collection_models.dart';
 import '../../collection/ui/remaining_bar.dart';
 import '../../finance/ui/finance_providers.dart';
 import '../../insights/ui/balance_card.dart';
+import '../../insights/ui/dna_card.dart';
 import '../../insights/ui/idle_bottle_card.dart';
 import '../../insights/ui/insights_providers.dart';
 import '../../usage/ui/spray_sheet.dart';
@@ -64,6 +65,7 @@ class _HomeBody extends ConsumerWidget {
     final low = ref.watch(almostEmptyProvider);
     final top = ref.watch(topUsedThisWeekProvider);
     final spending = ref.watch(monthSpendingProvider);
+    final dna = ref.watch(scentDnaProvider);
     const gap = SizedBox(height: AppTokens.spacingSm);
 
     return ListView(
@@ -92,15 +94,15 @@ class _HomeBody extends ConsumerWidget {
         if (surplus.isNotEmpty) ...[
           const SectionHeader('Keseimbangan koleksi'),
           for (final s in surplus) ...[BalanceCard(surplus: s), gap],
-        ] else
-          Padding(
-            padding: const EdgeInsets.only(top: AppTokens.spacingSm),
-            child: TextButton.icon(
-              onPressed: () => context.push('/profil-aroma'),
-              icon: const Icon(Icons.pie_chart_outline),
-              label: const Text('Lihat profil aroma'),
-            ),
+        ],
+        if (dna != null) ...[
+          const SectionHeader('DNA Aroma'),
+          DnaCard(
+            dna: dna,
+            compact: true,
+            onTap: () => context.push('/profil-aroma'),
           ),
+        ],
         if (low.isNotEmpty) ...[
           const SectionHeader('Hampir habis'),
           for (final b in low) ...[_BottleTile(bottle: b), gap],
