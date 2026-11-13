@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/domain/scent.dart';
+import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -123,6 +124,8 @@ class _RecommendationCard extends StatelessWidget {
         children: [
           Text(p.name, style: text.titleMedium),
           Text('${p.brand} · ${p.brandGroup.label}', style: text.bodySmall),
+          if (formatPriceSize(p.priceIdr, p.sizeMl) case final price?)
+            Text(price, style: text.labelLarge),
           const SizedBox(height: AppTokens.spacingSm),
           Wrap(
             spacing: AppTokens.spacingSm,

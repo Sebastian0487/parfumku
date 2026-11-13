@@ -92,6 +92,26 @@ class $CatalogPerfumesTable extends CatalogPerfumes
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _priceIdrMeta = const VerificationMeta(
+    'priceIdr',
+  );
+  @override
+  late final GeneratedColumn<int> priceIdr = GeneratedColumn<int>(
+    'price_idr',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sizeMlMeta = const VerificationMeta('sizeMl');
+  @override
+  late final GeneratedColumn<double> sizeMl = GeneratedColumn<double>(
+    'size_ml',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _brandGroupMeta = const VerificationMeta(
     'brandGroup',
   );
@@ -166,6 +186,8 @@ class $CatalogPerfumesTable extends CatalogPerfumes
     year,
     ratingValue,
     ratingCount,
+    priceIdr,
+    sizeMl,
     brandGroup,
     isCurated,
     isPopular,
@@ -237,6 +259,18 @@ class $CatalogPerfumesTable extends CatalogPerfumes
           data['rating_count']!,
           _ratingCountMeta,
         ),
+      );
+    }
+    if (data.containsKey('price_idr')) {
+      context.handle(
+        _priceIdrMeta,
+        priceIdr.isAcceptableOrUnknown(data['price_idr']!, _priceIdrMeta),
+      );
+    }
+    if (data.containsKey('size_ml')) {
+      context.handle(
+        _sizeMlMeta,
+        sizeMl.isAcceptableOrUnknown(data['size_ml']!, _sizeMlMeta),
       );
     }
     if (data.containsKey('brand_group')) {
@@ -317,6 +351,14 @@ class $CatalogPerfumesTable extends CatalogPerfumes
         DriftSqlType.int,
         data['${effectivePrefix}rating_count'],
       )!,
+      priceIdr: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}price_idr'],
+      ),
+      sizeMl: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}size_ml'],
+      ),
       brandGroup: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}brand_group'],
@@ -356,6 +398,8 @@ class CatalogPerfumeRow extends DataClass
   final int? year;
   final double? ratingValue;
   final int ratingCount;
+  final int? priceIdr;
+  final double? sizeMl;
   final String brandGroup;
   final bool isCurated;
   final bool isPopular;
@@ -370,6 +414,8 @@ class CatalogPerfumeRow extends DataClass
     this.year,
     this.ratingValue,
     required this.ratingCount,
+    this.priceIdr,
+    this.sizeMl,
     required this.brandGroup,
     required this.isCurated,
     required this.isPopular,
@@ -395,6 +441,12 @@ class CatalogPerfumeRow extends DataClass
       map['rating_value'] = Variable<double>(ratingValue);
     }
     map['rating_count'] = Variable<int>(ratingCount);
+    if (!nullToAbsent || priceIdr != null) {
+      map['price_idr'] = Variable<int>(priceIdr);
+    }
+    if (!nullToAbsent || sizeMl != null) {
+      map['size_ml'] = Variable<double>(sizeMl);
+    }
     map['brand_group'] = Variable<String>(brandGroup);
     map['is_curated'] = Variable<bool>(isCurated);
     map['is_popular'] = Variable<bool>(isPopular);
@@ -419,6 +471,12 @@ class CatalogPerfumeRow extends DataClass
           ? const Value.absent()
           : Value(ratingValue),
       ratingCount: Value(ratingCount),
+      priceIdr: priceIdr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(priceIdr),
+      sizeMl: sizeMl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sizeMl),
       brandGroup: Value(brandGroup),
       isCurated: Value(isCurated),
       isPopular: Value(isPopular),
@@ -441,6 +499,8 @@ class CatalogPerfumeRow extends DataClass
       year: serializer.fromJson<int?>(json['year']),
       ratingValue: serializer.fromJson<double?>(json['ratingValue']),
       ratingCount: serializer.fromJson<int>(json['ratingCount']),
+      priceIdr: serializer.fromJson<int?>(json['priceIdr']),
+      sizeMl: serializer.fromJson<double?>(json['sizeMl']),
       brandGroup: serializer.fromJson<String>(json['brandGroup']),
       isCurated: serializer.fromJson<bool>(json['isCurated']),
       isPopular: serializer.fromJson<bool>(json['isPopular']),
@@ -460,6 +520,8 @@ class CatalogPerfumeRow extends DataClass
       'year': serializer.toJson<int?>(year),
       'ratingValue': serializer.toJson<double?>(ratingValue),
       'ratingCount': serializer.toJson<int>(ratingCount),
+      'priceIdr': serializer.toJson<int?>(priceIdr),
+      'sizeMl': serializer.toJson<double?>(sizeMl),
       'brandGroup': serializer.toJson<String>(brandGroup),
       'isCurated': serializer.toJson<bool>(isCurated),
       'isPopular': serializer.toJson<bool>(isPopular),
@@ -477,6 +539,8 @@ class CatalogPerfumeRow extends DataClass
     Value<int?> year = const Value.absent(),
     Value<double?> ratingValue = const Value.absent(),
     int? ratingCount,
+    Value<int?> priceIdr = const Value.absent(),
+    Value<double?> sizeMl = const Value.absent(),
     String? brandGroup,
     bool? isCurated,
     bool? isPopular,
@@ -491,6 +555,8 @@ class CatalogPerfumeRow extends DataClass
     year: year.present ? year.value : this.year,
     ratingValue: ratingValue.present ? ratingValue.value : this.ratingValue,
     ratingCount: ratingCount ?? this.ratingCount,
+    priceIdr: priceIdr.present ? priceIdr.value : this.priceIdr,
+    sizeMl: sizeMl.present ? sizeMl.value : this.sizeMl,
     brandGroup: brandGroup ?? this.brandGroup,
     isCurated: isCurated ?? this.isCurated,
     isPopular: isPopular ?? this.isPopular,
@@ -511,6 +577,8 @@ class CatalogPerfumeRow extends DataClass
       ratingCount: data.ratingCount.present
           ? data.ratingCount.value
           : this.ratingCount,
+      priceIdr: data.priceIdr.present ? data.priceIdr.value : this.priceIdr,
+      sizeMl: data.sizeMl.present ? data.sizeMl.value : this.sizeMl,
       brandGroup: data.brandGroup.present
           ? data.brandGroup.value
           : this.brandGroup,
@@ -534,6 +602,8 @@ class CatalogPerfumeRow extends DataClass
           ..write('year: $year, ')
           ..write('ratingValue: $ratingValue, ')
           ..write('ratingCount: $ratingCount, ')
+          ..write('priceIdr: $priceIdr, ')
+          ..write('sizeMl: $sizeMl, ')
           ..write('brandGroup: $brandGroup, ')
           ..write('isCurated: $isCurated, ')
           ..write('isPopular: $isPopular, ')
@@ -553,6 +623,8 @@ class CatalogPerfumeRow extends DataClass
     year,
     ratingValue,
     ratingCount,
+    priceIdr,
+    sizeMl,
     brandGroup,
     isCurated,
     isPopular,
@@ -571,6 +643,8 @@ class CatalogPerfumeRow extends DataClass
           other.year == this.year &&
           other.ratingValue == this.ratingValue &&
           other.ratingCount == this.ratingCount &&
+          other.priceIdr == this.priceIdr &&
+          other.sizeMl == this.sizeMl &&
           other.brandGroup == this.brandGroup &&
           other.isCurated == this.isCurated &&
           other.isPopular == this.isPopular &&
@@ -587,6 +661,8 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
   final Value<int?> year;
   final Value<double?> ratingValue;
   final Value<int> ratingCount;
+  final Value<int?> priceIdr;
+  final Value<double?> sizeMl;
   final Value<String> brandGroup;
   final Value<bool> isCurated;
   final Value<bool> isPopular;
@@ -601,6 +677,8 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     this.year = const Value.absent(),
     this.ratingValue = const Value.absent(),
     this.ratingCount = const Value.absent(),
+    this.priceIdr = const Value.absent(),
+    this.sizeMl = const Value.absent(),
     this.brandGroup = const Value.absent(),
     this.isCurated = const Value.absent(),
     this.isPopular = const Value.absent(),
@@ -616,6 +694,8 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     this.year = const Value.absent(),
     this.ratingValue = const Value.absent(),
     this.ratingCount = const Value.absent(),
+    this.priceIdr = const Value.absent(),
+    this.sizeMl = const Value.absent(),
     required String brandGroup,
     this.isCurated = const Value.absent(),
     this.isPopular = const Value.absent(),
@@ -634,6 +714,8 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     Expression<int>? year,
     Expression<double>? ratingValue,
     Expression<int>? ratingCount,
+    Expression<int>? priceIdr,
+    Expression<double>? sizeMl,
     Expression<String>? brandGroup,
     Expression<bool>? isCurated,
     Expression<bool>? isPopular,
@@ -649,6 +731,8 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
       if (year != null) 'year': year,
       if (ratingValue != null) 'rating_value': ratingValue,
       if (ratingCount != null) 'rating_count': ratingCount,
+      if (priceIdr != null) 'price_idr': priceIdr,
+      if (sizeMl != null) 'size_ml': sizeMl,
       if (brandGroup != null) 'brand_group': brandGroup,
       if (isCurated != null) 'is_curated': isCurated,
       if (isPopular != null) 'is_popular': isPopular,
@@ -666,6 +750,8 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     Value<int?>? year,
     Value<double?>? ratingValue,
     Value<int>? ratingCount,
+    Value<int?>? priceIdr,
+    Value<double?>? sizeMl,
     Value<String>? brandGroup,
     Value<bool>? isCurated,
     Value<bool>? isPopular,
@@ -681,6 +767,8 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
       year: year ?? this.year,
       ratingValue: ratingValue ?? this.ratingValue,
       ratingCount: ratingCount ?? this.ratingCount,
+      priceIdr: priceIdr ?? this.priceIdr,
+      sizeMl: sizeMl ?? this.sizeMl,
       brandGroup: brandGroup ?? this.brandGroup,
       isCurated: isCurated ?? this.isCurated,
       isPopular: isPopular ?? this.isPopular,
@@ -716,6 +804,12 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     if (ratingCount.present) {
       map['rating_count'] = Variable<int>(ratingCount.value);
     }
+    if (priceIdr.present) {
+      map['price_idr'] = Variable<int>(priceIdr.value);
+    }
+    if (sizeMl.present) {
+      map['size_ml'] = Variable<double>(sizeMl.value);
+    }
     if (brandGroup.present) {
       map['brand_group'] = Variable<String>(brandGroup.value);
     }
@@ -745,6 +839,8 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
           ..write('year: $year, ')
           ..write('ratingValue: $ratingValue, ')
           ..write('ratingCount: $ratingCount, ')
+          ..write('priceIdr: $priceIdr, ')
+          ..write('sizeMl: $sizeMl, ')
           ..write('brandGroup: $brandGroup, ')
           ..write('isCurated: $isCurated, ')
           ..write('isPopular: $isPopular, ')
@@ -1539,6 +1635,8 @@ typedef $$CatalogPerfumesTableCreateCompanionBuilder =
       Value<int?> year,
       Value<double?> ratingValue,
       Value<int> ratingCount,
+      Value<int?> priceIdr,
+      Value<double?> sizeMl,
       required String brandGroup,
       Value<bool> isCurated,
       Value<bool> isPopular,
@@ -1555,6 +1653,8 @@ typedef $$CatalogPerfumesTableUpdateCompanionBuilder =
       Value<int?> year,
       Value<double?> ratingValue,
       Value<int> ratingCount,
+      Value<int?> priceIdr,
+      Value<double?> sizeMl,
       Value<String> brandGroup,
       Value<bool> isCurated,
       Value<bool> isPopular,
@@ -1659,6 +1759,16 @@ class $$CatalogPerfumesTableFilterComposer
 
   ColumnFilters<int> get ratingCount => $composableBuilder(
     column: $table.ratingCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get priceIdr => $composableBuilder(
+    column: $table.priceIdr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get sizeMl => $composableBuilder(
+    column: $table.sizeMl,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1787,6 +1897,16 @@ class $$CatalogPerfumesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get priceIdr => $composableBuilder(
+    column: $table.priceIdr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get sizeMl => $composableBuilder(
+    column: $table.sizeMl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get brandGroup => $composableBuilder(
     column: $table.brandGroup,
     builder: (column) => ColumnOrderings(column),
@@ -1849,6 +1969,12 @@ class $$CatalogPerfumesTableAnnotationComposer
     column: $table.ratingCount,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get priceIdr =>
+      $composableBuilder(column: $table.priceIdr, builder: (column) => column);
+
+  GeneratedColumn<double> get sizeMl =>
+      $composableBuilder(column: $table.sizeMl, builder: (column) => column);
 
   GeneratedColumn<String> get brandGroup => $composableBuilder(
     column: $table.brandGroup,
@@ -1961,6 +2087,8 @@ class $$CatalogPerfumesTableTableManager
                 Value<int?> year = const Value.absent(),
                 Value<double?> ratingValue = const Value.absent(),
                 Value<int> ratingCount = const Value.absent(),
+                Value<int?> priceIdr = const Value.absent(),
+                Value<double?> sizeMl = const Value.absent(),
                 Value<String> brandGroup = const Value.absent(),
                 Value<bool> isCurated = const Value.absent(),
                 Value<bool> isPopular = const Value.absent(),
@@ -1975,6 +2103,8 @@ class $$CatalogPerfumesTableTableManager
                 year: year,
                 ratingValue: ratingValue,
                 ratingCount: ratingCount,
+                priceIdr: priceIdr,
+                sizeMl: sizeMl,
                 brandGroup: brandGroup,
                 isCurated: isCurated,
                 isPopular: isPopular,
@@ -1991,6 +2121,8 @@ class $$CatalogPerfumesTableTableManager
                 Value<int?> year = const Value.absent(),
                 Value<double?> ratingValue = const Value.absent(),
                 Value<int> ratingCount = const Value.absent(),
+                Value<int?> priceIdr = const Value.absent(),
+                Value<double?> sizeMl = const Value.absent(),
                 required String brandGroup,
                 Value<bool> isCurated = const Value.absent(),
                 Value<bool> isPopular = const Value.absent(),
@@ -2005,6 +2137,8 @@ class $$CatalogPerfumesTableTableManager
                 year: year,
                 ratingValue: ratingValue,
                 ratingCount: ratingCount,
+                priceIdr: priceIdr,
+                sizeMl: sizeMl,
                 brandGroup: brandGroup,
                 isCurated: isCurated,
                 isPopular: isPopular,

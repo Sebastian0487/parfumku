@@ -4,50 +4,169 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:parfum_application_1/core/domain/scent.dart';
 
 import '../../tool/catalog/catalog_builder.dart';
+import '../../tool/catalog/note_accord_model.dart';
+
+List<Map<String, String>> _rows(String path) =>
+    readCsvRows(decodeCsvBytes(File(path).readAsBytesSync()));
 
 void main() {
-  late List<Map<String, String>> rows;
+  group('Fragrantica rows', () {
+    late List<RawCatalogRow> rows;
+    setUpAll(() {
+      rows = _rows(
+        'test/tool/fixtures/fra_sample.csv',
+      ).map(parseFragranticaRow).whereType<RawCatalogRow>().toList();
+    });
+    RawCatalogRow named(String n) => rows.firstWhere((r) => r.name == n);
 
-  setUpAll(() {
-    final bytes = File('test/tool/fixtures/sample.csv').readAsBytesSync();
-    rows = readCsvRows(decodeCsvBytes(bytes));
+    test('detects the format from the header', () {
+      final header = _rows('test/tool/fixtures/fra_sample.csv').first.keys;
+      expect(detectFormat(header), CatalogSource.fragrantica);
+    });
+
+    test('splits name and brand, keeps punctuation', () {
+      expect(named('9pm').brand, 'Afnan');
+      expect(named('Black Oudh').brand, 'Al Haramain Perfumes');
+      expect(named("L'Homme Ideal").brand, 'Guerlain');
+    });
+
+    test('reads gender, rating and thousands-separated count', () {
+      final r = named('9pm');
+      expect(r.gender, 'male');
+      expect(r.ratingValue, 4.5);
+      expect(r.ratingCount, 6865);
+      expect(named('Black Oudh').gender, 'unisex');
+      expect(named("L'Homme Ideal").ratingCount, 0);
+    });
+
+    test('keeps the first five accords in order', () {
+      expect(named('9pm').accords, [
+        'vanilla',
+        'amber',
+        'warm spicy',
+        'cinnamon',
+        'sweet',
+      ]);
+      expect(named('Mystery').accords, isEmpty);
+    });
+
+    test('parses note pyramid from the description (plural and singular)', () {
+      final r = named('9pm');
+      expect(r.notes[NoteLayer.top], [
+        'apple',
+        'cinnamon',
+        'wild lavender',
+        'bergamot',
+      ]);
+      expect(r.notes[NoteLayer.middle], [
+        'orange blossom',
+        'lily-of-the-valley',
+      ]);
+      expect(r.notes[NoteLayer.base], [
+        'vanilla',
+        'tonka bean',
+        'amber',
+        'patchouli',
+      ]);
+      expect(named('Black Oudh').notes[NoteLayer.middle], ['oud']);
+      expect(named("L'Homme Ideal").notes[NoteLayer.top], isEmpty);
+    });
   });
 
-  RawCatalogRow rowNamed(String name) => rows
-      .map(parseCsvRow)
-      .whereType<RawCatalogRow>()
-      .firstWhere((r) => r.name == name);
+  group('Indonesian local rows', () {
+    late List<RawCatalogRow> rows;
+    setUpAll(() {
+      rows = _rows(
+        'test/tool/fixtures/local_sample.csv',
+      ).map(parseLocalRow).whereType<RawCatalogRow>().toList();
+    });
 
-  group('parseCsvRow', () {
-    test('turns slugs into title case and reads comma decimals', () {
-      final row = rowNamed('Sauvage');
-      expect(row.brand, 'Dior');
-      expect(row.ratingValue, 4.1);
-      expect(row.ratingCount, 25000);
-      expect(row.gender, 'male');
-      expect(row.accords, [
-        'citrus',
-        'aromatic',
-        'fresh spicy',
-        'amber',
-        'musky',
+    test('detects the format from the header', () {
+      final header = _rows('test/tool/fixtures/local_sample.csv').first.keys;
+      expect(detectFormat(header), CatalogSource.local);
+    });
+
+    test('reads name, brand, price, size, gender and notes', () {
+      final r = rows.first;
+      expect(r.name, 'Glitch');
+      expect(r.brand, 'Mykonos');
+      expect(r.priceIdr, 249000);
+      expect(r.sizeMl, 50);
+      expect(r.gender, 'unisex');
+      expect(r.country, 'Indonesia');
+      expect(r.accords, isEmpty);
+      expect(r.notes[NoteLayer.top], [
+        'sicilian bergamot',
+        'apple',
+        'grapefruit',
       ]);
-      expect(row.notes[NoteLayer.top], ['bergamot', 'pepper']);
-      expect(row.notes[NoteLayer.base], ['ambroxan', 'cedar']);
+      expect(rows[1].gender, 'female');
+      expect(rows[2].priceIdr, isNull);
+    });
+  });
+
+  group('note → accord model', () {
+    final training = [
+      RawCatalogRow(
+        name: 'A',
+        brand: 'X',
+        ratingCount: 10,
+        accords: const ['vanilla', 'sweet'],
+        notes: const {
+          NoteLayer.base: ['vanilla', 'tonka bean'],
+        },
+      ),
+      RawCatalogRow(
+        name: 'B',
+        brand: 'X',
+        ratingCount: 10,
+        accords: const ['citrus', 'fresh'],
+        notes: const {
+          NoteLayer.top: ['bergamot', 'lemon'],
+        },
+      ),
+    ];
+    final model = NoteAccordModel.train(training, minNoteCount: 1);
+
+    test(
+      'prefers accords specific to a note over accords common everywhere',
+      () {
+        RawCatalogRow row(List<String> accords, List<String> notes) =>
+            RawCatalogRow(
+              name: 'x',
+              brand: 'y',
+              ratingCount: 1,
+              accords: accords,
+              notes: {NoteLayer.base: notes},
+            );
+        final biased = NoteAccordModel.train([
+          row(['woody', 'vanilla'], ['vanilla']),
+          row(['woody', 'citrus'], ['bergamot']),
+          row(['woody', 'citrus'], ['lemon']),
+          row(['woody', 'aromatic'], ['lavender']),
+        ], minNoteCount: 1);
+        expect(biased.inferAccords(['vanilla']).first, 'vanilla');
+      },
+    );
+
+    test('ignores notes seen fewer than minNoteCount times', () {
+      final strict = NoteAccordModel.train(training, minNoteCount: 2);
+      expect(strict.inferAccords(['vanilla']), isEmpty);
     });
 
-    test('keeps rows without accords (still searchable)', () {
-      expect(rowNamed('Mystery').accords, isEmpty);
+    test('infers accords from known notes, best first', () {
+      expect(model.inferAccords(['vanilla', 'bergamot', 'vanilla']).take(2), [
+        'vanilla',
+        'sweet',
+      ]);
     });
 
-    test('handles quoted names with apostrophes and accents', () {
-      expect(rowNamed("Eau D'issey Pour Homme").ratingValue, 3.6);
-      expect(rowNamed('Côte D Azur').accords, ['aquatic', 'fresh']);
+    test('falls back to the last word of an unknown note', () {
+      expect(model.inferAccords(['sicilian bergamot']).first, 'citrus');
     });
 
-    test('rejects rows without name or brand', () {
-      expect(parseCsvRow({'Perfume': '', 'Brand': 'x'}), isNull);
-      expect(rows.map(parseCsvRow).whereType<RawCatalogRow>(), hasLength(6));
+    test('unknown notes give no accords', () {
+      expect(model.inferAccords(['unobtainium']), isEmpty);
     });
   });
 
@@ -58,16 +177,16 @@ void main() {
         resolveBrandGroup('Afnan', 'United Arab Emirates', {}),
         BrandGroup.timurTengah,
       );
-      expect(resolveBrandGroup('Dior', 'France', {}), BrandGroup.designer);
+      expect(resolveBrandGroup('Dior', null, {}), BrandGroup.designer);
     });
 
     test('override wins, matched on folded brand', () {
       expect(
-        resolveBrandGroup('Creed', 'France', {'creed': BrandGroup.niche}),
+        resolveBrandGroup('Creed', null, {'creed': BrandGroup.niche}),
         BrandGroup.niche,
       );
       expect(
-        resolveBrandGroup('Ahmed Al-Maghribi', 'France', {
+        resolveBrandGroup('Ahmed Al-Maghribi', null, {
           'ahmed al maghribi': BrandGroup.timurTengah,
         }),
         BrandGroup.timurTengah,
@@ -76,13 +195,19 @@ void main() {
   });
 
   group('assignPopularity', () {
-    BuiltPerfume item(String name, int count, BrandGroup group) => BuiltPerfume(
+    BuiltPerfume item(
+      String name,
+      int count,
+      BrandGroup group, {
+      bool store = false,
+    }) => BuiltPerfume(
       name: name,
       brand: 'B',
       brandGroup: group,
       ratingCount: count,
       accords: const ['woody'],
       notes: const {},
+      listedInStore: store,
     );
 
     test('top 40% per group become popular', () {
@@ -115,6 +240,16 @@ void main() {
       expect(items.single.isPopular, isFalse);
     });
 
+    test(
+      'store-listed perfumes without ratings are available with a neutral score',
+      () {
+        final items = [item('store', 0, BrandGroup.lokal, store: true)];
+        assignPopularity(items);
+        expect(items.single.isPopular, isTrue);
+        expect(items.single.popularityScore, 0.5);
+      },
+    );
+
     test('curated entries keep their own popular flag', () {
       final curated = BuiltPerfume(
         name: 'C',
@@ -133,7 +268,7 @@ void main() {
   });
 
   test(
-    'mergeCurated replaces an existing CSV entry with the same name+brand',
+    'mergeCurated replaces an existing entry and keeps price and rating',
     () {
       final base = [
         BuiltPerfume(
@@ -141,8 +276,11 @@ void main() {
           brand: 'HMNS',
           brandGroup: BrandGroup.lokal,
           ratingCount: 40,
+          priceIdr: 350000,
+          sizeMl: 100,
           accords: const ['woody'],
           notes: const {},
+          listedInStore: true,
         ),
       ];
       final curated = [
@@ -162,6 +300,53 @@ void main() {
       expect(merged.single.accords, ['warm spicy', 'oud']);
       expect(merged.single.isCurated, isTrue);
       expect(merged.single.ratingCount, 40);
+      expect(merged.single.priceIdr, 350000);
     },
   );
+
+  test(
+    'withoutUnusedNotes drops notes only for perfumes that are not recommendable',
+    () {
+      BuiltPerfume p(String name, {required bool popular}) => BuiltPerfume(
+        name: name,
+        brand: 'B',
+        brandGroup: BrandGroup.designer,
+        ratingCount: 1,
+        accords: const ['woody'],
+        notes: const {
+          NoteLayer.top: ['bergamot'],
+        },
+      )..isPopular = popular;
+      final result = withoutUnusedNotes([
+        p('keep', popular: true),
+        p('trim', popular: false),
+      ]);
+      expect(result.first.notes[NoteLayer.top], ['bergamot']);
+      expect(result.last.notes, isEmpty);
+      expect(result.last.accords, ['woody']);
+      expect(result.last.isPopular, isFalse);
+    },
+  );
+
+  test('dedupeByKey keeps the first entry per name+brand', () {
+    final items = dedupeByKey([
+      BuiltPerfume(
+        name: 'A',
+        brand: 'B',
+        brandGroup: BrandGroup.lokal,
+        ratingCount: 1,
+        accords: const ['x'],
+        notes: const {},
+      ),
+      BuiltPerfume(
+        name: 'a',
+        brand: 'b',
+        brandGroup: BrandGroup.lokal,
+        ratingCount: 2,
+        accords: const ['y'],
+        notes: const {},
+      ),
+    ]);
+    expect(items.single.ratingCount, 1);
+  });
 }

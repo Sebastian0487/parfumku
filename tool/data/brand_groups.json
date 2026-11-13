@@ -4,16 +4,24 @@
     "Parfums de Marly", "Xerjoff", "Nishane", "By Kilian", "Kilian", "Diptyque", "Memo Paris",
     "Frederic Malle", "Editions de Parfums Frederic Malle", "Roja Dove", "Roja Parfums",
     "Maison Margiela", "Mancera", "Montale", "Tiziana Terenzi", "Clive Christian",
-    "Serge Lutens", "Penhaligon's", "Juliette Has a Gun", "Ex Nihilo", "Louis Vuitton"
+    "Serge Lutens", "Penhaligon s", "Juliette Has a Gun", "Ex Nihilo", "Louis Vuitton",
+    "Zoologist Perfumes", "Orto Parisi", "Nasomatto", "Atelier Cologne", "Acqua di Parma",
+    "Bond No 9", "Parfums MDCI", "Boadicea the Victorious", "Floraiku", "Kayali Fragrances",
+    "Maison Crivelli", "Electimuss", "Sospiro Perfumes", "Marc Antoine Barrois", "Vilhelm Parfumerie",
+    "Escentric Molecules", "Matiere Premiere", "BDK Parfums", "Goldfield & Banks Australia"
   ],
   "lokal": [
-    "HMNS", "Mykonos", "Velixir", "Saff & Co", "Saff and Co", "Onix Fragrance", "Alchemist",
-    "Carl & Claire", "Kahf", "Evangeline", "Hint", "Lilith & Eve", "Scentplus", "Mine Perfumery"
+    "HMNS", "Mykonos", "Velixir", "Saff & Co", "Saff and Co", "Onix Fragrance", "Onix", "Alchemist",
+    "Alchemist Fragrance", "Carl & Claire", "Kahf", "Evangeline", "Hint", "Lilith & Eve",
+    "Scentplus", "Mine Perfumery", "Mine. Perfumery"
   ],
   "timurTengah": [
-    "Afnan", "Khadlaj", "Zimaya", "Ahmed Al Maghribi", "Lattafa", "Lattafa Perfumes", "Armaf",
-    "Rasasi", "Al Haramain", "Al Haramain Perfumes", "Maison Alhambra", "Swiss Arabian",
-    "Ajmal", "Arabian Oud", "Rayhaan", "French Avenue", "Fragrance World", "Paris Corner",
-    "Al Rehab", "Ard Al Zaafaran", "Nabeel", "Asdaaf", "Emir"
+    "Afnan", "Khadlaj", "Khadlaj Perfumes", "Zimaya", "Ahmed Al Maghribi", "Lattafa",
+    "Lattafa Perfumes", "Armaf", "Rasasi", "Al Haramain", "Al Haramain Perfumes", "Maison Alhambra",
+    "Swiss Arabian", "Ajmal", "Arabian Oud", "Rayhaan", "French Avenue", "Fragrance World",
+    "Paris Corner", "Al Rehab", "Ard Al Zaafaran", "Nabeel", "Asdaaf", "Emir", "Abdul Samad Al Qurashi",
+    "Arabian Oud", "Nusuk", "Anfas Alkhaleej", "Riiffs", "Ibraheem Al Qurashi", "Al Wataniah",
+    "Gissah", "Ghawali", "Lattafa Pride", "Orientica", "Dar Al Teeb", "Junaid Perfumes",
+    "Surrati", "Rihanah", "Hamidi", "Atyab Al Marshoud", "Oud Elite", "Amouroud"
   ]
 }

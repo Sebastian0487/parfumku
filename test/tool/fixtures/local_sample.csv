@@ -1,0 +1,4 @@
+No,ID_Perfume,perfume,brand,price,size,concentrate,top notes,mid notes,base notes,situation,gender
+1,HRMN-0001,glitch,mykonos,249000,50,XDP,"sicilian bergamot, apple, grapefruit.","Lavender, pink pepper, vanilla","white musk, cedarwood, amber",Day,unisex
+4,HRMN-0004,Pink Drops,mykonos,189000,50,XDP,"Strawberry Preserve, Almond, Caramel","Milk, Heliotrope","Vanilla, White musk",Night,Female
+6,HRMN-0006,Down to Earth,mykonos,,,XDP,"Fig, Bergamot","Cashmere Wood","Vetiver, Cedar",Night,Male

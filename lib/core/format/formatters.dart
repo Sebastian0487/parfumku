@@ -45,3 +45,10 @@ String formatMonthYear(DateTime date) =>
     DateFormat('MMM y', 'id_ID').format(date);
 
 String formatPercent(double fraction) => '${(fraction * 100).round()}%';
+
+String? formatPriceSize(int? price, double? sizeMl) {
+  if (price == null) return null;
+  return sizeMl == null
+      ? formatRupiah(price)
+      : '${formatRupiah(price)} / ${formatMl(sizeMl)}';
+}

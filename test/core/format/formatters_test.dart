@@ -31,6 +31,12 @@ void main() {
     expect(formatMlPerSpray(0.2), '0,2 ml');
   });
 
+  test('formatPriceSize shows store price with bottle size', () {
+    expect(formatPriceSize(249000, 50), 'Rp249.000 / 50 ml');
+    expect(formatPriceSize(249000, null), 'Rp249.000');
+    expect(formatPriceSize(null, 50), isNull);
+  });
+
   test('formatRupiah formats without decimals', () {
     expect(formatRupiah(1250000), 'Rp1.250.000');
   });

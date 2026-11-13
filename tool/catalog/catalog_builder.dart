@@ -8,15 +8,18 @@ import 'package:parfum_application_1/core/domain/scent.dart';
 
 import 'csv_mapping.dart';
 
+export 'csv_mapping.dart' show CatalogSource;
+
 class RawCatalogRow {
   const RawCatalogRow({
     required this.name,
     required this.brand,
     this.country,
     this.gender,
-    this.year,
     this.ratingValue,
     required this.ratingCount,
+    this.priceIdr,
+    this.sizeMl,
     required this.accords,
     required this.notes,
   });
@@ -25,11 +28,14 @@ class RawCatalogRow {
   final String brand;
   final String? country;
   final String? gender;
-  final int? year;
   final double? ratingValue;
   final int ratingCount;
+  final int? priceIdr;
+  final double? sizeMl;
   final List<String> accords;
   final Map<NoteLayer, List<String>> notes;
+
+  Iterable<String> get allNotes => notes.values.expand((n) => n);
 }
 
 class BuiltPerfume {
@@ -38,28 +44,32 @@ class BuiltPerfume {
     required this.brand,
     this.country,
     this.gender,
-    this.year,
     this.ratingValue,
     required this.ratingCount,
+    this.priceIdr,
+    this.sizeMl,
     required this.brandGroup,
     required this.accords,
     required this.notes,
     this.isCurated = false,
     this.curatedPopular = false,
+    this.listedInStore = false,
   });
 
   final String name;
   final String brand;
   final String? country;
   final String? gender;
-  final int? year;
   final double? ratingValue;
   final int ratingCount;
+  final int? priceIdr;
+  final double? sizeMl;
   final BrandGroup brandGroup;
   final List<String> accords;
   final Map<NoteLayer, List<String>> notes;
   final bool isCurated;
   final bool curatedPopular;
+  final bool listedInStore;
   bool isPopular = false;
   double popularityScore = 0;
 
@@ -82,10 +92,7 @@ String decodeCsvBytes(List<int> bytes) {
 }
 
 List<Map<String, String>> readCsvRows(String content) {
-  final table = Csv(
-    fieldDelimiter: kCsvDelimiter,
-    autoDetect: false,
-  ).decode(content);
+  final table = Csv(fieldDelimiter: ',', autoDetect: false).decode(content);
   if (table.isEmpty) return [];
   final header = table.first.map((h) => h.toString().trim()).toList();
   return [
@@ -98,50 +105,104 @@ List<Map<String, String>> readCsvRows(String content) {
   ];
 }
 
-String _titleCase(String slug) {
-  final text = slug.replaceAll('-', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
-  if (text != text.toLowerCase()) return text;
-  return text
+CatalogSource? detectFormat(Iterable<String> header) {
+  final columns = header.toSet();
+  if (columns.containsAll([FragranticaColumns.name, FragranticaColumns.url])) {
+    return CatalogSource.fragrantica;
+  }
+  if (columns.containsAll([
+    LocalColumns.name,
+    LocalColumns.brand,
+    LocalColumns.top,
+  ])) {
+    return CatalogSource.local;
+  }
+  return null;
+}
+
+String _titleCaseIfLower(String text) {
+  final clean = text.replaceAll(RegExp(r'\s+'), ' ').trim();
+  if (clean != clean.toLowerCase()) return clean;
+  return clean
       .split(' ')
       .map((w) => w.isEmpty ? w : w[0].toUpperCase() + w.substring(1))
       .join(' ');
 }
 
-List<String> _splitList(String? value) => (value ?? '')
-    .split(',')
-    .map((s) => s.trim().toLowerCase())
+List<String> _splitNotes(String? value) => (value ?? '')
+    .split(RegExp(r',|\s+and\s+'))
+    .map((s) => s.trim().replaceAll(RegExp(r'\.+$'), '').toLowerCase())
     .where((s) => s.isNotEmpty && s != 'unknown')
     .toList();
 
-double? _parseRating(String? value) =>
-    double.tryParse((value ?? '').trim().replaceAll(',', '.'));
+int _parseCount(String? value) =>
+    int.tryParse((value ?? '').replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
 
-RawCatalogRow? parseCsvRow(Map<String, String> row) {
-  final name = (row[CsvColumns.name] ?? '').trim();
-  final brand = (row[CsvColumns.brand] ?? '').trim();
-  if (name.isEmpty || brand.isEmpty) return null;
-  final country = (row[CsvColumns.country] ?? '').trim();
+final _urlPattern = RegExp(r'/perfume/([^/]+)/([^/]+)-\d+\.html');
+final _pyramidPattern = RegExp(
+  r'Top notes? (?:is|are) (.+?); middle notes? (?:is|are) (.+?); '
+  r'base notes? (?:is|are) (.+?)\.(?:\s|$)',
+);
+final _accordPattern = RegExp(r"'([^']+)'");
+
+RawCatalogRow? parseFragranticaRow(Map<String, String> row) {
+  final url = _urlPattern.firstMatch(row[FragranticaColumns.url] ?? '');
+  if (url == null) return null;
+  final brand = url.group(1)!.replaceAll('-', ' ');
+  final genderText = (row[FragranticaColumns.gender] ?? '').trim();
+
+  var name = (row[FragranticaColumns.name] ?? '').trim();
+  if (genderText.isNotEmpty && name.endsWith(genderText)) {
+    name = name.substring(0, name.length - genderText.length).trim();
+  }
+  if (name.toLowerCase().endsWith(' ${brand.toLowerCase()}')) {
+    name = name.substring(0, name.length - brand.length - 1).trim();
+  } else {
+    name = url.group(2)!.replaceAll('-', ' ');
+  }
+  if (name.isEmpty) return null;
+
+  final pyramid = _pyramidPattern.firstMatch(
+    row[FragranticaColumns.description] ?? '',
+  );
   return RawCatalogRow(
-    name: _titleCase(name),
-    brand: _titleCase(brand),
-    country: country.isEmpty ? null : country,
-    gender: kGenderMap[(row[CsvColumns.gender] ?? '').trim().toLowerCase()],
-    year: int.tryParse((row[CsvColumns.year] ?? '').trim()),
-    ratingValue: _parseRating(row[CsvColumns.ratingValue]),
-    ratingCount:
-        int.tryParse(
-          (row[CsvColumns.ratingCount] ?? '').replaceAll(RegExp(r'[^0-9]'), ''),
-        ) ??
-        0,
+    name: name,
+    brand: brand,
+    gender: kFragranticaGender[genderText],
+    ratingValue: double.tryParse(row[FragranticaColumns.ratingValue] ?? ''),
+    ratingCount: _parseCount(row[FragranticaColumns.ratingCount]),
     accords: [
-      for (final column in CsvColumns.accords)
-        if ((row[column] ?? '').trim().isNotEmpty)
-          row[column]!.trim().toLowerCase(),
-    ],
+      for (final m in _accordPattern.allMatches(
+        row[FragranticaColumns.accords] ?? '',
+      ))
+        m.group(1)!.trim().toLowerCase(),
+    ].take(kMaxAccords).toList(),
     notes: {
-      NoteLayer.top: _splitList(row[CsvColumns.top]),
-      NoteLayer.middle: _splitList(row[CsvColumns.middle]),
-      NoteLayer.base: _splitList(row[CsvColumns.base]),
+      NoteLayer.top: _splitNotes(pyramid?.group(1)),
+      NoteLayer.middle: _splitNotes(pyramid?.group(2)),
+      NoteLayer.base: _splitNotes(pyramid?.group(3)),
+    },
+  );
+}
+
+RawCatalogRow? parseLocalRow(Map<String, String> row) {
+  final name = (row[LocalColumns.name] ?? '').trim();
+  final brand = (row[LocalColumns.brand] ?? '').trim();
+  if (name.isEmpty || brand.isEmpty) return null;
+  final price = _parseCount(row[LocalColumns.price]);
+  return RawCatalogRow(
+    name: _titleCaseIfLower(name),
+    brand: _titleCaseIfLower(brand),
+    country: 'Indonesia',
+    gender: kLocalGender[(row[LocalColumns.gender] ?? '').trim().toLowerCase()],
+    ratingCount: 0,
+    priceIdr: price == 0 ? null : price,
+    sizeMl: double.tryParse((row[LocalColumns.size] ?? '').trim()),
+    accords: const [],
+    notes: {
+      NoteLayer.top: _splitNotes(row[LocalColumns.top]),
+      NoteLayer.middle: _splitNotes(row[LocalColumns.middle]),
+      NoteLayer.base: _splitNotes(row[LocalColumns.base]),
     },
   );
 }
@@ -169,18 +230,22 @@ Map<String, BrandGroup> parseBrandGroupOverrides(String json) {
 
 BuiltPerfume buildFromRow(
   RawCatalogRow row,
-  Map<String, BrandGroup> overrides,
-) => BuiltPerfume(
+  Map<String, BrandGroup> overrides, {
+  List<String>? accords,
+  bool listedInStore = false,
+}) => BuiltPerfume(
   name: row.name,
   brand: row.brand,
   country: row.country,
   gender: row.gender,
-  year: row.year,
   ratingValue: row.ratingValue,
   ratingCount: row.ratingCount,
+  priceIdr: row.priceIdr,
+  sizeMl: row.sizeMl,
   brandGroup: resolveBrandGroup(row.brand, row.country, overrides),
-  accords: row.accords,
+  accords: accords ?? row.accords,
   notes: row.notes,
+  listedInStore: listedInStore,
 );
 
 List<BuiltPerfume> parseCurated(String json) {
@@ -207,6 +272,14 @@ List<BuiltPerfume> parseCurated(String json) {
   ];
 }
 
+List<BuiltPerfume> dedupeByKey(Iterable<BuiltPerfume> items) {
+  final byKey = <String, BuiltPerfume>{};
+  for (final p in items) {
+    byKey.putIfAbsent(p.key, () => p);
+  }
+  return byKey.values.toList();
+}
+
 List<BuiltPerfume> mergeCurated(
   List<BuiltPerfume> base,
   List<BuiltPerfume> curated,
@@ -221,18 +294,22 @@ List<BuiltPerfume> mergeCurated(
             brand: c.brand,
             country: existing.country,
             gender: c.gender ?? existing.gender,
-            year: existing.year,
             ratingValue: existing.ratingValue,
             ratingCount: existing.ratingCount,
+            priceIdr: existing.priceIdr,
+            sizeMl: existing.sizeMl,
             brandGroup: c.brandGroup,
             accords: c.accords,
             notes: c.notes,
             isCurated: true,
             curatedPopular: c.curatedPopular,
+            listedInStore: existing.listedInStore,
           );
   }
   return byKey.values.toList();
 }
+
+const kStorePopularityScore = 0.5;
 
 void assignPopularity(List<BuiltPerfume> items) {
   final groups = <BrandGroup, List<BuiltPerfume>>{};
@@ -240,6 +317,9 @@ void assignPopularity(List<BuiltPerfume> items) {
     if (p.isCurated) {
       p.isPopular = p.curatedPopular;
       p.popularityScore = p.curatedPopular ? 1.0 : 0.5;
+    } else if (p.listedInStore && p.ratingCount == 0) {
+      p.isPopular = true;
+      p.popularityScore = kStorePopularityScore;
     } else {
       groups.putIfAbsent(p.brandGroup, () => []).add(p);
     }
@@ -259,6 +339,31 @@ void assignPopularity(List<BuiltPerfume> items) {
   }
 }
 
+List<BuiltPerfume> withoutUnusedNotes(List<BuiltPerfume> items) => [
+  for (final p in items)
+    if (p.isPopular)
+      p
+    else
+      BuiltPerfume(
+          name: p.name,
+          brand: p.brand,
+          country: p.country,
+          gender: p.gender,
+          ratingValue: p.ratingValue,
+          ratingCount: p.ratingCount,
+          priceIdr: p.priceIdr,
+          sizeMl: p.sizeMl,
+          brandGroup: p.brandGroup,
+          accords: p.accords,
+          notes: const {},
+          isCurated: p.isCurated,
+          curatedPopular: p.curatedPopular,
+          listedInStore: p.listedInStore,
+        )
+        ..isPopular = p.isPopular
+        ..popularityScore = p.popularityScore,
+];
+
 Future<void> writeCatalog(CatalogDatabase db, List<BuiltPerfume> items) async {
   await db.transaction(() async {
     for (final p in items) {
@@ -270,9 +375,10 @@ Future<void> writeCatalog(CatalogDatabase db, List<BuiltPerfume> items) async {
               brand: p.brand,
               country: Value(p.country),
               gender: Value(p.gender),
-              year: Value(p.year),
               ratingValue: Value(p.ratingValue),
               ratingCount: Value(p.ratingCount),
+              priceIdr: Value(p.priceIdr),
+              sizeMl: Value(p.sizeMl),
               brandGroup: p.brandGroup.name,
               isCurated: Value(p.isCurated),
               isPopular: Value(p.isPopular),

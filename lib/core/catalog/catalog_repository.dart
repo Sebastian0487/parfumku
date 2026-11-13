@@ -114,6 +114,8 @@ class CatalogRepository {
           gender: r.gender,
           brandGroup: BrandGroup.fromName(r.brandGroup),
           ratingCount: r.ratingCount,
+          priceIdr: r.priceIdr,
+          sizeMl: r.sizeMl,
           popularityScore: r.popularityScore,
           isPopular: r.isPopular,
           accords: (accordsById[r.id] ?? [])

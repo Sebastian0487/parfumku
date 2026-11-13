@@ -1,26 +1,33 @@
-const kCsvDelimiter = ';';
+enum CatalogSource { fragrantica, local }
 
-abstract final class CsvColumns {
-  static const name = 'Perfume';
-  static const brand = 'Brand';
-  static const country = 'Country';
+abstract final class FragranticaColumns {
+  static const name = 'Name';
   static const gender = 'Gender';
   static const ratingValue = 'Rating Value';
   static const ratingCount = 'Rating Count';
-  static const year = 'Year';
-  static const top = 'Top';
-  static const middle = 'Middle';
-  static const base = 'Base';
-  static const accords = [
-    'mainaccord1',
-    'mainaccord2',
-    'mainaccord3',
-    'mainaccord4',
-    'mainaccord5',
-  ];
+  static const accords = 'Main Accords';
+  static const description = 'Description';
+  static const url = 'url';
 }
 
-const kGenderMap = {'men': 'male', 'women': 'female', 'unisex': 'unisex'};
+abstract final class LocalColumns {
+  static const name = 'perfume';
+  static const brand = 'brand';
+  static const price = 'price';
+  static const size = 'size';
+  static const top = 'top notes';
+  static const middle = 'mid notes';
+  static const base = 'base notes';
+  static const gender = 'gender';
+}
+
+const kFragranticaGender = {
+  'for men': 'male',
+  'for women': 'female',
+  'for women and men': 'unisex',
+};
+
+const kLocalGender = {'male': 'male', 'female': 'female', 'unisex': 'unisex'};
 
 const kMiddleEastCountries = {
   'United Arab Emirates',
@@ -30,3 +37,5 @@ const kMiddleEastCountries = {
   'Qatar',
   'Bahrain',
 };
+
+const kMaxAccords = 5;

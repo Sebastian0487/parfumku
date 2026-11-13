@@ -4,17 +4,17 @@ import 'package:drift/native.dart';
 import 'package:parfum_application_1/core/catalog/catalog_database.dart';
 
 import 'catalog/catalog_builder.dart';
+import 'catalog/note_accord_model.dart';
 
 const _outputPath = 'assets/catalog/catalog.db';
 
 Future<void> main(List<String> args) async {
   if (args.isEmpty) {
-    stderr.writeln('usage: dart run tool/build_catalog.dart <kaggle.csv>');
+    stderr.writeln(
+      'usage: dart run tool/build_catalog.dart <fragrantica.csv> [local.csv ...]',
+    );
     exit(2);
   }
-  final csvRows = readCsvRows(
-    decodeCsvBytes(File(args.first).readAsBytesSync()),
-  );
   final overrides = parseBrandGroupOverrides(
     File('tool/data/brand_groups.json').readAsStringSync(),
   );
@@ -22,29 +22,63 @@ Future<void> main(List<String> args) async {
     File('tool/data/curated.json').readAsStringSync(),
   );
 
-  final parsed = csvRows.map(parseCsvRow).whereType<RawCatalogRow>().toList();
-  final items = mergeCurated([
-    for (final row in parsed) buildFromRow(row, overrides),
-  ], curated);
+  final fragrantica = <RawCatalogRow>[];
+  final local = <RawCatalogRow>[];
+  for (final path in args) {
+    final rows = readCsvRows(decodeCsvBytes(File(path).readAsBytesSync()));
+    switch (detectFormat(rows.isEmpty ? const [] : rows.first.keys)) {
+      case CatalogSource.fragrantica:
+        fragrantica.addAll(
+          rows.map(parseFragranticaRow).whereType<RawCatalogRow>(),
+        );
+      case CatalogSource.local:
+        local.addAll(rows.map(parseLocalRow).whereType<RawCatalogRow>());
+      case null:
+        stderr.writeln('unknown CSV format: $path');
+        exit(1);
+    }
+    stdout.writeln('$path: ${rows.length} rows');
+  }
+
+  final model = NoteAccordModel.train(fragrantica);
+  var localWithoutAccords = 0;
+  final localBuilt = [
+    for (final row in local)
+      buildFromRow(
+        row,
+        overrides,
+        accords: model.inferAccords(row.allNotes),
+        listedInStore: true,
+      ),
+  ];
+  localWithoutAccords = localBuilt.where((p) => p.accords.isEmpty).length;
+
+  final items = mergeCurated(
+    dedupeByKey([
+      for (final row in fragrantica) buildFromRow(row, overrides),
+      ...localBuilt,
+    ]),
+    curated,
+  );
   assignPopularity(items);
 
   final out = File(_outputPath);
   out.parent.createSync(recursive: true);
   if (out.existsSync()) out.deleteSync();
   final db = CatalogDatabase(NativeDatabase(out));
-  await writeCatalog(db, items);
+  await writeCatalog(db, withoutUnusedNotes(items));
   await db.customStatement('VACUUM');
   await db.close();
 
   stdout.writeln(
-    'CSV rows: ${csvRows.length}, parsed: ${parsed.length}, '
-    'skipped: ${csvRows.length - parsed.length}, curated: ${curated.length}',
+    'fragrantica: ${fragrantica.length}, local: ${local.length} '
+    '(no inferred accords: $localWithoutAccords), curated: ${curated.length}',
   );
   for (final group in items.map((p) => p.brandGroup).toSet()) {
     final members = items.where((p) => p.brandGroup == group);
     stdout.writeln(
       '${group.name}: ${members.length} '
-      '(popular ${members.where((p) => p.isPopular).length})',
+      '(recommendable ${members.where((p) => p.isPopular && p.accords.isNotEmpty).length})',
     );
   }
   stdout.writeln(

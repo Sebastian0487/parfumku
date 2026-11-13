@@ -8,6 +8,8 @@ class CatalogPerfume {
     this.gender,
     required this.brandGroup,
     required this.ratingCount,
+    this.priceIdr,
+    this.sizeMl,
     required this.popularityScore,
     required this.isPopular,
     required this.accords,
@@ -20,6 +22,8 @@ class CatalogPerfume {
   final String? gender;
   final BrandGroup brandGroup;
   final int ratingCount;
+  final int? priceIdr;
+  final double? sizeMl;
   final double popularityScore;
   final bool isPopular;
   final List<AccordWeight> accords;

@@ -156,7 +156,7 @@ Saat pengguna meminta "segarkan dokumen teknis" (atau menyebut dokumen tertentu)
 Diisi agent pada bootstrap langkah 1 (dari README/skrip/CI); koreksi bila perlu.
 
 - **Analisis:** `flutter analyze` · **Test:** `flutter test` · **Generate kode:** `dart run build_runner build --delete-conflicting-outputs` · **Jalankan:** `flutter run`
-- **Backend/DB:** offline (drift/SQLite); katalog: `dart run tool/build_catalog.dart tool/data/raw/<file>.csv` · **Build:** `flutter build apk --release`
+- **Backend/DB:** offline (drift/SQLite); katalog: `dart run tool/build_catalog.dart "tool/data/raw/fra_perfumes.csv" "tool/data/raw/Parfume Lokal Indonesian.csv"` · **Build:** `flutter build apk --release`
 
 ## Catatan
 
