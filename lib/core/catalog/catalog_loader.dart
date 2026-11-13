@@ -6,11 +6,14 @@ import 'package:path_provider/path_provider.dart';
 
 import 'catalog_database.dart';
 
+bool catalogNeedsCopy(File target, int assetLength) =>
+    !target.existsSync() || target.lengthSync() != assetLength;
+
 Future<File> ensureCatalogFile() async {
   final dir = await getApplicationSupportDirectory();
   final target = File(p.join(dir.path, 'catalog_v$kCatalogVersion.db'));
-  if (!target.existsSync()) {
-    final data = await rootBundle.load('assets/catalog/catalog.db');
+  final data = await rootBundle.load('assets/catalog/catalog.db');
+  if (catalogNeedsCopy(target, data.lengthInBytes)) {
     await target.writeAsBytes(
       data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
       flush: true,
