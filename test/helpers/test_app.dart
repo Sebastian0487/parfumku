@@ -59,6 +59,16 @@ Widget wrapScreen(TestDbs dbs, Widget child) => ProviderScope(
   child: MaterialApp(theme: buildAppTheme(), home: child),
 );
 
+Future<void> settleDb(WidgetTester tester) async {
+  for (var i = 0; i < 3; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 30)),
+    );
+    await tester.pump();
+  }
+  await tester.pumpAndSettle();
+}
+
 Future<void> finish(WidgetTester tester, TestDbs dbs) async {
   await tester.pumpWidget(const SizedBox.shrink());
   await tester.pump(Duration.zero);

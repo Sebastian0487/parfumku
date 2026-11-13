@@ -9,6 +9,7 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../finance/ui/sell_bottle_sheet.dart';
+import '../../today/ui/occasion_editor.dart';
 import '../../usage/ui/bottle_usage_section.dart';
 import '../domain/collection_models.dart';
 import 'bottle_form.dart';
@@ -141,6 +142,8 @@ class PerfumeDetailScreen extends ConsumerWidget {
                       '${_layerLabel(layer)}: ${p.notes[layer]!.join(', ')}',
                     ),
                   ),
+              const SizedBox(height: AppTokens.spacingMd),
+              OccasionEditor(bottle: p),
               const SectionHeader('Botol'),
               for (final b in bottles) ...[
                 BottleCard(
