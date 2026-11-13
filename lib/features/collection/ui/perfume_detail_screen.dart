@@ -8,6 +8,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/section_header.dart';
+import '../../usage/ui/bottle_usage_section.dart';
 import '../domain/collection_models.dart';
 import 'bottle_form.dart';
 import 'remaining_bar.dart';
@@ -141,7 +142,10 @@ class PerfumeDetailScreen extends ConsumerWidget {
                   ),
               const SectionHeader('Botol'),
               for (final b in bottles) ...[
-                BottleCard(bottle: b),
+                BottleCard(
+                  bottle: b,
+                  footer: BottleUsageSection(bottle: b),
+                ),
                 const SizedBox(height: AppTokens.spacingSm),
               ],
               const SizedBox(height: 80),
@@ -160,10 +164,10 @@ class PerfumeDetailScreen extends ConsumerWidget {
 }
 
 class BottleCard extends StatelessWidget {
-  const BottleCard({super.key, required this.bottle, this.actions = const []});
+  const BottleCard({super.key, required this.bottle, this.footer});
 
   final BottleSnapshot bottle;
-  final List<Widget> actions;
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -197,9 +201,9 @@ class BottleCard extends StatelessWidget {
               '${b.store != null ? ' · ${b.store}' : ''}',
               style: text.bodySmall,
             ),
-          if (actions.isNotEmpty) ...[
+          if (footer != null) ...[
             const SizedBox(height: AppTokens.spacingSm),
-            Wrap(spacing: AppTokens.spacingSm, children: actions),
+            footer!,
           ],
         ],
       ),
