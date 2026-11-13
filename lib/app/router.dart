@@ -5,6 +5,7 @@ import '../features/collection/ui/collection_screen.dart';
 import '../features/collection/ui/perfume_detail_screen.dart';
 import '../features/finance/ui/finance_screen.dart';
 import '../features/insights/ui/scent_profile_screen.dart';
+import '../features/recommendation/ui/recommendation_screen.dart';
 import 'placeholder_screen.dart';
 import 'shell.dart';
 
@@ -46,7 +47,7 @@ GoRouter buildRouter() => GoRouter(
           routes: [
             GoRoute(
               path: '/rekomendasi',
-              builder: (_, _) => const PlaceholderScreen('Rekomendasi'),
+              builder: (_, _) => const RecommendationScreen(),
             ),
           ],
         ),
