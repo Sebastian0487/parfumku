@@ -5,7 +5,7 @@
 | **ID / berkas** | `docs/product/changes/2026-11-13-mvp-pengelola-parfum.md` |
 | **Tipe** | `Fitur baru` |
 | **Pemohon** | pemilik proyek · **Tanggal:** 2026-11-13 · **Prioritas:** tinggi |
-| **Status** | `Disetujui` |
+| **Status** | `Dikerjakan` (kode selesai; menunggu uji manual & katalog asli) |
 | **Ukuran (diisi agent)** | besar: aplikasi baru, lintas lapisan (data lokal, dataset, logika, UI) |
 
 ## 1. Ringkasan dan Alasan
@@ -143,7 +143,14 @@ Urutan: dataset → DB lokal + koleksi (F0) → pemakaian (F1) → keuangan (F4)
 
 ## 9. Hasil *(diisi agent setelah selesai)*
 
--
+- **Ringkasan:** F0–F4, botol terbengkalai, beranda, pengaturan, dan cadangan ekspor/impor selesai di branch `feat/mvp` (13 task, satu commit per task).
+- **Dibuat:** `lib/app/`, `lib/core/` (tema, format, katalog, DB), `lib/features/{collection,usage,finance,insights,recommendation,home,settings,backup}/`, `tool/` (pembangun katalog + data kurasi), `assets/catalog/catalog.db`, 99 test di `test/`.
+- **Diubah:** `lib/main.dart` (diganti), `pubspec.yaml` (dependensi + asset), `.gitignore` (`tool/data/raw/`, `.superpowers/`).
+- **Perintah yang perlu dijalankan pemohon:** unduh CSV Kaggle "Fragrantica.com Fragrance Dataset" ke `tool/data/raw/`, lalu `dart run tool/build_catalog.dart tool/data/raw/<file>.csv` dan build ulang APK.
+- **Diverifikasi:** `flutter analyze` bersih; `flutter test` 99/99 lulus; `flutter build apk --release` sukses (60,3 MB).
+- **Belum diverifikasi:** uji manual di HP (Bagian 4, termasuk mode pesawat dan ekspor→hapus→impor); rekomendasi dengan katalog Kaggle asli (katalog sekarang hanya berisi fixture uji + 21 parfum lokal kurasi).
+- **Dokumen teknis diperbarui:** tidak (menunggu bootstrap dokumen, lihat AGENTS.md).
+- **Tindak lanjut / utang teknis:** katalog asli; kurasi Timur Tengah setelah CSV asli tersedia; sisa HMNS (Alpha, Farhampton, EOS, The Perfection); `applicationId` & nama aplikasi; `--split-per-abi` untuk APK lebih kecil; edit notes parfum manual ("Lengkapi notes" baru berupa label).
 
 ## 10. Persetujuan
 
