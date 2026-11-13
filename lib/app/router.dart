@@ -7,7 +7,7 @@ import '../features/finance/ui/finance_screen.dart';
 import '../features/insights/ui/scent_profile_screen.dart';
 import '../features/recommendation/ui/recommendation_screen.dart';
 import '../features/home/ui/home_screen.dart';
-import 'placeholder_screen.dart';
+import '../features/settings/ui/settings_screen.dart';
 import 'shell.dart';
 
 GoRouter buildRouter() => GoRouter(
@@ -61,9 +61,6 @@ GoRouter buildRouter() => GoRouter(
       path: '/profil-aroma',
       builder: (_, _) => const ScentProfileScreen(),
     ),
-    GoRoute(
-      path: '/pengaturan',
-      builder: (_, _) => const PlaceholderScreen('Pengaturan'),
-    ),
+    GoRoute(path: '/pengaturan', builder: (_, _) => const SettingsScreen()),
   ],
 );
