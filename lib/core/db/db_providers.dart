@@ -1,9 +1,15 @@
 import 'package:drift/native.dart';
+import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/collection/data/collection_repository.dart';
+import '../../features/collection/domain/collection_models.dart';
+import '../../features/settings/data/settings_repository.dart';
+import '../../features/usage/data/usage_repository.dart';
 import '../catalog/catalog_database.dart';
 import '../catalog/catalog_loader.dart';
 import '../catalog/catalog_repository.dart';
+import 'app_database.dart';
 
 final catalogDatabaseProvider = FutureProvider<CatalogDatabase>((ref) async {
   final file = await ensureCatalogFile();
@@ -17,4 +23,26 @@ final catalogDatabaseProvider = FutureProvider<CatalogDatabase>((ref) async {
 
 final catalogRepositoryProvider = FutureProvider<CatalogRepository>(
   (ref) async => CatalogRepository(await ref.watch(catalogDatabaseProvider.future)),
+);
+
+final appDatabaseProvider = Provider<AppDatabase>((ref) {
+  final db = AppDatabase(driftDatabase(name: 'parfum'));
+  ref.onDispose(db.close);
+  return db;
+});
+
+final collectionRepositoryProvider = Provider<CollectionRepository>(
+  (ref) => CollectionRepository(ref.watch(appDatabaseProvider)),
+);
+
+final usageRepositoryProvider = Provider<UsageRepository>(
+  (ref) => UsageRepository(ref.watch(appDatabaseProvider)),
+);
+
+final settingsRepositoryProvider = Provider<SettingsRepository>(
+  (ref) => SettingsRepository(ref.watch(appDatabaseProvider)),
+);
+
+final bottleSnapshotsProvider = StreamProvider<List<BottleSnapshot>>(
+  (ref) => ref.watch(collectionRepositoryProvider).watchBottleSnapshots(),
 );
