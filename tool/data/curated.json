@@ -1,1 +1,149 @@
-[]
+[
+  {
+    "name": "Orgsm", "brand": "HMNS", "group": "lokal", "gender": "female",
+    "accords": ["fruity", "floral", "sweet", "vanilla", "amber"],
+    "notes": {"top": ["red apple"], "middle": ["rose", "jasmine", "peony"], "base": ["amber", "vanilla bean"]},
+    "popular": true,
+    "source": "https://madeforhmns.com/collections/hmns/products/orgasm-100ml"
+  },
+  {
+    "name": "Darker Shades of Orgsm", "brand": "HMNS", "group": "lokal", "gender": "unisex",
+    "accords": ["sweet", "woody", "amber", "warm spicy", "fruity"],
+    "notes": {"top": ["apple", "orange blossom", "pepper"], "middle": ["caramel", "cypriol", "patchouli"], "base": ["amber", "cedarwood", "vanilla", "vetiver"]},
+    "popular": true,
+    "source": "https://www.parfumo.com/Perfumes/hmns/darker-shades-of-orgsm"
+  },
+  {
+    "name": "Crimson", "brand": "Mykonos", "group": "lokal", "gender": "unisex",
+    "accords": ["fruity", "sweet", "floral", "amber", "musky"],
+    "notes": {"top": ["peach", "cherry", "bergamot"], "middle": ["geranium", "caramel", "jasmine"], "base": ["patchouli", "amber", "white musk"]},
+    "popular": true,
+    "source": "https://www.popmama.com/life/fashion-and-beauty/rekomendasi-parfum-mykonos-best-seller-favorit-00-wjnl5-8w38zx"
+  },
+  {
+    "name": "Enchanted", "brand": "Mykonos", "group": "lokal", "gender": "unisex",
+    "accords": ["floral", "powdery", "fruity", "citrus", "musky"],
+    "notes": {"top": ["mandarin orange"], "middle": ["peony", "rose", "violet", "peach"], "base": ["iris", "musk"]},
+    "popular": true,
+    "source": "https://www.popmama.com/life/fashion-and-beauty/rekomendasi-parfum-mykonos-best-seller-favorit-00-wjnl5-8w38zx"
+  },
+  {
+    "name": "Monaco Royale", "brand": "Mykonos", "group": "lokal", "gender": "unisex",
+    "accords": ["fruity", "woody", "green", "sweet", "musky"],
+    "notes": {"top": ["pear", "melon", "green notes"], "middle": ["soft wood", "cedarwood"], "base": ["moss", "caramel", "musk"]},
+    "popular": true,
+    "source": "https://www.popmama.com/life/fashion-and-beauty/rekomendasi-parfum-mykonos-best-seller-favorit-00-wjnl5-8w38zx"
+  },
+  {
+    "name": "Pink Beach", "brand": "Mykonos", "group": "lokal", "gender": "unisex",
+    "accords": ["fruity", "floral", "powdery", "woody", "fresh"],
+    "notes": {"top": ["kiwi", "rhubarb", "pink pepper"], "middle": ["jasmine", "watermelon", "cyclamen"], "base": ["powdery notes", "sandalwood", "tonka bean", "cedar", "musk", "juniper berries"]},
+    "popular": true,
+    "source": "https://www.popmama.com/life/fashion-and-beauty/rekomendasi-parfum-mykonos-best-seller-favorit-00-wjnl5-8w38zx"
+  },
+  {
+    "name": "Royal Ispahan", "brand": "Mykonos", "group": "lokal", "gender": "unisex",
+    "accords": ["fruity", "floral", "rose", "vanilla", "woody"],
+    "notes": {"top": ["bergamot", "raspberry", "lychee", "cotton flower"], "middle": ["violet", "rose milk", "soft wood"], "base": ["vanilla", "guaiac wood", "amber"]},
+    "popular": true,
+    "source": "https://www.popmama.com/life/fashion-and-beauty/rekomendasi-parfum-mykonos-best-seller-favorit-00-wjnl5-8w38zx"
+  },
+  {
+    "name": "Silent Whisper", "brand": "Mykonos", "group": "lokal", "gender": "unisex",
+    "accords": ["fruity", "sweet", "amber", "vanilla", "floral"],
+    "notes": {"top": ["apple", "honeydew", "melon"], "middle": ["lily of the valley", "amber"], "base": ["vanilla", "amber"]},
+    "popular": true,
+    "source": "https://www.popmama.com/life/fashion-and-beauty/rekomendasi-parfum-mykonos-best-seller-favorit-00-wjnl5-8w38zx"
+  },
+  {
+    "name": "Utopia", "brand": "Mykonos", "group": "lokal", "gender": "unisex",
+    "accords": ["citrus", "white floral", "fresh", "musky", "woody"],
+    "notes": {"top": ["calabrian bergamot", "white tea", "fruits", "citrus"], "middle": ["iris", "jasmine sambac", "ylang-ylang"], "base": ["cedarwood", "white musk"]},
+    "popular": true,
+    "source": "https://www.popmama.com/life/fashion-and-beauty/rekomendasi-parfum-mykonos-best-seller-favorit-00-wjnl5-8w38zx"
+  },
+  {
+    "name": "Icarus", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["fruity", "citrus", "woody", "fresh spicy", "amber"],
+    "notes": {"top": ["pear", "calabrian bergamot", "mandarin"], "middle": ["ginger", "orange blossom", "georgywood"], "base": ["musk", "ambrofix", "akigalawood", "cedarwood"]},
+    "popular": true,
+    "source": "https://www.fragrancehub.co.uk/products/velixir-icarus-eau-de-parfum-100ml"
+  },
+  {
+    "name": "Orion", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["vanilla", "sweet", "warm spicy", "amber", "woody"],
+    "notes": {"top": ["bergamot", "cinnamon"], "middle": ["bourbon vanilla", "praline", "ambroxan"], "base": ["woody notes", "amber", "musk", "heliotrope"]},
+    "popular": true,
+    "source": "https://www.fragrancehub.co.uk/products/velixir-orion-eau-de-parfum-100ml"
+  },
+  {
+    "name": "Ares", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["citrus", "woody", "musky", "amber"],
+    "notes": {"top": ["citrus", "mandarin", "grapefruit"], "middle": ["cedarwood", "sandalwood"], "base": ["musk", "amber", "patchouli"]},
+    "popular": true,
+    "source": "https://www.fragrancehub.co.uk/products/velixir-ares-eau-de-parfum-100ml"
+  },
+  {
+    "name": "Adonis", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["lavender", "vanilla", "aromatic", "amber", "sweet"],
+    "notes": {"top": ["lavender", "bergamot", "mint"], "middle": ["madagascar vanilla", "benzoin"], "base": ["amber", "tonka bean", "woody notes"]},
+    "popular": true,
+    "source": "https://www.fragrancehub.co.uk/products/velixir-adonis-eau-de-parfum-100ml"
+  },
+  {
+    "name": "Uranus", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["citrus", "fresh spicy", "woody", "aromatic"],
+    "notes": {"top": ["sicilian orange", "bergamot"], "middle": ["neroli", "pink pepper", "nutmeg", "cardamom"], "base": ["vetiver"]},
+    "popular": true,
+    "source": "https://www.fragrancehub.co.uk/products/velixir-uranus-eau-de-parfum-100ml"
+  },
+  {
+    "name": "Aphrodite", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["fruity", "floral", "rose", "sweet", "earthy"],
+    "notes": {"top": ["litchi", "ginger", "bergamot"], "middle": ["peony", "rose", "cacao"], "base": ["patchouli"]},
+    "popular": true,
+    "source": "https://www.fragrancehub.co.uk/products/velixir-aphrodite-eau-de-parfum-100ml"
+  },
+  {
+    "name": "Harmonia", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["citrus", "green", "floral", "fresh", "woody"],
+    "notes": {"top": ["citrus", "lemongrass"], "middle": ["tea", "rose", "magnolia"], "base": ["woody notes"]},
+    "popular": true,
+    "source": "https://www.fragrancehub.co.uk/products/velixir-harmonia-eau-de-parfum-100ml"
+  },
+  {
+    "name": "Nyx", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["woody", "amber", "warm spicy"],
+    "notes": {"top": ["sandalwood"], "middle": ["incense"], "base": ["amber"]},
+    "popular": true,
+    "source": "https://www.fragrancehub.co.uk/products/velixir-nyx-eau-de-parfum-100ml"
+  },
+  {
+    "name": "Selene", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["fruity", "floral", "white floral", "rose"],
+    "notes": {"top": ["raspberry"], "middle": ["peony", "magnolia"], "base": ["jasmine sambac", "rose geranium"]},
+    "popular": true,
+    "source": "https://www.fragrancehub.co.uk/products/velixir-selene-eau-de-parfum-100ml"
+  },
+  {
+    "name": "Persephone", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["fruity", "musky", "citrus", "amber", "sweet"],
+    "notes": {"top": [], "middle": ["mandarin", "pear", "ambrette", "musk", "benzoin"], "base": []},
+    "popular": true,
+    "source": "https://www.fragrancehub.co.uk/products/velixir-persephone-eau-de-parfum-100ml"
+  },
+  {
+    "name": "Narcissus", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["citrus", "white floral", "amber", "fresh"],
+    "notes": {"top": ["bergamot"], "middle": ["orange blossom"], "base": ["ambrofix"]},
+    "popular": true,
+    "source": "https://www.fragrancehub.co.uk/products/velixir-narcissus-eau-de-parfum-100ml"
+  },
+  {
+    "name": "Comus", "brand": "Velixir", "group": "lokal", "gender": "unisex",
+    "accords": ["fruity", "sweet", "amber", "citrus", "woody"],
+    "notes": {"top": ["bergamot", "black amber", "blackcurrant", "lemon"], "middle": ["musk", "praline", "violet"], "base": ["cedarwood", "vetiver"]},
+    "popular": true,
+    "source": "https://vivir.com/article/velixir-comus"
+  }
+]
