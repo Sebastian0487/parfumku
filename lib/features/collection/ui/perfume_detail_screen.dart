@@ -8,6 +8,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/section_header.dart';
+import '../../finance/ui/sell_bottle_sheet.dart';
 import '../../usage/ui/bottle_usage_section.dart';
 import '../domain/collection_models.dart';
 import 'bottle_form.dart';
@@ -144,7 +145,17 @@ class PerfumeDetailScreen extends ConsumerWidget {
               for (final b in bottles) ...[
                 BottleCard(
                   bottle: b,
-                  footer: BottleUsageSection(bottle: b),
+                  footer: BottleUsageSection(
+                    bottle: b,
+                    extraActions: [
+                      if (b.isActive)
+                        OutlinedButton.icon(
+                          onPressed: () => showSellBottleSheet(context, b),
+                          icon: const Icon(Icons.sell_outlined),
+                          label: const Text('Jual'),
+                        ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: AppTokens.spacingSm),
               ],

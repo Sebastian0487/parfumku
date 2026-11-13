@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../features/collection/ui/add_perfume_screen.dart';
 import '../features/collection/ui/collection_screen.dart';
 import '../features/collection/ui/perfume_detail_screen.dart';
+import '../features/finance/ui/finance_screen.dart';
 import 'placeholder_screen.dart';
 import 'shell.dart';
 
@@ -52,7 +53,7 @@ GoRouter buildRouter() => GoRouter(
           routes: [
             GoRoute(
               path: '/keuangan',
-              builder: (_, _) => const PlaceholderScreen('Keuangan'),
+              builder: (_, _) => const FinanceScreen(),
             ),
           ],
         ),
