@@ -11,11 +11,15 @@ void main() {
       (accord: 'amber', share: 0.35, family: ScentFamily.hangat),
       (accord: 'lainnya', share: 0.25, family: null),
     ],
-    sentence: 'Kamu pencinta aroma manis & hangat, paling sering memakai parfum di malam hari.',
+    sentence:
+        'Kamu pencinta aroma manis & hangat, paling sering memakai parfum di malam hari.',
   );
 
-  Future<void> pump(WidgetTester tester, Widget child) =>
-      tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: child))));
+  Future<void> pump(WidgetTester tester, Widget child) => tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(body: SingleChildScrollView(child: child)),
+    ),
+  );
 
   testWidgets('full card shows wheel, sentence and legend', (tester) async {
     await pump(tester, DnaCard(dna: dna));

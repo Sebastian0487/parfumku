@@ -14,6 +14,7 @@ class CatalogPerfume {
     required this.isPopular,
     required this.accords,
     required this.notes,
+    this.accordsInferred = false,
   });
 
   final int id;
@@ -28,6 +29,7 @@ class CatalogPerfume {
   final bool isPopular;
   final List<AccordWeight> accords;
   final Map<NoteLayer, List<String>> notes;
+  final bool accordsInferred;
 
   List<String> get accordNames => [for (final a in accords) a.accord];
 }

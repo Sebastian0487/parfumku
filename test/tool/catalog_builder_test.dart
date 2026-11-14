@@ -328,6 +328,44 @@ void main() {
     },
   );
 
+  group('accordsInferred', () {
+    BuiltPerfume local({bool popular = true}) => BuiltPerfume(
+      name: 'Glitch',
+      brand: 'Mykonos',
+      brandGroup: BrandGroup.lokal,
+      ratingCount: 0,
+      accords: const ['woody'],
+      notes: const {
+        NoteLayer.top: ['bergamot'],
+      },
+      accordsInferred: true,
+    )..isPopular = popular;
+
+    test('curated entries replace inferred accords', () {
+      final curated = BuiltPerfume(
+        name: 'Glitch',
+        brand: 'Mykonos',
+        brandGroup: BrandGroup.lokal,
+        ratingCount: 0,
+        accords: const ['citrus'],
+        notes: const {},
+        isCurated: true,
+        curatedPopular: true,
+      );
+      expect(
+        mergeCurated([local()], [curated]).single.accordsInferred,
+        isFalse,
+      );
+    });
+
+    test('withoutUnusedNotes keeps the flag', () {
+      expect(
+        withoutUnusedNotes([local(popular: false)]).single.accordsInferred,
+        isTrue,
+      );
+    });
+  });
+
   test('dedupeByKey keeps the first entry per name+brand', () {
     final items = dedupeByKey([
       BuiltPerfume(

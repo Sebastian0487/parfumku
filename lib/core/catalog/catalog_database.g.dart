@@ -153,6 +153,21 @@ class $CatalogPerfumesTable extends CatalogPerfumes
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _accordsInferredMeta = const VerificationMeta(
+    'accordsInferred',
+  );
+  @override
+  late final GeneratedColumn<bool> accordsInferred = GeneratedColumn<bool>(
+    'accords_inferred',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("accords_inferred" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _popularityScoreMeta = const VerificationMeta(
     'popularityScore',
   );
@@ -191,6 +206,7 @@ class $CatalogPerfumesTable extends CatalogPerfumes
     brandGroup,
     isCurated,
     isPopular,
+    accordsInferred,
     popularityScore,
     searchKey,
   ];
@@ -293,6 +309,15 @@ class $CatalogPerfumesTable extends CatalogPerfumes
         isPopular.isAcceptableOrUnknown(data['is_popular']!, _isPopularMeta),
       );
     }
+    if (data.containsKey('accords_inferred')) {
+      context.handle(
+        _accordsInferredMeta,
+        accordsInferred.isAcceptableOrUnknown(
+          data['accords_inferred']!,
+          _accordsInferredMeta,
+        ),
+      );
+    }
     if (data.containsKey('popularity_score')) {
       context.handle(
         _popularityScoreMeta,
@@ -371,6 +396,10 @@ class $CatalogPerfumesTable extends CatalogPerfumes
         DriftSqlType.bool,
         data['${effectivePrefix}is_popular'],
       )!,
+      accordsInferred: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}accords_inferred'],
+      )!,
       popularityScore: attachedDatabase.typeMapping.read(
         DriftSqlType.double,
         data['${effectivePrefix}popularity_score'],
@@ -403,6 +432,7 @@ class CatalogPerfumeRow extends DataClass
   final String brandGroup;
   final bool isCurated;
   final bool isPopular;
+  final bool accordsInferred;
   final double popularityScore;
   final String searchKey;
   const CatalogPerfumeRow({
@@ -419,6 +449,7 @@ class CatalogPerfumeRow extends DataClass
     required this.brandGroup,
     required this.isCurated,
     required this.isPopular,
+    required this.accordsInferred,
     required this.popularityScore,
     required this.searchKey,
   });
@@ -450,6 +481,7 @@ class CatalogPerfumeRow extends DataClass
     map['brand_group'] = Variable<String>(brandGroup);
     map['is_curated'] = Variable<bool>(isCurated);
     map['is_popular'] = Variable<bool>(isPopular);
+    map['accords_inferred'] = Variable<bool>(accordsInferred);
     map['popularity_score'] = Variable<double>(popularityScore);
     map['search_key'] = Variable<String>(searchKey);
     return map;
@@ -480,6 +512,7 @@ class CatalogPerfumeRow extends DataClass
       brandGroup: Value(brandGroup),
       isCurated: Value(isCurated),
       isPopular: Value(isPopular),
+      accordsInferred: Value(accordsInferred),
       popularityScore: Value(popularityScore),
       searchKey: Value(searchKey),
     );
@@ -504,6 +537,7 @@ class CatalogPerfumeRow extends DataClass
       brandGroup: serializer.fromJson<String>(json['brandGroup']),
       isCurated: serializer.fromJson<bool>(json['isCurated']),
       isPopular: serializer.fromJson<bool>(json['isPopular']),
+      accordsInferred: serializer.fromJson<bool>(json['accordsInferred']),
       popularityScore: serializer.fromJson<double>(json['popularityScore']),
       searchKey: serializer.fromJson<String>(json['searchKey']),
     );
@@ -525,6 +559,7 @@ class CatalogPerfumeRow extends DataClass
       'brandGroup': serializer.toJson<String>(brandGroup),
       'isCurated': serializer.toJson<bool>(isCurated),
       'isPopular': serializer.toJson<bool>(isPopular),
+      'accordsInferred': serializer.toJson<bool>(accordsInferred),
       'popularityScore': serializer.toJson<double>(popularityScore),
       'searchKey': serializer.toJson<String>(searchKey),
     };
@@ -544,6 +579,7 @@ class CatalogPerfumeRow extends DataClass
     String? brandGroup,
     bool? isCurated,
     bool? isPopular,
+    bool? accordsInferred,
     double? popularityScore,
     String? searchKey,
   }) => CatalogPerfumeRow(
@@ -560,6 +596,7 @@ class CatalogPerfumeRow extends DataClass
     brandGroup: brandGroup ?? this.brandGroup,
     isCurated: isCurated ?? this.isCurated,
     isPopular: isPopular ?? this.isPopular,
+    accordsInferred: accordsInferred ?? this.accordsInferred,
     popularityScore: popularityScore ?? this.popularityScore,
     searchKey: searchKey ?? this.searchKey,
   );
@@ -584,6 +621,9 @@ class CatalogPerfumeRow extends DataClass
           : this.brandGroup,
       isCurated: data.isCurated.present ? data.isCurated.value : this.isCurated,
       isPopular: data.isPopular.present ? data.isPopular.value : this.isPopular,
+      accordsInferred: data.accordsInferred.present
+          ? data.accordsInferred.value
+          : this.accordsInferred,
       popularityScore: data.popularityScore.present
           ? data.popularityScore.value
           : this.popularityScore,
@@ -607,6 +647,7 @@ class CatalogPerfumeRow extends DataClass
           ..write('brandGroup: $brandGroup, ')
           ..write('isCurated: $isCurated, ')
           ..write('isPopular: $isPopular, ')
+          ..write('accordsInferred: $accordsInferred, ')
           ..write('popularityScore: $popularityScore, ')
           ..write('searchKey: $searchKey')
           ..write(')'))
@@ -628,6 +669,7 @@ class CatalogPerfumeRow extends DataClass
     brandGroup,
     isCurated,
     isPopular,
+    accordsInferred,
     popularityScore,
     searchKey,
   );
@@ -648,6 +690,7 @@ class CatalogPerfumeRow extends DataClass
           other.brandGroup == this.brandGroup &&
           other.isCurated == this.isCurated &&
           other.isPopular == this.isPopular &&
+          other.accordsInferred == this.accordsInferred &&
           other.popularityScore == this.popularityScore &&
           other.searchKey == this.searchKey);
 }
@@ -666,6 +709,7 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
   final Value<String> brandGroup;
   final Value<bool> isCurated;
   final Value<bool> isPopular;
+  final Value<bool> accordsInferred;
   final Value<double> popularityScore;
   final Value<String> searchKey;
   const CatalogPerfumesCompanion({
@@ -682,6 +726,7 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     this.brandGroup = const Value.absent(),
     this.isCurated = const Value.absent(),
     this.isPopular = const Value.absent(),
+    this.accordsInferred = const Value.absent(),
     this.popularityScore = const Value.absent(),
     this.searchKey = const Value.absent(),
   });
@@ -699,6 +744,7 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     required String brandGroup,
     this.isCurated = const Value.absent(),
     this.isPopular = const Value.absent(),
+    this.accordsInferred = const Value.absent(),
     this.popularityScore = const Value.absent(),
     required String searchKey,
   }) : name = Value(name),
@@ -719,6 +765,7 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     Expression<String>? brandGroup,
     Expression<bool>? isCurated,
     Expression<bool>? isPopular,
+    Expression<bool>? accordsInferred,
     Expression<double>? popularityScore,
     Expression<String>? searchKey,
   }) {
@@ -736,6 +783,7 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
       if (brandGroup != null) 'brand_group': brandGroup,
       if (isCurated != null) 'is_curated': isCurated,
       if (isPopular != null) 'is_popular': isPopular,
+      if (accordsInferred != null) 'accords_inferred': accordsInferred,
       if (popularityScore != null) 'popularity_score': popularityScore,
       if (searchKey != null) 'search_key': searchKey,
     });
@@ -755,6 +803,7 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     Value<String>? brandGroup,
     Value<bool>? isCurated,
     Value<bool>? isPopular,
+    Value<bool>? accordsInferred,
     Value<double>? popularityScore,
     Value<String>? searchKey,
   }) {
@@ -772,6 +821,7 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
       brandGroup: brandGroup ?? this.brandGroup,
       isCurated: isCurated ?? this.isCurated,
       isPopular: isPopular ?? this.isPopular,
+      accordsInferred: accordsInferred ?? this.accordsInferred,
       popularityScore: popularityScore ?? this.popularityScore,
       searchKey: searchKey ?? this.searchKey,
     );
@@ -819,6 +869,9 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     if (isPopular.present) {
       map['is_popular'] = Variable<bool>(isPopular.value);
     }
+    if (accordsInferred.present) {
+      map['accords_inferred'] = Variable<bool>(accordsInferred.value);
+    }
     if (popularityScore.present) {
       map['popularity_score'] = Variable<double>(popularityScore.value);
     }
@@ -844,6 +897,7 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
           ..write('brandGroup: $brandGroup, ')
           ..write('isCurated: $isCurated, ')
           ..write('isPopular: $isPopular, ')
+          ..write('accordsInferred: $accordsInferred, ')
           ..write('popularityScore: $popularityScore, ')
           ..write('searchKey: $searchKey')
           ..write(')'))
@@ -1640,6 +1694,7 @@ typedef $$CatalogPerfumesTableCreateCompanionBuilder =
       required String brandGroup,
       Value<bool> isCurated,
       Value<bool> isPopular,
+      Value<bool> accordsInferred,
       Value<double> popularityScore,
       required String searchKey,
     });
@@ -1658,6 +1713,7 @@ typedef $$CatalogPerfumesTableUpdateCompanionBuilder =
       Value<String> brandGroup,
       Value<bool> isCurated,
       Value<bool> isPopular,
+      Value<bool> accordsInferred,
       Value<double> popularityScore,
       Value<String> searchKey,
     });
@@ -1784,6 +1840,11 @@ class $$CatalogPerfumesTableFilterComposer
 
   ColumnFilters<bool> get isPopular => $composableBuilder(
     column: $table.isPopular,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get accordsInferred => $composableBuilder(
+    column: $table.accordsInferred,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1922,6 +1983,11 @@ class $$CatalogPerfumesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get accordsInferred => $composableBuilder(
+    column: $table.accordsInferred,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<double> get popularityScore => $composableBuilder(
     column: $table.popularityScore,
     builder: (column) => ColumnOrderings(column),
@@ -1986,6 +2052,11 @@ class $$CatalogPerfumesTableAnnotationComposer
 
   GeneratedColumn<bool> get isPopular =>
       $composableBuilder(column: $table.isPopular, builder: (column) => column);
+
+  GeneratedColumn<bool> get accordsInferred => $composableBuilder(
+    column: $table.accordsInferred,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<double> get popularityScore => $composableBuilder(
     column: $table.popularityScore,
@@ -2092,6 +2163,7 @@ class $$CatalogPerfumesTableTableManager
                 Value<String> brandGroup = const Value.absent(),
                 Value<bool> isCurated = const Value.absent(),
                 Value<bool> isPopular = const Value.absent(),
+                Value<bool> accordsInferred = const Value.absent(),
                 Value<double> popularityScore = const Value.absent(),
                 Value<String> searchKey = const Value.absent(),
               }) => CatalogPerfumesCompanion(
@@ -2108,6 +2180,7 @@ class $$CatalogPerfumesTableTableManager
                 brandGroup: brandGroup,
                 isCurated: isCurated,
                 isPopular: isPopular,
+                accordsInferred: accordsInferred,
                 popularityScore: popularityScore,
                 searchKey: searchKey,
               ),
@@ -2126,6 +2199,7 @@ class $$CatalogPerfumesTableTableManager
                 required String brandGroup,
                 Value<bool> isCurated = const Value.absent(),
                 Value<bool> isPopular = const Value.absent(),
+                Value<bool> accordsInferred = const Value.absent(),
                 Value<double> popularityScore = const Value.absent(),
                 required String searchKey,
               }) => CatalogPerfumesCompanion.insert(
@@ -2142,6 +2216,7 @@ class $$CatalogPerfumesTableTableManager
                 brandGroup: brandGroup,
                 isCurated: isCurated,
                 isPopular: isPopular,
+                accordsInferred: accordsInferred,
                 popularityScore: popularityScore,
                 searchKey: searchKey,
               ),

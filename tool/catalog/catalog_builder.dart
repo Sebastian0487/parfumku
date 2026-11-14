@@ -54,6 +54,7 @@ class BuiltPerfume {
     this.isCurated = false,
     this.curatedPopular = false,
     this.listedInStore = false,
+    this.accordsInferred = false,
   });
 
   final String name;
@@ -70,6 +71,7 @@ class BuiltPerfume {
   final bool isCurated;
   final bool curatedPopular;
   final bool listedInStore;
+  final bool accordsInferred;
   bool isPopular = false;
   double popularityScore = 0;
 
@@ -233,6 +235,7 @@ BuiltPerfume buildFromRow(
   Map<String, BrandGroup> overrides, {
   List<String>? accords,
   bool listedInStore = false,
+  bool accordsInferred = false,
 }) => BuiltPerfume(
   name: row.name,
   brand: row.brand,
@@ -246,6 +249,7 @@ BuiltPerfume buildFromRow(
   accords: accords ?? row.accords,
   notes: row.notes,
   listedInStore: listedInStore,
+  accordsInferred: accordsInferred,
 );
 
 List<BuiltPerfume> parseCurated(String json) {
@@ -359,6 +363,7 @@ List<BuiltPerfume> withoutUnusedNotes(List<BuiltPerfume> items) => [
           isCurated: p.isCurated,
           curatedPopular: p.curatedPopular,
           listedInStore: p.listedInStore,
+          accordsInferred: p.accordsInferred,
         )
         ..isPopular = p.isPopular
         ..popularityScore = p.popularityScore,
@@ -382,6 +387,7 @@ Future<void> writeCatalog(CatalogDatabase db, List<BuiltPerfume> items) async {
               brandGroup: p.brandGroup.name,
               isCurated: Value(p.isCurated),
               isPopular: Value(p.isPopular),
+              accordsInferred: Value(p.accordsInferred),
               popularityScore: Value(p.popularityScore),
               searchKey: p.key,
             ),

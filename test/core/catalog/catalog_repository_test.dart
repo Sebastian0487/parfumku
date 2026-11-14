@@ -77,6 +77,29 @@ void main() {
     expect(names, isNot(contains('No Accords')));
   });
 
+  test('getByIds returns known ids only', () async {
+    final sauvage = (await repo.search('sauvage')).single;
+    final byIds = await repo.getByIds([sauvage.id, 99999]);
+    expect(byIds.keys, [sauvage.id]);
+    expect(byIds[sauvage.id]!.accords, hasLength(2));
+    expect(await repo.getByIds(const []), isEmpty);
+  });
+
+  test('accordsInferred round-trips', () async {
+    final inferred = BuiltPerfume(
+      name: 'Glitch',
+      brand: 'Mykonos',
+      brandGroup: BrandGroup.lokal,
+      ratingCount: 0,
+      accords: const ['woody'],
+      notes: const {},
+      accordsInferred: true,
+    )..isPopular = true;
+    await writeCatalog(db, [inferred]);
+    expect((await repo.search('glitch')).single.accordsInferred, isTrue);
+    expect((await repo.search('sauvage')).single.accordsInferred, isFalse);
+  });
+
   test('allAccords lists accords by frequency', () async {
     expect((await repo.allAccords()).first, 'citrus');
   });

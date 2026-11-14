@@ -49,6 +49,7 @@ Future<void> main(List<String> args) async {
         overrides,
         accords: model.inferAccords(row.allNotes),
         listedInStore: true,
+        accordsInferred: true,
       ),
   ];
   localWithoutAccords = localBuilt.where((p) => p.accords.isEmpty).length;

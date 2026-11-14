@@ -35,6 +35,15 @@ class CatalogRepository {
     return (await _hydrate([row])).single;
   }
 
+  Future<Map<int, CatalogPerfume>> getByIds(Iterable<int> ids) async {
+    final unique = ids.toSet();
+    if (unique.isEmpty) return {};
+    final rows = await (_db.select(
+      _db.catalogPerfumes,
+    )..where((t) => t.id.isIn(unique))).get();
+    return {for (final p in await _hydrate(rows)) p.id: p};
+  }
+
   Future<List<CatalogPerfume>> loadRecommendationCandidates() async {
     final rows = await (_db.select(
       _db.catalogPerfumes,
@@ -118,6 +127,7 @@ class CatalogRepository {
           sizeMl: r.sizeMl,
           popularityScore: r.popularityScore,
           isPopular: r.isPopular,
+          accordsInferred: r.accordsInferred,
           accords: (accordsById[r.id] ?? [])
             ..sort((a, b) => b.weight.compareTo(a.weight)),
           notes: notesById[r.id] ?? const {},
