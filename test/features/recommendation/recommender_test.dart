@@ -122,32 +122,95 @@ void main() {
     expect(r.map((x) => x.perfume.name), ['L']);
   });
 
-  test('reason mentions the perfume worn this week', () {
-    final last7 = [
-      UsageEntryWithBottle(
-        entry: UsageEntry(
-          id: 1,
-          sprays: 3,
-          ml: 0.3,
-          usedAt: DateTime(2026, 11, 12),
-        ),
-        bottleId: 1,
-        perfumeId: 1,
-      ),
-    ];
-    final r = similar([
-      _cand('Fresh', accords: ['citrus', 'aromatic']),
-    ], last7: last7);
-    expect(
-      r.single.reason,
-      'Mirip Sauvage yang sering Anda pakai minggu ini (citrus, aromatic)',
-    );
+  test('similar reason invites to smell, based on shared profile accords', () {
     expect(
       similar([
         _cand('Fresh', accords: ['citrus', 'aromatic']),
       ]).single.reason,
-      'Mirip Sauvage di koleksi Anda (citrus, aromatic)',
+      'Kamu sering pakai aroma citrus & aromatic — layak dicium',
     );
+    expect(
+      similar([
+        _cand('Mono', accords: ['citrus']),
+      ]).single.reason,
+      'Kamu sering pakai aroma citrus — layak dicium',
+    );
+    expect(
+      similar([
+        _cand('Far', accords: ['oud']),
+      ]).single.reason,
+      'Cocok dengan profil aromamu — layak dicium',
+    );
+  });
+
+  group('feedback from the try list', () {
+    final a = _cand('Alpha', accords: ['oud', 'leather'], id: 501);
+    final b = _cand('Beta', accords: ['rose', 'powdery'], id: 502);
+    final likedOud = _cand('Liked', accords: ['oud'], id: 601);
+    final dislikedOud = _cand('Disliked', accords: ['oud'], id: 602);
+
+    List<String> rank({
+      List<CatalogPerfume> liked = const [],
+      List<CatalogPerfume> disliked = const [],
+      Set<int> excluded = const {},
+    }) => recommendSimilar(
+      profile: profile,
+      candidates: [b, a],
+      owned: owned,
+      last7Days: const [],
+      favorites: _fav,
+      liked: liked,
+      disliked: disliked,
+      excludedCatalogIds: excluded,
+    ).map((r) => r.perfume.name).toList();
+
+    test('excluded catalog ids never appear', () {
+      expect(rank(excluded: {501}), ['Beta']);
+      expect(
+        recommendNew(
+          profile: profile,
+          candidates: [
+            _cand('W', accords: ['woody'], id: 700),
+          ],
+          owned: owned,
+          favorites: _fav,
+          rareAccords: rareAccords(profile),
+          excludedCatalogIds: {700},
+        ),
+        isEmpty,
+      );
+    });
+
+    test('a liked look-alike moves up, a disliked look-alike moves down', () {
+      expect(rank(liked: [likedOud]).first, 'Alpha');
+      expect(rank(disliked: [dislikedOud]).last, 'Alpha');
+    });
+
+    test('no feedback leaves scores unchanged', () {
+      final plain = recommendSimilar(
+        profile: profile,
+        candidates: [a, b],
+        owned: owned,
+        last7Days: const [],
+        favorites: _fav,
+      );
+      final empty = recommendSimilar(
+        profile: profile,
+        candidates: [a, b],
+        owned: owned,
+        last7Days: const [],
+        favorites: _fav,
+        liked: const [],
+        disliked: const [],
+      );
+      expect(empty.map((r) => r.score), plain.map((r) => r.score));
+    });
+
+    test('feedbackProfile normalises accord weights', () {
+      final f = feedbackProfile([likedOud, a]);
+      expect(f.values.fold<double>(0, (s, v) => s + v), closeTo(1, 1e-9));
+      expect(feedbackProfile(const []), isEmpty);
+    });
   });
 
   test('empty collection gives no recommendations', () {
@@ -181,6 +244,6 @@ void main() {
       rareAccords: rareAccords(profile),
     );
     expect(r.map((x) => x.perfume.name), ['Spice', 'Wood']);
-    expect(r.last.reason, 'Aroma woody masih jarang di koleksi Anda');
+    expect(r.last.reason, 'Keluar dari kebiasaan: aroma woody');
   });
 }

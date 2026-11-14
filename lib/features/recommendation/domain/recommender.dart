@@ -12,6 +12,8 @@ const kNoteScoreWeight = 0.25;
 const kFavoriteSimilarBonus = 0.15;
 const kFavoriteNewBonus = 0.3;
 const kRareAccordCount = 3;
+const kLikedBonus = 0.10;
+const kDislikedPenalty = 0.30;
 
 class Recommendation {
   const Recommendation({
@@ -47,6 +49,7 @@ Map<String, double> _noteMap(Map<NoteLayer, List<String>> notes) => {
 
 bool Function(CatalogPerfume) _eligible({
   required List<BottleSnapshot> owned,
+  Set<int> excluded = const {},
   String? gender,
   BrandGroup? groupFilter,
 }) {
@@ -58,39 +61,40 @@ bool Function(CatalogPerfume) _eligible({
     for (final b in owned) foldForSearch('${b.perfumeName} ${b.brand}'),
   };
   return (c) =>
+      !excluded.contains(c.id) &&
       !ownedCatalogIds.contains(c.id) &&
       !ownedKeys.contains(foldForSearch('${c.name} ${c.brand}')) &&
       (gender == null || c.gender == gender || c.gender == 'unisex') &&
       (groupFilter == null || c.brandGroup == groupFilter);
 }
 
-String _similarReason(
-  CatalogPerfume candidate,
-  List<BottleSnapshot> owned,
-  Set<int> wornThisWeek,
-) {
-  final candidateAccords = _accordMap(candidate.accords);
-  BottleSnapshot? best;
-  var bestScore = -1.0;
-  for (final b in owned.where((b) => b.isActive && b.accords.isNotEmpty)) {
-    final s = cosine(_accordMap(b.accords), candidateAccords);
-    if (s > bestScore) {
-      bestScore = s;
-      best = b;
+Map<String, double> feedbackProfile(List<CatalogPerfume> perfumes) {
+  final raw = <String, double>{};
+  for (final p in perfumes) {
+    for (final a in p.accords) {
+      raw[a.accord] = (raw[a.accord] ?? 0) + a.weight;
     }
   }
-  if (best == null || bestScore <= 0) return 'Cocok dengan profil aroma Anda';
-  final ownedAccords = _accordMap(best.accords);
-  final shared = candidateAccords.keys.where(ownedAccords.containsKey).toList()
-    ..sort(
-      (a, b) => (candidateAccords[b]! + ownedAccords[b]!).compareTo(
-        candidateAccords[a]! + ownedAccords[a]!,
-      ),
-    );
-  final where = wornThisWeek.contains(best.perfumeId)
-      ? 'yang sering Anda pakai minggu ini'
-      : 'di koleksi Anda';
-  return 'Mirip ${best.perfumeName} $where (${shared.take(2).join(', ')})';
+  final total = raw.values.fold<double>(0, (s, v) => s + v);
+  if (total <= 0) return {};
+  return {for (final e in raw.entries) e.key: e.value / total};
+}
+
+double _feedbackAdjustment(
+  Map<String, double> candidateAccords,
+  Map<String, double> liked,
+  Map<String, double> disliked,
+) =>
+    kLikedBonus * cosine(liked, candidateAccords) -
+    kDislikedPenalty * cosine(disliked, candidateAccords);
+
+String _ideaReason(CatalogPerfume candidate, ScentProfile profile) {
+  final shared = [
+    for (final a in candidate.accords)
+      if ((profile.accords[a.accord] ?? 0) > 0) a.accord,
+  ]..sort((a, b) => profile.accords[b]!.compareTo(profile.accords[a]!));
+  if (shared.isEmpty) return 'Cocok dengan profil aromamu — layak dicium';
+  return 'Kamu sering pakai aroma ${shared.take(2).join(' & ')} — layak dicium';
 }
 
 List<Recommendation> recommendSimilar({
@@ -101,31 +105,37 @@ List<Recommendation> recommendSimilar({
   required Set<BrandGroup> favorites,
   String? gender,
   BrandGroup? groupFilter,
+  Set<int> excludedCatalogIds = const {},
+  List<CatalogPerfume> liked = const [],
+  List<CatalogPerfume> disliked = const [],
   int limit = 30,
 }) {
   if (profile.isEmpty) return [];
   final eligible = _eligible(
     owned: owned,
+    excluded: excludedCatalogIds,
     gender: gender,
     groupFilter: groupFilter,
   );
-  final wornThisWeek = {for (final u in last7Days) u.perfumeId};
+  final likedProfile = feedbackProfile(liked);
+  final dislikedProfile = feedbackProfile(disliked);
   final scored = <(CatalogPerfume, double)>[
     for (final c in candidates.where(eligible))
       (
         c,
         kAccordScoreWeight * cosine(profile.accords, _accordMap(c.accords)) +
             kNoteScoreWeight * cosine(profile.notes, _noteMap(c.notes)) +
-            (favorites.contains(c.brandGroup) ? kFavoriteSimilarBonus : 0),
+            (favorites.contains(c.brandGroup) ? kFavoriteSimilarBonus : 0) +
+            _feedbackAdjustment(
+              _accordMap(c.accords),
+              likedProfile,
+              dislikedProfile,
+            ),
       ),
   ]..sort((a, b) => b.$2.compareTo(a.$2));
   return [
     for (final (c, score) in scored.take(limit))
-      Recommendation(
-        perfume: c,
-        score: score,
-        reason: _similarReason(c, owned, wornThisWeek),
-      ),
+      Recommendation(perfume: c, score: score, reason: _ideaReason(c, profile)),
   ];
 }
 
@@ -150,11 +160,17 @@ List<Recommendation> recommendNew({
   required List<String> rareAccords,
   String? gender,
   BrandGroup? groupFilter,
+  Set<int> excludedCatalogIds = const {},
+  List<CatalogPerfume> liked = const [],
+  List<CatalogPerfume> disliked = const [],
   int limit = 30,
 }) {
   if (profile.isEmpty) return [];
+  final likedProfile = feedbackProfile(liked);
+  final dislikedProfile = feedbackProfile(disliked);
   final eligible = _eligible(
     owned: owned,
+    excluded: excludedCatalogIds,
     gender: gender,
     groupFilter: groupFilter,
   );
@@ -165,7 +181,12 @@ List<Recommendation> recommendNew({
         (
           c,
           c.popularityScore +
-              (favorites.contains(c.brandGroup) ? kFavoriteNewBonus : 0),
+              (favorites.contains(c.brandGroup) ? kFavoriteNewBonus : 0) +
+              _feedbackAdjustment(
+                _accordMap(c.accords),
+                likedProfile,
+                dislikedProfile,
+              ),
           c.accords.first.accord,
         ),
   ]..sort((a, b) => b.$2.compareTo(a.$2));
@@ -174,7 +195,7 @@ List<Recommendation> recommendNew({
       Recommendation(
         perfume: c,
         score: score,
-        reason: 'Aroma $accord masih jarang di koleksi Anda',
+        reason: 'Keluar dari kebiasaan: aroma $accord',
       ),
   ];
 }
