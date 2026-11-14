@@ -8,22 +8,30 @@ import 'home_logic.dart';
 const kMaxHomeSlots = 3;
 
 class HomeSlot {
-  const HomeSlot({required this.perfumeId, required this.shape});
+  const HomeSlot({required this.perfumeId, required this.shape, this.color});
 
   final int perfumeId;
   final BottleShape shape;
+
+  /// ARGB liquid colour; null = follow the perfume's scent family.
+  final int? color;
 }
 
 class HomeEntry {
-  const HomeEntry({required this.bottle, required this.shape});
+  const HomeEntry({required this.bottle, required this.shape, this.color});
 
   final BottleSnapshot bottle;
   final BottleShape shape;
+  final int? color;
 }
 
 String encodeSlots(List<HomeSlot> slots) => jsonEncode([
   for (final s in slots.take(kMaxHomeSlots))
-    {'perfumeId': s.perfumeId, 'shape': s.shape.name},
+    {
+      'perfumeId': s.perfumeId,
+      'shape': s.shape.name,
+      if (s.color != null) 'color': s.color,
+    },
 ]);
 
 List<HomeSlot>? decodeSlots(String? json) {
@@ -37,6 +45,7 @@ List<HomeSlot>? decodeSlots(String? json) {
           HomeSlot(
             perfumeId: item['perfumeId'] as int,
             shape: BottleShape.fromName(item['shape'] as String?),
+            color: item['color'] is int ? item['color'] as int : null,
           ),
     ];
     return slots.isEmpty ? null : slots.take(kMaxHomeSlots).toList();
@@ -57,7 +66,7 @@ List<HomeEntry> resolveHomeEntries({
   final chosen = <HomeEntry>[
     for (final s in slots ?? const <HomeSlot>[])
       if (firstActive(s.perfumeId) case final b?)
-        HomeEntry(bottle: b, shape: s.shape),
+        HomeEntry(bottle: b, shape: s.shape, color: s.color),
   ];
   if (chosen.isNotEmpty) return chosen;
 

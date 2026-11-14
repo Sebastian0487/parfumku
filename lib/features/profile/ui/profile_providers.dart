@@ -47,6 +47,7 @@ final currentHeroEntryProvider = Provider<HomeEntry?>((ref) {
 });
 
 Color heroLiquidColor(HomeEntry entry) {
+  if (entry.color case final c?) return Color(c);
   final main = entry.bottle.mainAccord;
   return liquidColor(main == null ? null : familyOf(main));
 }
