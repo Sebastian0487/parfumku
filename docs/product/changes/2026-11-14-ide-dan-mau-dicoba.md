@@ -5,7 +5,7 @@
 | **ID / berkas** | `docs/product/changes/2026-11-14-ide-dan-mau-dicoba.md` |
 | **Tipe** | `Fitur baru` (mengganti tab Rekomendasi) |
 | **Pemohon** | pemilik proyek · **Tanggal:** 2026-11-14 · **Prioritas:** tinggi |
-| **Status** | `Disetujui` |
+| **Status** | `Dikerjakan` (kode selesai; menunggu uji manual di HP) |
 | **Ukuran (diisi agent)** | sedang: 1 tabel pengguna baru, 1 kolom katalog baru, tab Rekomendasi dirombak |
 
 ## 1. Ringkasan dan Alasan
@@ -105,7 +105,13 @@ Dua sub-tab: **Ide untuk dicoba** · **Mau dicoba (n)**.
 
 ## 9. Hasil *(diisi agent setelah selesai)*
 
--
+- **Ringkasan:** tab "Rekomendasi" diganti tab "Coba" (sub-tab Ide untuk dicoba & Mau dicoba). Ide memakai mesin lama dengan alasan "layak dicium", label "aroma diperkirakan dari notes", pengecualian item daftar, dan bobot umpan balik 👍 (+0,10) / 👎 (−0,30). Daftar mendukung penilaian + catatan, filter, tambah dari katalog, hapus, dan "Sudah beli" → form botol.
+- **Dibuat:** `lib/features/try_list/` (domain, data, ui), test terkait.
+- **Diubah:** katalog (`accords_inferred`, `kCatalogVersion` 3, `getByIds`, katalog dibangun ulang 28,8 MB), DB pengguna v3 (`try_items`), cadangan (peta versi tabel), `recommender.dart` (umpan balik + teks), `recommendation_providers.dart`, `add_perfume_screen.dart` (`initial`), router `/coba`, label tab.
+- **Dihapus:** `lib/features/recommendation/ui/recommendation_screen.dart` (diganti `ideas_tab.dart`).
+- **Diverifikasi:** `flutter analyze` bersih; `flutter test` 163/163; migrasi v2→v3 dengan file DB nyata.
+- **Belum diverifikasi:** uji manual di HP; rasa "belajar" dengan data penilaian nyata.
+- **Tindak lanjut:** Tahap 3 (Rekap Parfumku).
 
 ## 10. Persetujuan
 
