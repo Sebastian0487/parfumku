@@ -5,7 +5,7 @@ import 'package:drift/drift.dart';
 import '../../../core/db/app_database.dart';
 
 const kBackupAppId = 'parfum';
-const kTablesAddedInV2 = {'perfume_occasions'};
+const kTableSinceVersion = {'perfume_occasions': 2, 'try_items': 3};
 
 class BackupFormatException implements Exception {
   const BackupFormatException(this.message);
@@ -37,6 +37,7 @@ class BackupService {
     ('calibrations', _db.calibrations, CalibrationRow.fromJson),
     ('sales', _db.sales, SaleRow.fromJson),
     ('settings', _db.settings, SettingRow.fromJson),
+    ('try_items', _db.tryItems, TryItemRow.fromJson),
   ];
 
   Future<String> exportJson() async {
@@ -88,7 +89,7 @@ class BackupService {
     final result = <String, List<Insertable>>{};
     for (final (name, _, fromJson) in _tables) {
       final rows = tables[name];
-      if (rows == null && version < 2 && kTablesAddedInV2.contains(name)) {
+      if (rows == null && version < (kTableSinceVersion[name] ?? 1)) {
         result[name] = const [];
         continue;
       }

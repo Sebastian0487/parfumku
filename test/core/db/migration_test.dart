@@ -7,6 +7,7 @@ import 'package:parfum_application_1/core/db/app_database.dart';
 import 'package:parfum_application_1/core/domain/scent.dart';
 import 'package:parfum_application_1/features/collection/data/collection_repository.dart';
 import 'package:parfum_application_1/features/today/data/occasion_repository.dart';
+import 'package:parfum_application_1/features/try_list/data/try_repository.dart';
 import 'package:parfum_application_1/features/today/domain/occasion.dart';
 
 void main() {
@@ -35,6 +36,7 @@ void main() {
         startedAt: DateTime(2026, 1, 1),
       );
       await v1.customStatement('DROP TABLE perfume_occasions');
+      await v1.customStatement('DROP TABLE try_items');
       await v1.customStatement('PRAGMA user_version = 1');
       await v1.close();
 
@@ -49,4 +51,33 @@ void main() {
       expect((await occasions.watchAll().first)[perfumeId], {Occasion.malam});
     },
   );
+
+  test('upgrading a v2 database keeps data and adds try_items', () async {
+    final dir = Directory.systemTemp.createTempSync('migration3');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final file = File('${dir.path}/parfum.db');
+
+    final v2 = AppDatabase(NativeDatabase(file));
+    final collection = CollectionRepository(v2);
+    final perfumeId = await collection.addPerfume(
+      name: 'Orgsm',
+      brand: 'HMNS',
+      brandGroup: BrandGroup.lokal,
+      accordsOrdered: ['fruity'],
+      notes: const {},
+    );
+    await OccasionRepository(v2).setOccasions(perfumeId, {Occasion.kencan});
+    await v2.customStatement('DROP TABLE try_items');
+    await v2.customStatement('PRAGMA user_version = 2');
+    await v2.close();
+
+    final v3 = AppDatabase(NativeDatabase(file));
+    addTearDown(v3.close);
+    expect((await OccasionRepository(v3).watchAll().first)[perfumeId], {
+      Occasion.kencan,
+    });
+    final tries = TryRepository(v3);
+    await tries.add(42);
+    expect((await tries.watchAll().first).single.catalogId, 42);
+  });
 }

@@ -98,10 +98,22 @@ class PerfumeOccasions extends Table {
   Set<Column> get primaryKey => {perfumeId, occasion};
 }
 
+@DataClassName('TryItemRow')
+class TryItems extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get catalogId => integer().unique()();
+  DateTimeColumn get addedAt => dateTime()();
+  TextColumn get verdict => text().nullable()();
+  TextColumn get note => text().nullable()();
+  DateTimeColumn get triedAt => dateTime().nullable()();
+  DateTimeColumn get boughtAt => dateTime().nullable()();
+}
+
 @DriftDatabase(
   tables: [
     Perfumes,
     PerfumeOccasions,
+    TryItems,
     PerfumeAccords,
     PerfumeNotes,
     Bottles,
@@ -115,13 +127,14 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.createTable(perfumeOccasions);
+      if (from < 3) await m.createTable(tryItems);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

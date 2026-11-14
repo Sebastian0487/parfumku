@@ -12,6 +12,8 @@ import 'package:parfum_application_1/features/finance/data/finance_repository.da
 import 'package:parfum_application_1/features/settings/data/settings_repository.dart';
 import 'package:parfum_application_1/features/today/data/occasion_repository.dart';
 import 'package:parfum_application_1/features/today/domain/occasion.dart';
+import 'package:parfum_application_1/features/try_list/data/try_repository.dart';
+import 'package:parfum_application_1/features/try_list/domain/try_item.dart';
 import 'package:parfum_application_1/features/usage/data/usage_repository.dart';
 
 Future<AppDatabase> _seeded() async {
@@ -115,6 +117,65 @@ void main() {
           jsonDecode(await BackupService(db).exportJson())
               as Map<String, dynamic>;
       (data['tables'] as Map).remove('perfume_occasions');
+      await expectLater(
+        BackupService(db).importJson(jsonEncode(data)),
+        throwsA(isA<BackupFormatException>()),
+      );
+    });
+  });
+
+  group('schema v3 (try list)', () {
+    late AppDatabase db;
+    setUp(() async => db = await _seeded());
+    tearDown(() => db.close());
+
+    test('round-trip keeps try items', () async {
+      final tries = TryRepository(db);
+      await tries.add(7);
+      final id = (await tries.watchAll().first).single.id;
+      await tries.setVerdict(id, TryVerdict.dislike, note: 'terlalu manis');
+      final target = AppDatabase(NativeDatabase.memory());
+      addTearDown(target.close);
+      await BackupService(
+        target,
+      ).importJson(await BackupService(db).exportJson());
+      final item = (await TryRepository(target).watchAll().first).single;
+      expect(item.catalogId, 7);
+      expect(item.verdict, TryVerdict.dislike);
+      expect(item.note, 'terlalu manis');
+    });
+
+    test('a v2 backup without try_items still imports', () async {
+      final data =
+          jsonDecode(await BackupService(db).exportJson())
+              as Map<String, dynamic>;
+      data['schemaVersion'] = 2;
+      (data['tables'] as Map).remove('try_items');
+      final target = AppDatabase(NativeDatabase.memory());
+      addTearDown(target.close);
+      await BackupService(target).importJson(jsonEncode(data));
+      expect(await _snapshots(target), hasLength(1));
+    });
+
+    test('a v1 backup without both newer tables still imports', () async {
+      final data =
+          jsonDecode(await BackupService(db).exportJson())
+              as Map<String, dynamic>;
+      data['schemaVersion'] = 1;
+      (data['tables'] as Map)
+        ..remove('try_items')
+        ..remove('perfume_occasions');
+      final target = AppDatabase(NativeDatabase.memory());
+      addTearDown(target.close);
+      await BackupService(target).importJson(jsonEncode(data));
+      expect(await _snapshots(target), hasLength(1));
+    });
+
+    test('a v3 backup missing try_items is rejected', () async {
+      final data =
+          jsonDecode(await BackupService(db).exportJson())
+              as Map<String, dynamic>;
+      (data['tables'] as Map).remove('try_items');
       await expectLater(
         BackupService(db).importJson(jsonEncode(data)),
         throwsA(isA<BackupFormatException>()),

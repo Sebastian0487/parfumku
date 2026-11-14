@@ -670,6 +670,454 @@ class PerfumeOccasionsCompanion extends UpdateCompanion<PerfumeOccasionRow> {
   }
 }
 
+class $TryItemsTable extends TryItems
+    with TableInfo<$TryItemsTable, TryItemRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TryItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _catalogIdMeta = const VerificationMeta(
+    'catalogId',
+  );
+  @override
+  late final GeneratedColumn<int> catalogId = GeneratedColumn<int>(
+    'catalog_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _addedAtMeta = const VerificationMeta(
+    'addedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> addedAt = GeneratedColumn<DateTime>(
+    'added_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _verdictMeta = const VerificationMeta(
+    'verdict',
+  );
+  @override
+  late final GeneratedColumn<String> verdict = GeneratedColumn<String>(
+    'verdict',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _triedAtMeta = const VerificationMeta(
+    'triedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> triedAt = GeneratedColumn<DateTime>(
+    'tried_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _boughtAtMeta = const VerificationMeta(
+    'boughtAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> boughtAt = GeneratedColumn<DateTime>(
+    'bought_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    catalogId,
+    addedAt,
+    verdict,
+    note,
+    triedAt,
+    boughtAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'try_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TryItemRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('catalog_id')) {
+      context.handle(
+        _catalogIdMeta,
+        catalogId.isAcceptableOrUnknown(data['catalog_id']!, _catalogIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_catalogIdMeta);
+    }
+    if (data.containsKey('added_at')) {
+      context.handle(
+        _addedAtMeta,
+        addedAt.isAcceptableOrUnknown(data['added_at']!, _addedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_addedAtMeta);
+    }
+    if (data.containsKey('verdict')) {
+      context.handle(
+        _verdictMeta,
+        verdict.isAcceptableOrUnknown(data['verdict']!, _verdictMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('tried_at')) {
+      context.handle(
+        _triedAtMeta,
+        triedAt.isAcceptableOrUnknown(data['tried_at']!, _triedAtMeta),
+      );
+    }
+    if (data.containsKey('bought_at')) {
+      context.handle(
+        _boughtAtMeta,
+        boughtAt.isAcceptableOrUnknown(data['bought_at']!, _boughtAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TryItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TryItemRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      catalogId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}catalog_id'],
+      )!,
+      addedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}added_at'],
+      )!,
+      verdict: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}verdict'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      triedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}tried_at'],
+      ),
+      boughtAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}bought_at'],
+      ),
+    );
+  }
+
+  @override
+  $TryItemsTable createAlias(String alias) {
+    return $TryItemsTable(attachedDatabase, alias);
+  }
+}
+
+class TryItemRow extends DataClass implements Insertable<TryItemRow> {
+  final int id;
+  final int catalogId;
+  final DateTime addedAt;
+  final String? verdict;
+  final String? note;
+  final DateTime? triedAt;
+  final DateTime? boughtAt;
+  const TryItemRow({
+    required this.id,
+    required this.catalogId,
+    required this.addedAt,
+    this.verdict,
+    this.note,
+    this.triedAt,
+    this.boughtAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['catalog_id'] = Variable<int>(catalogId);
+    map['added_at'] = Variable<DateTime>(addedAt);
+    if (!nullToAbsent || verdict != null) {
+      map['verdict'] = Variable<String>(verdict);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    if (!nullToAbsent || triedAt != null) {
+      map['tried_at'] = Variable<DateTime>(triedAt);
+    }
+    if (!nullToAbsent || boughtAt != null) {
+      map['bought_at'] = Variable<DateTime>(boughtAt);
+    }
+    return map;
+  }
+
+  TryItemsCompanion toCompanion(bool nullToAbsent) {
+    return TryItemsCompanion(
+      id: Value(id),
+      catalogId: Value(catalogId),
+      addedAt: Value(addedAt),
+      verdict: verdict == null && nullToAbsent
+          ? const Value.absent()
+          : Value(verdict),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      triedAt: triedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(triedAt),
+      boughtAt: boughtAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(boughtAt),
+    );
+  }
+
+  factory TryItemRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TryItemRow(
+      id: serializer.fromJson<int>(json['id']),
+      catalogId: serializer.fromJson<int>(json['catalogId']),
+      addedAt: serializer.fromJson<DateTime>(json['addedAt']),
+      verdict: serializer.fromJson<String?>(json['verdict']),
+      note: serializer.fromJson<String?>(json['note']),
+      triedAt: serializer.fromJson<DateTime?>(json['triedAt']),
+      boughtAt: serializer.fromJson<DateTime?>(json['boughtAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'catalogId': serializer.toJson<int>(catalogId),
+      'addedAt': serializer.toJson<DateTime>(addedAt),
+      'verdict': serializer.toJson<String?>(verdict),
+      'note': serializer.toJson<String?>(note),
+      'triedAt': serializer.toJson<DateTime?>(triedAt),
+      'boughtAt': serializer.toJson<DateTime?>(boughtAt),
+    };
+  }
+
+  TryItemRow copyWith({
+    int? id,
+    int? catalogId,
+    DateTime? addedAt,
+    Value<String?> verdict = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    Value<DateTime?> triedAt = const Value.absent(),
+    Value<DateTime?> boughtAt = const Value.absent(),
+  }) => TryItemRow(
+    id: id ?? this.id,
+    catalogId: catalogId ?? this.catalogId,
+    addedAt: addedAt ?? this.addedAt,
+    verdict: verdict.present ? verdict.value : this.verdict,
+    note: note.present ? note.value : this.note,
+    triedAt: triedAt.present ? triedAt.value : this.triedAt,
+    boughtAt: boughtAt.present ? boughtAt.value : this.boughtAt,
+  );
+  TryItemRow copyWithCompanion(TryItemsCompanion data) {
+    return TryItemRow(
+      id: data.id.present ? data.id.value : this.id,
+      catalogId: data.catalogId.present ? data.catalogId.value : this.catalogId,
+      addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
+      verdict: data.verdict.present ? data.verdict.value : this.verdict,
+      note: data.note.present ? data.note.value : this.note,
+      triedAt: data.triedAt.present ? data.triedAt.value : this.triedAt,
+      boughtAt: data.boughtAt.present ? data.boughtAt.value : this.boughtAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TryItemRow(')
+          ..write('id: $id, ')
+          ..write('catalogId: $catalogId, ')
+          ..write('addedAt: $addedAt, ')
+          ..write('verdict: $verdict, ')
+          ..write('note: $note, ')
+          ..write('triedAt: $triedAt, ')
+          ..write('boughtAt: $boughtAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, catalogId, addedAt, verdict, note, triedAt, boughtAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TryItemRow &&
+          other.id == this.id &&
+          other.catalogId == this.catalogId &&
+          other.addedAt == this.addedAt &&
+          other.verdict == this.verdict &&
+          other.note == this.note &&
+          other.triedAt == this.triedAt &&
+          other.boughtAt == this.boughtAt);
+}
+
+class TryItemsCompanion extends UpdateCompanion<TryItemRow> {
+  final Value<int> id;
+  final Value<int> catalogId;
+  final Value<DateTime> addedAt;
+  final Value<String?> verdict;
+  final Value<String?> note;
+  final Value<DateTime?> triedAt;
+  final Value<DateTime?> boughtAt;
+  const TryItemsCompanion({
+    this.id = const Value.absent(),
+    this.catalogId = const Value.absent(),
+    this.addedAt = const Value.absent(),
+    this.verdict = const Value.absent(),
+    this.note = const Value.absent(),
+    this.triedAt = const Value.absent(),
+    this.boughtAt = const Value.absent(),
+  });
+  TryItemsCompanion.insert({
+    this.id = const Value.absent(),
+    required int catalogId,
+    required DateTime addedAt,
+    this.verdict = const Value.absent(),
+    this.note = const Value.absent(),
+    this.triedAt = const Value.absent(),
+    this.boughtAt = const Value.absent(),
+  }) : catalogId = Value(catalogId),
+       addedAt = Value(addedAt);
+  static Insertable<TryItemRow> custom({
+    Expression<int>? id,
+    Expression<int>? catalogId,
+    Expression<DateTime>? addedAt,
+    Expression<String>? verdict,
+    Expression<String>? note,
+    Expression<DateTime>? triedAt,
+    Expression<DateTime>? boughtAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (catalogId != null) 'catalog_id': catalogId,
+      if (addedAt != null) 'added_at': addedAt,
+      if (verdict != null) 'verdict': verdict,
+      if (note != null) 'note': note,
+      if (triedAt != null) 'tried_at': triedAt,
+      if (boughtAt != null) 'bought_at': boughtAt,
+    });
+  }
+
+  TryItemsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? catalogId,
+    Value<DateTime>? addedAt,
+    Value<String?>? verdict,
+    Value<String?>? note,
+    Value<DateTime?>? triedAt,
+    Value<DateTime?>? boughtAt,
+  }) {
+    return TryItemsCompanion(
+      id: id ?? this.id,
+      catalogId: catalogId ?? this.catalogId,
+      addedAt: addedAt ?? this.addedAt,
+      verdict: verdict ?? this.verdict,
+      note: note ?? this.note,
+      triedAt: triedAt ?? this.triedAt,
+      boughtAt: boughtAt ?? this.boughtAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (catalogId.present) {
+      map['catalog_id'] = Variable<int>(catalogId.value);
+    }
+    if (addedAt.present) {
+      map['added_at'] = Variable<DateTime>(addedAt.value);
+    }
+    if (verdict.present) {
+      map['verdict'] = Variable<String>(verdict.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (triedAt.present) {
+      map['tried_at'] = Variable<DateTime>(triedAt.value);
+    }
+    if (boughtAt.present) {
+      map['bought_at'] = Variable<DateTime>(boughtAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TryItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('catalogId: $catalogId, ')
+          ..write('addedAt: $addedAt, ')
+          ..write('verdict: $verdict, ')
+          ..write('note: $note, ')
+          ..write('triedAt: $triedAt, ')
+          ..write('boughtAt: $boughtAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $PerfumeAccordsTable extends PerfumeAccords
     with TableInfo<$PerfumeAccordsTable, PerfumeAccordRow> {
   @override
@@ -3179,6 +3627,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PerfumeOccasionsTable perfumeOccasions = $PerfumeOccasionsTable(
     this,
   );
+  late final $TryItemsTable tryItems = $TryItemsTable(this);
   late final $PerfumeAccordsTable perfumeAccords = $PerfumeAccordsTable(this);
   late final $PerfumeNotesTable perfumeNotes = $PerfumeNotesTable(this);
   late final $BottlesTable bottles = $BottlesTable(this);
@@ -3193,6 +3642,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     perfumes,
     perfumeOccasions,
+    tryItems,
     perfumeAccords,
     perfumeNotes,
     bottles,
@@ -4153,6 +4603,244 @@ typedef $$PerfumeOccasionsTableProcessedTableManager =
       (PerfumeOccasionRow, $$PerfumeOccasionsTableReferences),
       PerfumeOccasionRow,
       PrefetchHooks Function({bool perfumeId})
+    >;
+typedef $$TryItemsTableCreateCompanionBuilder =
+    TryItemsCompanion Function({
+      Value<int> id,
+      required int catalogId,
+      required DateTime addedAt,
+      Value<String?> verdict,
+      Value<String?> note,
+      Value<DateTime?> triedAt,
+      Value<DateTime?> boughtAt,
+    });
+typedef $$TryItemsTableUpdateCompanionBuilder =
+    TryItemsCompanion Function({
+      Value<int> id,
+      Value<int> catalogId,
+      Value<DateTime> addedAt,
+      Value<String?> verdict,
+      Value<String?> note,
+      Value<DateTime?> triedAt,
+      Value<DateTime?> boughtAt,
+    });
+
+class $$TryItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $TryItemsTable> {
+  $$TryItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get catalogId => $composableBuilder(
+    column: $table.catalogId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get addedAt => $composableBuilder(
+    column: $table.addedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get verdict => $composableBuilder(
+    column: $table.verdict,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get triedAt => $composableBuilder(
+    column: $table.triedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get boughtAt => $composableBuilder(
+    column: $table.boughtAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TryItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TryItemsTable> {
+  $$TryItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get catalogId => $composableBuilder(
+    column: $table.catalogId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get addedAt => $composableBuilder(
+    column: $table.addedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get verdict => $composableBuilder(
+    column: $table.verdict,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get triedAt => $composableBuilder(
+    column: $table.triedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get boughtAt => $composableBuilder(
+    column: $table.boughtAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TryItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TryItemsTable> {
+  $$TryItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get catalogId =>
+      $composableBuilder(column: $table.catalogId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get addedAt =>
+      $composableBuilder(column: $table.addedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get verdict =>
+      $composableBuilder(column: $table.verdict, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get triedAt =>
+      $composableBuilder(column: $table.triedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get boughtAt =>
+      $composableBuilder(column: $table.boughtAt, builder: (column) => column);
+}
+
+class $$TryItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TryItemsTable,
+          TryItemRow,
+          $$TryItemsTableFilterComposer,
+          $$TryItemsTableOrderingComposer,
+          $$TryItemsTableAnnotationComposer,
+          $$TryItemsTableCreateCompanionBuilder,
+          $$TryItemsTableUpdateCompanionBuilder,
+          (
+            TryItemRow,
+            BaseReferences<_$AppDatabase, $TryItemsTable, TryItemRow>,
+          ),
+          TryItemRow,
+          PrefetchHooks Function()
+        > {
+  $$TryItemsTableTableManager(_$AppDatabase db, $TryItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TryItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TryItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TryItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> catalogId = const Value.absent(),
+                Value<DateTime> addedAt = const Value.absent(),
+                Value<String?> verdict = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<DateTime?> triedAt = const Value.absent(),
+                Value<DateTime?> boughtAt = const Value.absent(),
+              }) => TryItemsCompanion(
+                id: id,
+                catalogId: catalogId,
+                addedAt: addedAt,
+                verdict: verdict,
+                note: note,
+                triedAt: triedAt,
+                boughtAt: boughtAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int catalogId,
+                required DateTime addedAt,
+                Value<String?> verdict = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<DateTime?> triedAt = const Value.absent(),
+                Value<DateTime?> boughtAt = const Value.absent(),
+              }) => TryItemsCompanion.insert(
+                id: id,
+                catalogId: catalogId,
+                addedAt: addedAt,
+                verdict: verdict,
+                note: note,
+                triedAt: triedAt,
+                boughtAt: boughtAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TryItemsTable, TryItemRow>(table),
+                  BaseReferences<_$AppDatabase, $TryItemsTable, TryItemRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TryItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TryItemsTable,
+      TryItemRow,
+      $$TryItemsTableFilterComposer,
+      $$TryItemsTableOrderingComposer,
+      $$TryItemsTableAnnotationComposer,
+      $$TryItemsTableCreateCompanionBuilder,
+      $$TryItemsTableUpdateCompanionBuilder,
+      (TryItemRow, BaseReferences<_$AppDatabase, $TryItemsTable, TryItemRow>),
+      TryItemRow,
+      PrefetchHooks Function()
     >;
 typedef $$PerfumeAccordsTableCreateCompanionBuilder =
     PerfumeAccordsCompanion Function({
@@ -6545,6 +7233,8 @@ class $AppDatabaseManager {
       $$PerfumesTableTableManager(_db, _db.perfumes);
   $$PerfumeOccasionsTableTableManager get perfumeOccasions =>
       $$PerfumeOccasionsTableTableManager(_db, _db.perfumeOccasions);
+  $$TryItemsTableTableManager get tryItems =>
+      $$TryItemsTableTableManager(_db, _db.tryItems);
   $$PerfumeAccordsTableTableManager get perfumeAccords =>
       $$PerfumeAccordsTableTableManager(_db, _db.perfumeAccords);
   $$PerfumeNotesTableTableManager get perfumeNotes =>
