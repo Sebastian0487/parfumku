@@ -5,7 +5,7 @@
 | **ID / berkas** | `docs/product/changes/2026-11-14-widget-layar-utama.md` |
 | **Tipe** | `Fitur baru` |
 | **Pemohon** | pemilik proyek · **Tanggal:** 2026-11-14 · **Prioritas:** sedang |
-| **Status** | `Disetujui` |
+| **Status** | `Dikerjakan` (kode selesai; bagian native belum dikompilasi/diuji — menunggu pemohon di emulator) |
 | **Ukuran (diisi agent)** | sedang–besar: kode native Android (Kotlin + XML) + paket baru |
 
 ## 1. Ringkasan dan Alasan
@@ -77,7 +77,11 @@
 
 ## 9. Hasil *(diisi agent setelah selesai)*
 
--
+- **Ringkasan:** widget Android "Parfumku" (4×2) dengan 3 parfum Semprot cepat dan "hari ini N×"; tap baris = +1 semprot lewat callback latar belakang `home_widget`; tap judul = buka aplikasi; koleksi kosong = ajakan. Aplikasi mengirim ulang isi widget setiap data koleksi/pemakaian berubah.
+- **Dibuat:** `lib/features/home_widget/` (baris widget, handler tap, pusher, sinkronisasi + callback), `lib/core/db/open_app_database.dart`, `android/.../ParfumWidgetProvider.kt`, `res/layout/parfum_widget.xml`, `res/xml/parfum_widget_info.xml`, `res/drawable/parfum_widget_{background,row}.xml`, `res/values/parfum_widget_styles.xml`.
+- **Diubah:** `main.dart` (daftar callback + `WidgetSync`), `db_providers.dart` (DB dibuka lewat `openAppDatabase()` dengan `shareAcrossIsolates`), `AndroidManifest.xml` (2 receiver), `pubspec.yaml` (`home_widget` 0.10.0).
+- **Diverifikasi:** `flutter analyze` bersih; `flutter test` seluruhnya hijau (logika baris, URI, handler tap, sinkronisasi dengan pusher palsu).
+- **Belum diverifikasi:** kompilasi Kotlin/XML, tampilan widget, tap di latar belakang, dan pembukaan DB lintas isolate — semuanya pertama kali teruji saat pemohon menjalankan `flutter run` di emulator. APK tidak dibangun (aturan pemohon).
 
 ## 10. Persetujuan
 
