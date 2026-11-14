@@ -22,6 +22,7 @@ class ProfileScreen extends ConsumerWidget {
     WidgetRef ref,
     String current,
   ) async {
+    // Not disposed: the field still reads it during the dialog's exit animation.
     final controller = TextEditingController(text: current);
     final name = await showDialog<String>(
       context: context,
@@ -45,7 +46,6 @@ class ProfileScreen extends ConsumerWidget {
         ],
       ),
     );
-    controller.dispose();
     if (name != null) {
       await ref.read(settingsRepositoryProvider).setProfileName(name);
     }
