@@ -9,7 +9,12 @@ enum BottleShape {
   tabung('Ramping'),
   flask('Flask'),
   oktagonal('Permata'),
-  torso('Torso');
+  torso('Torso'),
+  persegi('Persegi'),
+  bahu('Bahu lebar'),
+  lonjong('Lonjong'),
+  lebar('Lebar'),
+  apotek('Apotek');
 
   const BottleShape(this.label);
   final String label;
@@ -22,18 +27,22 @@ enum BottleShape {
 
 const kFloorY = 0.90;
 
+enum CapStyle { atomizer, block, clear, ring, stopper }
+
 class BottlePaths {
   const BottlePaths({
     required this.body,
     required this.collarY,
     required this.collarHalf,
     this.facets = const [],
+    this.cap = CapStyle.atomizer,
   });
 
   final Path body;
   final double collarY;
   final double collarHalf;
   final List<Offset> facets;
+  final CapStyle cap;
 }
 
 Path _mirrored(Size s, double topY, List<List<double>> segs) {
@@ -152,6 +161,72 @@ BottlePaths bottlePaths(BottleShape shape, Size s) {
           [0.785, 0.72, 0.865, 0.79, 0.865, 0.86],
           [0.865, 0.895, 0.83, 0.905, 0.73, 0.905],
           [0.5, 0.908],
+        ]),
+      );
+    case BottleShape.persegi:
+      return BottlePaths(
+        collarY: 0.38,
+        collarHalf: 0.12,
+        cap: CapStyle.block,
+        body: _mirrored(s, 0.38, const [
+          [0.70, 0.38],
+          [0.722, 0.38, 0.735, 0.386, 0.735, 0.40],
+          [0.735, 0.888],
+          [0.735, 0.90, 0.725, 0.905, 0.70, 0.905],
+          [0.5, 0.905],
+        ]),
+      );
+    case BottleShape.bahu:
+      return BottlePaths(
+        collarY: 0.355,
+        collarHalf: 0.15,
+        cap: CapStyle.clear,
+        body: _mirrored(s, 0.355, const [
+          [0.78, 0.358, 0.86, 0.365, 0.875, 0.40],
+          [0.885, 0.86],
+          [0.885, 0.895, 0.85, 0.905, 0.76, 0.905],
+          [0.5, 0.908],
+        ]),
+      );
+    case BottleShape.lonjong:
+      return BottlePaths(
+        collarY: 0.34,
+        collarHalf: 0.12,
+        cap: CapStyle.ring,
+        body: _mirrored(s, 0.34, const [
+          [0.75, 0.34],
+          [0.84, 0.34, 0.87, 0.37, 0.87, 0.43],
+          [0.87, 0.82],
+          [0.87, 0.88, 0.84, 0.905, 0.75, 0.905],
+          [0.5, 0.905],
+        ]),
+      );
+    case BottleShape.lebar:
+      return BottlePaths(
+        collarY: 0.42,
+        collarHalf: 0.17,
+        cap: CapStyle.block,
+        body: _mirrored(s, 0.42, const [
+          [0.67, 0.42],
+          [0.95, 0.435],
+          [0.965, 0.437, 0.97, 0.445, 0.97, 0.455],
+          [0.97, 0.89],
+          [0.97, 0.903, 0.96, 0.905, 0.94, 0.905],
+          [0.5, 0.905],
+        ]),
+      );
+    case BottleShape.apotek:
+      return BottlePaths(
+        collarY: 0.30,
+        collarHalf: 0.13,
+        cap: CapStyle.stopper,
+        body: _mirrored(s, 0.30, const [
+          [0.63, 0.30],
+          [0.63, 0.36],
+          [0.64, 0.385, 0.82, 0.38, 0.82, 0.46],
+          [0.82, 0.86],
+          [0.82, 0.895, 0.79, 0.905, 0.72, 0.905],
+          [0.5, 0.905],
         ]),
       );
   }

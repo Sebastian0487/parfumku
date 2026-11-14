@@ -98,7 +98,7 @@ class BottlePainter extends CustomPainter {
         ..strokeJoin = StrokeJoin.round,
     );
 
-    _paintAtomizer(canvas, size, paths, k);
+    _paintCap(canvas, size, paths, k);
   }
 
   void _paintLiquid(Canvas canvas, Path inner, double k) {
@@ -202,7 +202,105 @@ class BottlePainter extends CustomPainter {
       ..restore();
   }
 
-  void _paintAtomizer(Canvas canvas, Size size, BottlePaths p, double k) {
+  void _paintCap(Canvas canvas, Size size, BottlePaths p, double k) {
+    final w = size.width;
+    final h = size.height;
+    final cx = w / 2;
+    final base = p.collarY;
+    final half = p.collarHalf;
+    final fill = Paint()..color = AppTokens.paper;
+    final line = Paint()
+      ..color = AppTokens.gold
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6 * k
+      ..strokeJoin = StrokeJoin.round;
+    final hair = Paint()
+      ..color = AppTokens.gold.withValues(alpha: 0.6)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.9 * k;
+
+    RRect box(double half, double bottom, double height, double r) =>
+        RRect.fromLTRBR(
+          cx - half * w,
+          (bottom - height) * h,
+          cx + half * w,
+          bottom * h,
+          Radius.circular(r * w),
+        );
+    void piece(RRect r) => canvas
+      ..drawRRect(r, fill)
+      ..drawRRect(r, line);
+
+    switch (p.cap) {
+      case CapStyle.atomizer:
+        _paintAtomizer(canvas, size, base, half, k);
+      case CapStyle.clear:
+        _paintAtomizer(canvas, size, base, half - 0.05, k);
+        final top = (base - 0.20) * h;
+        canvas
+          ..drawPath(
+            Path()
+              ..moveTo(cx - half * w, base * h)
+              ..lineTo(cx - (half - 0.01) * w, top + 0.02 * h)
+              ..quadraticBezierTo(
+                cx,
+                top - 0.012 * h,
+                cx + (half - 0.01) * w,
+                top + 0.02 * h,
+              )
+              ..lineTo(cx + half * w, base * h),
+            line,
+          )
+          ..drawLine(Offset(cx, top + 0.002 * h), Offset(cx, base * h), hair);
+      case CapStyle.block:
+        piece(box(half - 0.03, base, 0.02, 0.004));
+        final block = box(half + 0.02, base - 0.02, 0.15, 0.012);
+        canvas.drawRRect(block, fill);
+        for (var x = block.left + 0.025 * w; x < block.right; x += 0.025 * w) {
+          canvas.drawLine(
+            Offset(x, block.top + 0.02 * h),
+            Offset(x, block.bottom - 0.01 * h),
+            hair,
+          );
+        }
+        canvas
+          ..drawLine(
+            Offset(block.left, block.top + 0.015 * h),
+            Offset(block.right, block.top + 0.015 * h),
+            hair,
+          )
+          ..drawRRect(block, line);
+      case CapStyle.ring:
+        final r = 0.17 * w;
+        final c = Offset(cx, (base - 0.025) * h - r * 0.92);
+        canvas
+          ..drawCircle(c, r, fill)
+          ..drawCircle(c, r, line)
+          ..drawCircle(c, r * 0.88, hair);
+        piece(box(half, base, 0.025, 0.006));
+      case CapStyle.stopper:
+        piece(box(half + 0.06, base, 0.04, 0.01));
+        piece(box(half - 0.02, base - 0.04, 0.045, 0.004));
+        final disc = box(half + 0.07, base - 0.085, 0.05, 0.012);
+        piece(disc);
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(cx, disc.top + 0.014 * h),
+            width: disc.width * 0.35,
+            height: 0.014 * h,
+          ),
+          hair,
+        );
+    }
+  }
+
+  void _paintAtomizer(
+    Canvas canvas,
+    Size size,
+    double collarY,
+    double collarHalf,
+    double k,
+  ) {
     final w = size.width;
     final h = size.height;
     final cx = w / 2;
@@ -226,18 +324,18 @@ class BottlePainter extends CustomPainter {
           Radius.circular(r * w),
         );
 
-    final base = p.collarY;
+    final base = collarY;
     final plateTop = base - 0.028;
     piece(
       Path()
-        ..moveTo(cx - (p.collarHalf + 0.035) * w, base * h)
-        ..lineTo(cx + (p.collarHalf + 0.035) * w, base * h)
-        ..lineTo(cx + (p.collarHalf - 0.02) * w, plateTop * h)
-        ..lineTo(cx - (p.collarHalf - 0.02) * w, plateTop * h)
+        ..moveTo(cx - (collarHalf + 0.035) * w, base * h)
+        ..lineTo(cx + (collarHalf + 0.035) * w, base * h)
+        ..lineTo(cx + (collarHalf - 0.02) * w, plateTop * h)
+        ..lineTo(cx - (collarHalf - 0.02) * w, plateTop * h)
         ..close(),
     );
 
-    final ferruleHalf = max(0.085, p.collarHalf - 0.045);
+    final ferruleHalf = max(0.085, collarHalf - 0.045);
     final ferrule = box(ferruleHalf, plateTop, 0.05, 0.012);
     piece(Path()..addRRect(ferrule));
     final band = ferrule.top + ferrule.height * 0.32;
