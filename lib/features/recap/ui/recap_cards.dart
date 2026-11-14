@@ -59,9 +59,9 @@ class RecapCardView extends StatelessWidget {
       RecapCard.habit => _Lines(
         title: 'Kebiasaanmu',
         big: switch (r.wearTime) {
-          WearTime.malam => 'Si pemakai malam 🌙',
-          WearTime.siang => 'Si pemakai siang ☀️',
-          WearTime.kapanSaja => 'Wangi kapan saja ✨',
+          WearTime.malam => 'Si pemakai malam',
+          WearTime.siang => 'Si pemakai siang',
+          WearTime.kapanSaja => 'Wangi kapan saja',
         },
         lines: const [],
       ),

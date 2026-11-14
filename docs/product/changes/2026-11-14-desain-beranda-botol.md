@@ -5,7 +5,7 @@
 | **ID / berkas** | `docs/product/changes/2026-11-14-desain-beranda-botol.md` |
 | **Tipe** | `Perombakan desain` (+ sedikit fitur: profil lokal, preferensi Beranda) |
 | **Pemohon** | pemilik proyek · **Tanggal:** 2026-11-14 · **Prioritas:** tinggi |
-| **Status** | `Disetujui` |
+| **Status** | `Dikerjakan` (kode selesai; uji & run oleh pemohon) |
 | **Ukuran (diisi agent)** | besar: tema global, Beranda baru, navigasi, 2 layar baru |
 
 ## 1. Ringkasan dan Alasan
@@ -110,7 +110,12 @@
 
 ## 9. Hasil *(diisi agent setelah selesai)*
 
--
+- **Ringkasan:** tema "kertas & tinta" + font Outfit (dibundel, OFL), tombol kartu tebal (`PressButton`), emoji diganti ikon/teks. Beranda baru: header profil + preferensi, botol beranimasi (5 bentuk, cairan bergelombang berwarna keluarga aroma, persentase), nama vertikal, tombol next + geser, penanda titik, konten lama di bawah. Navigasi bawah kustom dengan tombol Semprot di tengah (hanya di Beranda; tap = +1 semprot + Batalkan, tekan lama = sheet Semprot). Halaman Profil (nama, foto, "Masuk dengan Google" segera hadir, tautan Preferensi & Pengaturan) dan Preferensi Beranda (maks 3 parfum + bentuk botol).
+- **Dibuat:** `lib/features/bottle/`, `lib/features/profile/`, `lib/features/home/domain/home_slots.dart`, `lib/features/home/ui/{home_hero,spray_action}.dart`, `lib/core/widgets/press_button.dart`, `assets/fonts/` (Outfit 500/600/700 + OFL.txt).
+- **Diubah:** `app_tokens.dart`, `app_theme.dart`, `shell.dart`, `home_screen.dart`, `router.dart`, `settings_repository.dart`, `pubspec.yaml`, `try_item.dart` (+ pemakainya), `recap_cards.dart`, `recap_home_card.dart`, `today_card.dart`.
+- **Keputusan agent:** menu Pengaturan tidak dipindah fisik — Profil menautkan ke layar Pengaturan yang sudah ada (perubahan kode lama lebih kecil).
+- **Diverifikasi:** `flutter analyze` bersih. **Test tidak dijalankan & test baru tidak ditulis** (aturan pemohon); test lama yang kemungkinan perlu disesuaikan: `test/app/shell_test.dart` (navigasi bukan `NavigationBar` lagi), `test/features/try_list/try_screen_test.dart` (label `👍 Suka` → `Suka`), `test/features/recap/recap_screen_test.dart` (teks kartu beranda tanpa 🎉).
+- **Belum diverifikasi:** seluruh tampilan & interaksi di emulator.
 
 ## 10. Persetujuan
 

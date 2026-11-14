@@ -18,6 +18,7 @@ import '../../insights/ui/insights_providers.dart';
 import '../../usage/ui/spray_sheet.dart';
 import '../../recap/ui/recap_home_card.dart';
 import '../../today/ui/today_card.dart';
+import 'home_hero.dart';
 import 'home_providers.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -27,29 +28,26 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final snapshots = ref.watch(bottleSnapshotsProvider);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Parfumku'),
-        actions: [
-          IconButton(
-            tooltip: 'Pengaturan',
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => context.push('/pengaturan'),
+      body: SafeArea(
+        child: snapshots.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => EmptyState(message: 'Gagal memuat: $e'),
+          data: (bottles) => ListView(
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.spacingMd,
+              AppTokens.spacingSm,
+              AppTokens.spacingMd,
+              AppTokens.spacingXl * 2,
+            ),
+            children: [
+              const HomeHero(),
+              if (bottles.any((b) => b.isActive)) ...[
+                const SizedBox(height: AppTokens.spacingLg),
+                const _HomeBody(),
+              ],
+            ],
           ),
-        ],
-      ),
-      body: snapshots.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => EmptyState(message: 'Gagal memuat: $e'),
-        data: (bottles) => bottles.where((b) => b.isActive).isEmpty
-            ? EmptyState(
-                message: 'Koleksi masih kosong.',
-                action: FilledButton.icon(
-                  onPressed: () => context.push('/koleksi/tambah'),
-                  icon: const Icon(Icons.add),
-                  label: const Text('Tambah parfum pertama'),
-                ),
-              )
-            : const _HomeBody(),
+        ),
       ),
     );
   }
@@ -69,8 +67,8 @@ class _HomeBody extends ConsumerWidget {
     final dna = ref.watch(scentDnaProvider);
     const gap = SizedBox(height: AppTokens.spacingSm);
 
-    return ListView(
-      padding: const EdgeInsets.all(AppTokens.spacingMd),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const TodayCard(),
         const SizedBox(height: AppTokens.spacingSm),

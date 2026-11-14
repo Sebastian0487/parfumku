@@ -44,7 +44,7 @@ class _TodayCardState extends ConsumerState<TodayCard> {
           if (result.allUsedToday)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: AppTokens.spacingSm),
-              child: Text('Semua parfum sudah dipakai hari ini 🎉'),
+              child: Text('Semua parfum sudah dipakai hari ini'),
             ),
           for (final pick in result.picks) _PickTile(pick: pick),
         ],

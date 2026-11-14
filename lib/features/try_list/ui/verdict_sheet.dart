@@ -72,7 +72,8 @@ class _VerdictSheetState extends ConsumerState<_VerdictSheet> {
               ),
               for (final v in TryVerdict.values)
                 ChoiceChip(
-                  label: Text('${v.emoji} ${v.label}'),
+                  avatar: Icon(v.icon, size: 18),
+                  label: Text(v.label),
                   selected: _verdict == v,
                   onSelected: (_) => setState(() => _verdict = v),
                 ),

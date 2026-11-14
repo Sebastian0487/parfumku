@@ -1,0 +1,69 @@
+import 'dart:convert';
+
+import '../../bottle/domain/bottle_shape.dart';
+import '../../collection/domain/collection_models.dart';
+import '../../usage/domain/usage_entry.dart';
+import 'home_logic.dart';
+
+const kMaxHomeSlots = 3;
+
+class HomeSlot {
+  const HomeSlot({required this.perfumeId, required this.shape});
+
+  final int perfumeId;
+  final BottleShape shape;
+}
+
+class HomeEntry {
+  const HomeEntry({required this.bottle, required this.shape});
+
+  final BottleSnapshot bottle;
+  final BottleShape shape;
+}
+
+String encodeSlots(List<HomeSlot> slots) => jsonEncode([
+  for (final s in slots.take(kMaxHomeSlots))
+    {'perfumeId': s.perfumeId, 'shape': s.shape.name},
+]);
+
+List<HomeSlot>? decodeSlots(String? json) {
+  if (json == null || json.trim().isEmpty) return null;
+  try {
+    final list = jsonDecode(json);
+    if (list is! List) return null;
+    final slots = <HomeSlot>[
+      for (final item in list)
+        if (item is Map && item['perfumeId'] is int)
+          HomeSlot(
+            perfumeId: item['perfumeId'] as int,
+            shape: BottleShape.fromName(item['shape'] as String?),
+          ),
+    ];
+    return slots.isEmpty ? null : slots.take(kMaxHomeSlots).toList();
+  } on FormatException {
+    return null;
+  }
+}
+
+List<HomeEntry> resolveHomeEntries({
+  required List<HomeSlot>? slots,
+  required List<BottleSnapshot> bottles,
+  required List<UsageEntryWithBottle> last30Days,
+}) {
+  final ordered = quickSprayOrder(bottles, last30Days);
+  BottleSnapshot? firstActive(int perfumeId) =>
+      ordered.where((b) => b.perfumeId == perfumeId).firstOrNull;
+
+  final chosen = <HomeEntry>[
+    for (final s in slots ?? const <HomeSlot>[])
+      if (firstActive(s.perfumeId) case final b?)
+        HomeEntry(bottle: b, shape: s.shape),
+  ];
+  if (chosen.isNotEmpty) return chosen;
+
+  final seen = <int>{};
+  return [
+    for (final b in ordered)
+      if (seen.add(b.perfumeId)) HomeEntry(bottle: b, shape: BottleShape.kotak),
+  ].take(kMaxHomeSlots).toList();
+}
