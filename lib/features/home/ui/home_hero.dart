@@ -129,7 +129,9 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                           ? null
                           : IconButton.outlined(
                               tooltip: 'Parfum berikutnya',
-                              icon: const Icon(Icons.play_arrow_rounded),
+                              icon: const ImageIcon(
+                                AssetImage('assets/icon/swipe-right.png'),
+                              ),
                               onPressed: () => _next(entries.length),
                             ),
                     ),

@@ -8,14 +8,10 @@ import '../features/home/ui/spray_action.dart';
 import '../features/profile/ui/profile_providers.dart';
 
 const _destinations = [
-  (Icons.home_outlined, Icons.home_rounded, 'Beranda'),
-  (Icons.inventory_2_outlined, Icons.inventory_2_rounded, 'Koleksi'),
-  (Icons.science_outlined, Icons.science_rounded, 'Coba'),
-  (
-    Icons.account_balance_wallet_outlined,
-    Icons.account_balance_wallet_rounded,
-    'Keuangan',
-  ),
+  ('assets/icon/home.png', 'Beranda'),
+  ('assets/icon/collection.png', 'Koleksi'),
+  ('assets/icon/test.png', 'Coba'),
+  ('assets/icon/wallet.png', 'Keuangan'),
 ];
 
 class AppShell extends ConsumerWidget {
@@ -29,7 +25,7 @@ class AppShell extends ConsumerWidget {
     final hasHero = ref.watch(currentHeroEntryProvider) != null;
 
     Widget item(int i) {
-      final (icon, selectedIcon, label) = _destinations[i];
+      final (icon, label) = _destinations[i];
       final selected = shell.currentIndex == i;
       return Expanded(
         child: Semantics(
@@ -57,8 +53,8 @@ class AppShell extends ConsumerWidget {
                       color: selected ? AppTokens.pear : Colors.transparent,
                       borderRadius: BorderRadius.circular(999),
                     ),
-                    child: Icon(
-                      selected ? selectedIcon : icon,
+                    child: ImageIcon(
+                      AssetImage(icon),
                       color: selected ? AppTokens.ink : AppTokens.inkMuted,
                     ),
                   ),
@@ -92,7 +88,10 @@ class AppShell extends ConsumerWidget {
               onLongPress: hasHero
                   ? () => openHeroSpraySheet(context, ref)
                   : null,
-              child: const Icon(Icons.water_drop_rounded, size: 30),
+              child: const ImageIcon(
+                AssetImage('assets/icon/perfume-spray.png'),
+                size: 30,
+              ),
             )
           : null,
       bottomNavigationBar: BottomAppBar(
