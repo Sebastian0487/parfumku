@@ -1,5 +1,4 @@
 import 'package:drift/native.dart';
-import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/collection/data/collection_repository.dart';
@@ -12,6 +11,7 @@ import '../catalog/catalog_database.dart';
 import '../catalog/catalog_loader.dart';
 import '../catalog/catalog_repository.dart';
 import 'app_database.dart';
+import 'open_app_database.dart';
 
 final catalogDatabaseProvider = FutureProvider<CatalogDatabase>((ref) async {
   final file = await ensureCatalogFile();
@@ -31,7 +31,7 @@ final catalogRepositoryProvider = FutureProvider<CatalogRepository>(
 );
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
-  final db = AppDatabase(driftDatabase(name: 'parfum'));
+  final db = openAppDatabase();
   ref.onDispose(db.close);
   return db;
 });
