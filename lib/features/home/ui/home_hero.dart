@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -91,48 +93,49 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
           ],
         ),
         const SizedBox(height: AppTokens.spacingMd),
-        if (current == null)
-          _EmptyHero()
-        else
-          SizedBox(
-            height: AppTokens.heroBottleHeight + AppTokens.spacingMd,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(
-                  width: 92,
-                  child: Center(
-                    child: AnimatedSwitcher(
-                      duration: AppTokens.durNav,
-                      child: VerticalName(
-                        current.bottle.perfumeName,
-                        key: ValueKey(current.bottle.bottleId),
-                        brand: current.bottle.brand,
+        Expanded(
+          child: current == null
+              ? Center(child: _EmptyHero())
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      width: 92,
+                      child: Center(
+                        child: AnimatedSwitcher(
+                          duration: AppTokens.durNav,
+                          child: VerticalName(
+                            current.bottle.perfumeName,
+                            key: ValueKey(current.bottle.bottleId),
+                            brand: current.bottle.brand,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                    Expanded(
+                      child: PageView.builder(
+                        controller: _pages,
+                        itemCount: entries.length,
+                        onPageChanged: ref
+                            .read(heroIndexProvider.notifier)
+                            .show,
+                        itemBuilder: (context, i) =>
+                            _HeroBottle(entry: entries[i]),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 56,
+                      child: entries.length < 2
+                          ? null
+                          : IconButton.outlined(
+                              tooltip: 'Parfum berikutnya',
+                              icon: const Icon(Icons.play_arrow_rounded),
+                              onPressed: () => _next(entries.length),
+                            ),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: PageView.builder(
-                    controller: _pages,
-                    itemCount: entries.length,
-                    onPageChanged: ref.read(heroIndexProvider.notifier).show,
-                    itemBuilder: (context, i) => _HeroBottle(entry: entries[i]),
-                  ),
-                ),
-                SizedBox(
-                  width: 56,
-                  child: entries.length < 2
-                      ? null
-                      : IconButton.outlined(
-                          tooltip: 'Parfum berikutnya',
-                          icon: const Icon(Icons.play_arrow_rounded),
-                          onPressed: () => _next(entries.length),
-                        ),
-                ),
-              ],
-            ),
-          ),
+        ),
         if (entries.length > 1)
           Padding(
             padding: const EdgeInsets.only(top: AppTokens.spacingSm),
@@ -165,13 +168,13 @@ class _HeroBottle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
+    return LayoutBuilder(
+      builder: (context, c) => Center(
         child: AnimatedBottle(
           shape: entry.shape,
           fraction: entry.bottle.remainingFraction,
           color: heroLiquidColor(entry),
+          height: min(c.maxHeight, c.maxWidth / kBottleAspect),
         ),
       ),
     );

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -32,20 +34,35 @@ class HomeScreen extends ConsumerWidget {
         child: snapshots.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => EmptyState(message: 'Gagal memuat: $e'),
-          data: (bottles) => ListView(
-            padding: const EdgeInsets.fromLTRB(
-              AppTokens.spacingMd,
-              AppTokens.spacingSm,
-              AppTokens.spacingMd,
-              AppTokens.spacingXl * 2,
-            ),
-            children: [
-              const HomeHero(),
-              if (bottles.any((b) => b.isActive)) ...[
-                const SizedBox(height: AppTokens.spacingLg),
-                const _HomeBody(),
+          data: (bottles) => LayoutBuilder(
+            builder: (context, c) => ListView(
+              padding: const EdgeInsets.fromLTRB(
+                AppTokens.spacingMd,
+                AppTokens.spacingSm,
+                AppTokens.spacingMd,
+                AppTokens.spacingXl * 2,
+              ),
+              children: [
+                // First screen = hero + recap; the spray FAB overlaps ~40 px at the bottom.
+                SizedBox(
+                  height: max(c.maxHeight - AppTokens.spacingSm - 40, 460),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Expanded(child: HomeHero()),
+                      if (bottles.any((b) => b.isActive)) ...[
+                        const SizedBox(height: AppTokens.spacingMd),
+                        const RecapHomeCard(),
+                      ],
+                    ],
+                  ),
+                ),
+                if (bottles.any((b) => b.isActive)) ...[
+                  const SizedBox(height: AppTokens.spacingLg),
+                  const _HomeBody(),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -70,8 +87,6 @@ class _HomeBody extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const RecapHomeCard(),
-        const SizedBox(height: AppTokens.spacingSm),
         const TodayCard(),
         const SectionHeader('Semprot cepat'),
         SizedBox(
