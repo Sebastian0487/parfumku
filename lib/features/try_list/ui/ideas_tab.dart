@@ -1,58 +1,59 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/db/db_providers.dart';
 import '../../../core/domain/scent.dart';
-import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
-import '../domain/recommender.dart';
-import 'recommendation_providers.dart';
+import '../../recommendation/domain/recommender.dart';
+import '../../recommendation/ui/recommendation_providers.dart';
+import 'perfume_summary.dart';
 
-class RecommendationScreen extends ConsumerStatefulWidget {
-  const RecommendationScreen({super.key});
+class IdeasTab extends ConsumerStatefulWidget {
+  const IdeasTab({super.key});
 
   @override
-  ConsumerState<RecommendationScreen> createState() =>
-      _RecommendationScreenState();
+  ConsumerState<IdeasTab> createState() => _IdeasTabState();
 }
 
-class _RecommendationScreenState extends ConsumerState<RecommendationScreen> {
+class _IdeasTabState extends ConsumerState<IdeasTab> {
   String? _gender;
   BrandGroup? _group;
+  bool _fresh = false;
 
   @override
   Widget build(BuildContext context) {
     final result = ref.watch(
       recommendationsProvider((gender: _gender, group: _group)),
     );
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Rekomendasi'),
-          bottom: const TabBar(
-            tabs: [
-              Tab(text: 'Sesuai seleramu'),
-              Tab(text: 'Coba yang baru'),
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppTokens.spacingMd,
+            AppTokens.spacingSm,
+            AppTokens.spacingMd,
+            0,
+          ),
+          child: SegmentedButton<bool>(
+            segments: const [
+              ButtonSegment(value: false, label: Text('Sesuai seleramu')),
+              ButtonSegment(value: true, label: Text('Keluar dari kebiasaan')),
             ],
+            selected: {_fresh},
+            onSelectionChanged: (s) => setState(() => _fresh = s.first),
           ),
         ),
-        body: Column(
-          children: [
-            _filters(),
-            Expanded(
-              child: result.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) =>
-                    EmptyState(message: 'Gagal memuat rekomendasi: $e'),
-                data: (r) =>
-                    TabBarView(children: [_list(r.similar), _list(r.fresh)]),
-              ),
-            ),
-          ],
+        _filters(),
+        Expanded(
+          child: result.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => EmptyState(message: 'Gagal memuat ide: $e'),
+            data: (r) => _list(_fresh ? r.fresh : r.similar),
+          ),
         ),
-      ),
+      ],
     );
   }
 
@@ -97,47 +98,43 @@ class _RecommendationScreenState extends ConsumerState<RecommendationScreen> {
     if (items.isEmpty) {
       return const EmptyState(
         message:
-            'Belum ada rekomendasi. Tambah minimal 1 parfum (dengan notes) dulu.',
+            'Belum ada ide. Tambah minimal 1 parfum (dengan notes) ke koleksi dulu.',
       );
     }
     return ListView.separated(
       padding: const EdgeInsets.all(AppTokens.spacingMd),
       itemCount: items.length,
       separatorBuilder: (_, _) => const SizedBox(height: AppTokens.spacingSm),
-      itemBuilder: (context, i) => _RecommendationCard(items[i]),
+      itemBuilder: (context, i) => _IdeaCard(items[i]),
     );
   }
 }
 
-class _RecommendationCard extends StatelessWidget {
-  const _RecommendationCard(this.item);
+class _IdeaCard extends ConsumerWidget {
+  const _IdeaCard(this.item);
 
   final Recommendation item;
 
   @override
-  Widget build(BuildContext context) {
-    final p = item.perfume;
+  Widget build(BuildContext context, WidgetRef ref) {
     final text = Theme.of(context).textTheme;
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(p.name, style: text.titleMedium),
-          Text('${p.brand} · ${p.brandGroup.label}', style: text.bodySmall),
-          if (formatPriceSize(p.priceIdr, p.sizeMl) case final price?)
-            Text(price, style: text.labelLarge),
-          const SizedBox(height: AppTokens.spacingSm),
-          Wrap(
-            spacing: AppTokens.spacingSm,
-            children: [
-              for (final a in p.accordNames.take(3))
-                Chip(label: Text(a), visualDensity: VisualDensity.compact),
-            ],
-          ),
+          PerfumeSummary(perfume: item.perfume),
           const SizedBox(height: AppTokens.spacingSm),
           Text(
             item.reason,
             style: text.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () =>
+                  ref.read(tryRepositoryProvider).add(item.perfume.id),
+              child: const Text('+ Mau dicoba'),
+            ),
           ),
         ],
       ),

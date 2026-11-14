@@ -5,7 +5,7 @@ import '../features/collection/ui/collection_screen.dart';
 import '../features/collection/ui/perfume_detail_screen.dart';
 import '../features/finance/ui/finance_screen.dart';
 import '../features/insights/ui/scent_profile_screen.dart';
-import '../features/recommendation/ui/recommendation_screen.dart';
+import '../features/try_list/ui/try_screen.dart';
 import '../features/home/ui/home_screen.dart';
 import '../features/settings/ui/settings_screen.dart';
 import 'shell.dart';
@@ -41,10 +41,7 @@ GoRouter buildRouter() => GoRouter(
         ),
         StatefulShellBranch(
           routes: [
-            GoRoute(
-              path: '/rekomendasi',
-              builder: (_, _) => const RecommendationScreen(),
-            ),
+            GoRoute(path: '/coba', builder: (_, _) => const TryScreen()),
           ],
         ),
         StatefulShellBranch(

@@ -24,8 +24,8 @@ class AppShell extends StatelessWidget {
             label: 'Koleksi',
           ),
           NavigationDestination(
-            icon: Icon(Icons.auto_awesome_outlined),
-            label: 'Rekomendasi',
+            icon: Icon(Icons.science_outlined),
+            label: 'Coba',
           ),
           NavigationDestination(
             icon: Icon(Icons.account_balance_wallet_outlined),

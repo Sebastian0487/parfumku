@@ -16,7 +16,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    for (final label in ['Beranda', 'Koleksi', 'Rekomendasi', 'Keuangan']) {
+    for (final label in ['Beranda', 'Koleksi', 'Coba', 'Keuangan']) {
       expect(find.text(label), findsWidgets);
     }
 

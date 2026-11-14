@@ -11,9 +11,10 @@ import 'bottle_form.dart';
 import 'collection_providers.dart';
 
 class AddPerfumeScreen extends ConsumerStatefulWidget {
-  const AddPerfumeScreen({super.key, this.onSaved});
+  const AddPerfumeScreen({super.key, this.onSaved, this.initial});
 
   final VoidCallback? onSaved;
+  final CatalogPerfume? initial;
 
   @override
   ConsumerState<AddPerfumeScreen> createState() => _AddPerfumeScreenState();
@@ -21,7 +22,7 @@ class AddPerfumeScreen extends ConsumerStatefulWidget {
 
 class _AddPerfumeScreenState extends ConsumerState<AddPerfumeScreen> {
   String _query = '';
-  CatalogPerfume? _selected;
+  late CatalogPerfume? _selected = widget.initial;
   bool _manual = false;
   final _manualKey = GlobalKey<FormState>();
   final _name = TextEditingController();
