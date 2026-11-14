@@ -5,7 +5,7 @@
 | **ID / berkas** | `docs/product/changes/2026-11-14-rekap-parfumku.md` |
 | **Tipe** | `Fitur baru` |
 | **Pemohon** | pemilik proyek · **Tanggal:** 2026-11-14 · **Prioritas:** sedang |
-| **Status** | `Disetujui` |
+| **Status** | `Dikerjakan` (kode selesai; menunggu uji pemohon di emulator) |
 | **Ukuran (diisi agent)** | sedang: tanpa tabel baru; logika rekap + layar cerita (story) + kartu beranda |
 
 ## 1. Ringkasan dan Alasan
@@ -95,7 +95,12 @@
 
 ## 9. Hasil *(diisi agent setelah selesai)*
 
--
+- **Ringkasan:** Rekap Parfumku per bulan/tahun sebagai layar cerita geser (pembuka, total, rekor beruntun, juara, aroma, kebiasaan, koleksi, uang, petualangan, penutup + Bagikan). Kartu tanpa data dilewati. Kartu Beranda menawarkan rekap bulan lalu pada tanggal 1–7. Tombol `<`/`>` dan "Bulanan/Tahunan" di bilah atas.
+- **Dibuat:** `lib/features/recap/` (domain + ui), test terkait.
+- **Diubah:** `app_tokens.dart` (`recapBackgrounds`), `router.dart` (`/rekap?y=&m=`), `home_screen.dart` (kartu rekap), `test/helpers/snapshots.dart` (`purchaseDate`).
+- **Diverifikasi:** `flutter analyze` bersih; `flutter test` 176/176. APK tidak dibangun (aturan pemohon).
+- **Belum diverifikasi:** tampilan & tombol Bagikan di emulator/HP.
+- **Tindak lanjut:** Tahap 4 (widget layar utama).
 
 ## 10. Persetujuan
 
