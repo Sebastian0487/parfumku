@@ -19,6 +19,26 @@ class HomePrefsScreen extends ConsumerStatefulWidget {
 
 class _HomePrefsScreenState extends ConsumerState<HomePrefsScreen> {
   List<HomeSlot>? _slots;
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  /// Chosen perfumes first, topped up with others so 3 checkboxes always show.
+  List<int> _quickPicks(List<HomeSlot> slots, Map<int, String> perfumes) {
+    final ids = [
+      for (final s in slots)
+        if (perfumes.containsKey(s.perfumeId)) s.perfumeId,
+    ];
+    for (final id in perfumes.keys) {
+      if (ids.length >= kMaxHomeSlots) break;
+      if (!ids.contains(id)) ids.add(id);
+    }
+    return ids;
+  }
 
   List<HomeSlot> _current() =>
       _slots ??
@@ -97,13 +117,34 @@ class _HomePrefsScreenState extends ConsumerState<HomePrefsScreen> {
                       onRemove: () => _toggle(slots[i].perfumeId),
                     ),
                 const SectionHeader('Koleksi aktif'),
-                for (final e in perfumes.entries)
+                for (final id in _quickPicks(slots, perfumes))
                   CheckboxListTile(
                     contentPadding: EdgeInsets.zero,
-                    value: slots.any((s) => s.perfumeId == e.key),
-                    title: Text(e.value),
-                    onChanged: (_) => _toggle(e.key),
+                    value: slots.any((s) => s.perfumeId == id),
+                    title: Text(perfumes[id]!),
+                    onChanged: (_) => _toggle(id),
                   ),
+                const SizedBox(height: AppTokens.spacingSm),
+                DropdownMenu<int>(
+                  controller: _search,
+                  expandedInsets: EdgeInsets.zero,
+                  enableFilter: true,
+                  requestFocusOnTap: true,
+                  menuHeight: 320,
+                  leadingIcon: const Icon(Icons.search),
+                  label: const Text('Cari parfum lain di koleksi'),
+                  dropdownMenuEntries: [
+                    for (final e in perfumes.entries)
+                      if (!slots.any((s) => s.perfumeId == e.key))
+                        DropdownMenuEntry(value: e.key, label: e.value),
+                  ],
+                  onSelected: (id) {
+                    if (id == null) return;
+                    _toggle(id);
+                    _search.clear();
+                    FocusScope.of(context).unfocus();
+                  },
+                ),
                 const SizedBox(height: AppTokens.spacingLg),
                 FilledButton(onPressed: _save, child: const Text('Simpan')),
               ],
