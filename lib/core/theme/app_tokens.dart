@@ -15,6 +15,7 @@ abstract final class AppTokens {
   static const Color coral = Color(0xFFF2675E);
   static const Color mint = Color(0xFF7BD9A1);
   static const Color mintDeep = Color(0xFF2F8A57);
+  static const Color gold = Color(0xFFB08A45);
 
   static const Color seed = pear;
   static const Color surfaceWarm = paper;
@@ -52,7 +53,7 @@ abstract final class AppTokens {
 
   static const double pressEdge = 5;
   static const double pressEdgeDown = 1;
-  static const double strokeBottle = 3;
+  static const double strokeBottle = 2.2;
 
   static const double sprayButtonSize = 140;
   static const double sprayFabSize = 68;

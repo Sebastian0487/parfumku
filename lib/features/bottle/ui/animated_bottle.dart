@@ -82,7 +82,7 @@ class _AnimatedBottleState extends State<AnimatedBottle>
               child: !widget.showPercent
                   ? null
                   : Align(
-                      alignment: const Alignment(0, 0.45),
+                      alignment: const Alignment(0, 0.25),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: AppTokens.spacingSm + 2,

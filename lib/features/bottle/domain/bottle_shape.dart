@@ -4,11 +4,12 @@ import '../../../core/theme/app_tokens.dart';
 import '../../insights/domain/scent_dna.dart';
 
 enum BottleShape {
-  kotak('Kotak klasik'),
+  kotak('Klasik'),
   bulat('Bulat'),
-  tabung('Tabung tinggi'),
-  flask('Flask pipih'),
-  oktagonal('Oktagonal');
+  tabung('Ramping'),
+  flask('Flask'),
+  oktagonal('Permata'),
+  torso('Torso');
 
   const BottleShape(this.label);
   final String label;
@@ -19,104 +20,139 @@ enum BottleShape {
   );
 }
 
+const kFloorY = 0.90;
+
 class BottlePaths {
   const BottlePaths({
     required this.body,
-    required this.neck,
-    required this.cap,
+    required this.collarY,
+    required this.collarHalf,
+    this.facets = const [],
   });
 
   final Path body;
-  final Path neck;
-  final Path cap;
+  final double collarY;
+  final double collarHalf;
+  final List<Offset> facets;
 }
 
-Path _poly(List<Offset> points, Size s) {
-  final p = Path()
-    ..moveTo(points.first.dx * s.width, points.first.dy * s.height);
-  for (final o in points.skip(1)) {
-    p.lineTo(o.dx * s.width, o.dy * s.height);
+Path _mirrored(Size s, double topY, List<List<double>> segs) {
+  Offset at(double x, double y) => Offset(x * s.width, y * s.height);
+  Offset mirror(double x, double y) => at(1 - x, y);
+
+  final path = Path()..moveTo(0.5 * s.width, topY * s.height);
+  final starts = <List<double>>[];
+  var prev = [0.5, topY];
+  for (final seg in segs) {
+    starts.add(prev);
+    if (seg.length == 2) {
+      final p = at(seg[0], seg[1]);
+      path.lineTo(p.dx, p.dy);
+    } else {
+      final c1 = at(seg[0], seg[1]);
+      final c2 = at(seg[2], seg[3]);
+      final e = at(seg[4], seg[5]);
+      path.cubicTo(c1.dx, c1.dy, c2.dx, c2.dy, e.dx, e.dy);
+    }
+    prev = [seg[seg.length - 2], seg[seg.length - 1]];
   }
-  return p..close();
+  for (var i = segs.length - 1; i >= 0; i--) {
+    final seg = segs[i];
+    final back = mirror(starts[i][0], starts[i][1]);
+    if (seg.length == 2) {
+      path.lineTo(back.dx, back.dy);
+    } else {
+      final c2 = mirror(seg[2], seg[3]);
+      final c1 = mirror(seg[0], seg[1]);
+      path.cubicTo(c2.dx, c2.dy, c1.dx, c1.dy, back.dx, back.dy);
+    }
+  }
+  return path..close();
 }
-
-Path _rrect(double l, double t, double r, double b, double radius, Size s) =>
-    Path()..addRRect(
-      RRect.fromLTRBR(
-        l * s.width,
-        t * s.height,
-        r * s.width,
-        b * s.height,
-        Radius.circular(radius * s.width),
-      ),
-    );
 
 BottlePaths bottlePaths(BottleShape shape, Size s) {
   switch (shape) {
     case BottleShape.kotak:
       return BottlePaths(
-        body: _rrect(0.12, 0.27, 0.88, 1.0, 0.07, s),
-        neck: _rrect(0.40, 0.19, 0.60, 0.28, 0.01, s),
-        cap: _rrect(0.28, 0.02, 0.72, 0.19, 0.04, s),
+        collarY: 0.27,
+        collarHalf: 0.17,
+        body: _mirrored(s, 0.27, const [
+          [0.64, 0.27],
+          [0.70, 0.30, 0.90, 0.29, 0.91, 0.41],
+          [0.86, 0.855],
+          [0.855, 0.895, 0.82, 0.903, 0.72, 0.903],
+          [0.62, 0.905, 0.56, 0.905, 0.5, 0.905],
+        ]),
       );
     case BottleShape.bulat:
       return BottlePaths(
-        body: Path()
-          ..addOval(
-            Rect.fromLTRB(
-              0.06 * s.width,
-              0.30 * s.height,
-              0.94 * s.width,
-              s.height,
-            ),
-          ),
-        neck: _rrect(0.42, 0.21, 0.58, 0.33, 0.01, s),
-        cap: _rrect(0.33, 0.03, 0.67, 0.21, 0.12, s),
+        collarY: 0.29,
+        collarHalf: 0.12,
+        body: _mirrored(s, 0.29, const [
+          [0.585, 0.29],
+          [0.585, 0.345],
+          [0.82, 0.36, 0.95, 0.48, 0.95, 0.63],
+          [0.95, 0.80, 0.78, 0.905, 0.5, 0.905],
+        ]),
       );
     case BottleShape.tabung:
       return BottlePaths(
-        body: _rrect(0.26, 0.22, 0.74, 1.0, 0.16, s),
-        neck: _rrect(0.42, 0.15, 0.58, 0.23, 0.01, s),
-        cap: _rrect(0.35, 0.0, 0.65, 0.15, 0.05, s),
+        collarY: 0.23,
+        collarHalf: 0.13,
+        body: _mirrored(s, 0.23, const [
+          [0.62, 0.23],
+          [0.71, 0.23, 0.75, 0.26, 0.75, 0.32],
+          [0.75, 0.86],
+          [0.75, 0.893, 0.72, 0.905, 0.67, 0.905],
+          [0.5, 0.905],
+        ]),
       );
     case BottleShape.flask:
-      final w = s.width;
-      final h = s.height;
       return BottlePaths(
-        body: Path()
-          ..moveTo(0.40 * w, 0.30 * h)
-          ..quadraticBezierTo(0.10 * w, 0.32 * h, 0.10 * w, 0.48 * h)
-          ..lineTo(0.12 * w, 0.92 * h)
-          ..quadraticBezierTo(0.13 * w, h, 0.22 * w, h)
-          ..lineTo(0.78 * w, h)
-          ..quadraticBezierTo(0.87 * w, h, 0.88 * w, 0.92 * h)
-          ..lineTo(0.90 * w, 0.48 * h)
-          ..quadraticBezierTo(0.90 * w, 0.32 * h, 0.60 * w, 0.30 * h)
-          ..close(),
-        neck: _rrect(0.40, 0.20, 0.60, 0.31, 0.01, s),
-        cap: _rrect(0.32, 0.04, 0.68, 0.20, 0.02, s),
+        collarY: 0.29,
+        collarHalf: 0.13,
+        body: _mirrored(s, 0.29, const [
+          [0.61, 0.29],
+          [0.66, 0.35, 0.92, 0.33, 0.93, 0.47],
+          [0.95, 0.63, 0.91, 0.80, 0.87, 0.86],
+          [0.845, 0.895, 0.79, 0.905, 0.70, 0.905],
+          [0.5, 0.905],
+        ]),
       );
     case BottleShape.oktagonal:
+      const outer = [
+        Offset(0.66, 0.27),
+        Offset(0.91, 0.39),
+        Offset(0.91, 0.79),
+        Offset(0.70, 0.905),
+      ];
       return BottlePaths(
-        body: _poly(const [
-          Offset(0.26, 0.27),
-          Offset(0.74, 0.27),
-          Offset(0.90, 0.40),
-          Offset(0.90, 0.87),
-          Offset(0.74, 1.0),
-          Offset(0.26, 1.0),
-          Offset(0.10, 0.87),
-          Offset(0.10, 0.40),
-        ], s),
-        neck: _rrect(0.41, 0.19, 0.59, 0.28, 0.01, s),
-        cap: _poly(const [
-          Offset(0.38, 0.02),
-          Offset(0.62, 0.02),
-          Offset(0.70, 0.08),
-          Offset(0.70, 0.19),
-          Offset(0.30, 0.19),
-          Offset(0.30, 0.08),
-        ], s),
+        collarY: 0.27,
+        collarHalf: 0.15,
+        body: _mirrored(s, 0.27, [
+          for (final o in outer) [o.dx, o.dy],
+          const [0.5, 0.905],
+        ]),
+        facets: [
+          for (final o in outer) Offset(o.dx * s.width, o.dy * s.height),
+          for (final o in outer.reversed)
+            Offset((1 - o.dx) * s.width, o.dy * s.height),
+        ],
+      );
+    case BottleShape.torso:
+      return BottlePaths(
+        collarY: 0.24,
+        collarHalf: 0.12,
+        body: _mirrored(s, 0.24, const [
+          [0.585, 0.24],
+          [0.59, 0.27, 0.61, 0.29, 0.67, 0.305],
+          [0.78, 0.33, 0.88, 0.34, 0.915, 0.375],
+          [0.95, 0.40, 0.955, 0.45, 0.94, 0.50],
+          [0.92, 0.58, 0.81, 0.62, 0.80, 0.665],
+          [0.785, 0.72, 0.865, 0.79, 0.865, 0.86],
+          [0.865, 0.895, 0.83, 0.905, 0.73, 0.905],
+          [0.5, 0.908],
+        ]),
       );
   }
 }
