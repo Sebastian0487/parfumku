@@ -57,7 +57,7 @@ abstract final class AppTokens {
 
   static const double sprayButtonSize = 140;
   static const double sprayFabSize = 68;
-  static const double heroBottleHeight = 340;
+  static const double heroBottleHeight = 420;
 
   static const Duration durMicro = Duration(milliseconds: 120);
   static const Duration durLiquid = Duration(milliseconds: 700);

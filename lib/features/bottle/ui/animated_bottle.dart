@@ -6,7 +6,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../domain/bottle_shape.dart';
 import 'bottle_painter.dart';
 
-const kBottleAspect = 0.68;
+const kBottleAspect = 0.54;
 
 class AnimatedBottle extends StatefulWidget {
   const AnimatedBottle({

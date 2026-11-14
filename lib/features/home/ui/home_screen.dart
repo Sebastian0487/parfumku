@@ -70,9 +70,9 @@ class _HomeBody extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const TodayCard(),
-        const SizedBox(height: AppTokens.spacingSm),
         const RecapHomeCard(),
+        const SizedBox(height: AppTokens.spacingSm),
+        const TodayCard(),
         const SectionHeader('Semprot cepat'),
         SizedBox(
           height: 48,
