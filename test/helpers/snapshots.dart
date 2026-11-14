@@ -17,6 +17,7 @@ BottleSnapshot snap({
   DateTime? startedAt,
   DateTime? lastUsedAt,
   DateTime? ignoredUntil,
+  DateTime? purchaseDate,
   List<String> accords = const ['woody'],
   Map<NoteLayer, List<String>> notes = const {},
 }) {
@@ -36,6 +37,7 @@ BottleSnapshot snap({
     startedAt: startedAt ?? DateTime(2025, 1, 1),
     lastUsedAt: lastUsedAt,
     ignoredUntil: ignoredUntil,
+    purchaseDate: purchaseDate,
     accords: rankedAccords(accords),
     notes: notes,
   );
