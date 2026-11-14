@@ -16,6 +16,7 @@ import '../../insights/ui/dna_card.dart';
 import '../../insights/ui/idle_bottle_card.dart';
 import '../../insights/ui/insights_providers.dart';
 import '../../usage/ui/spray_sheet.dart';
+import '../../recap/ui/recap_home_card.dart';
 import '../../today/ui/today_card.dart';
 import 'home_providers.dart';
 
@@ -72,6 +73,8 @@ class _HomeBody extends ConsumerWidget {
       padding: const EdgeInsets.all(AppTokens.spacingMd),
       children: [
         const TodayCard(),
+        const SizedBox(height: AppTokens.spacingSm),
+        const RecapHomeCard(),
         const SectionHeader('Semprot cepat'),
         SizedBox(
           height: 48,

@@ -8,6 +8,8 @@ import '../features/insights/ui/scent_profile_screen.dart';
 import '../features/try_list/ui/try_screen.dart';
 import '../features/home/ui/home_screen.dart';
 import '../features/settings/ui/settings_screen.dart';
+import '../features/recap/domain/recap.dart';
+import '../features/recap/ui/recap_screen.dart';
 import 'shell.dart';
 
 GoRouter buildRouter() => GoRouter(
@@ -59,5 +61,19 @@ GoRouter buildRouter() => GoRouter(
       builder: (_, _) => const ScentProfileScreen(),
     ),
     GoRoute(path: '/pengaturan', builder: (_, _) => const SettingsScreen()),
+    GoRoute(
+      path: '/rekap',
+      builder: (_, state) {
+        final now = DateTime.now();
+        final q = state.uri.queryParameters;
+        final year = int.tryParse(q['y'] ?? '') ?? now.year;
+        final month = int.tryParse(q['m'] ?? '');
+        return RecapScreen(
+          period: month == null
+              ? RecapPeriod.month(year, now.month)
+              : RecapPeriod.month(year, month),
+        );
+      },
+    ),
   ],
 );

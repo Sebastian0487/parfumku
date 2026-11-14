@@ -13,6 +13,15 @@ abstract final class AppTokens {
   static const Color familyHangat = Color(0xFFC2573A);
   static const Color familyLainnya = Color(0xFFB8AFA6);
 
+  static const List<Color> recapBackgrounds = [
+    Color(0xFF5B3A29),
+    Color(0xFFC2573A),
+    Color(0xFF4F7F82),
+    Color(0xFF8A4F7D),
+    Color(0xFF7A6A2E),
+    Color(0xFF3E5C76),
+  ];
+
   static const String? fontFamily = null;
 
   static const double spacingXs = 4;
