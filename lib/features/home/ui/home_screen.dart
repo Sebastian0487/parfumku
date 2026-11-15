@@ -43,9 +43,9 @@ class HomeScreen extends ConsumerWidget {
                 AppTokens.spacingXl * 2,
               ),
               children: [
-                // First screen = hero + recap; the spray FAB overlaps ~40 px at the bottom.
+                // First screen = hero + recap, ending just above the spray FAB.
                 SizedBox(
-                  height: max(c.maxHeight - AppTokens.spacingSm - 40, 460),
+                  height: max(c.maxHeight - AppTokens.spacingSm - 12, 460),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [

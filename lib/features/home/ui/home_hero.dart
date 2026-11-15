@@ -125,7 +125,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
           Padding(
             padding: const EdgeInsets.only(
               left: AppTokens.spacingXs,
-              top: AppTokens.spacingLg,
+              top: AppTokens.spacingMd,
               bottom: AppTokens.spacingSm,
             ),
             child: AnimatedSwitcher(
@@ -323,23 +323,31 @@ class _InfoStrip extends ConsumerWidget {
     final b = entry.bottle;
     final estimate = ref.watch(depletionProvider(b.bottleId));
     final family = b.mainAccord == null ? null : familyOf(b.mainAccord!);
-    return Wrap(
-      alignment: WrapAlignment.center,
-      spacing: AppTokens.spacingXs + 2,
-      runSpacing: AppTokens.spacingXs + 2,
-      children: [
-        _Pill(Icons.water_drop_outlined, '${formatMl(b.remainingMl)} lagi'),
-        if (estimate != null)
-          _Pill(
-            Icons.hourglass_bottom,
-            estimate.daysLeft >= 60
-                ? '±${(estimate.daysLeft / 30).round()} bln lagi'
-                : '±${estimate.daysLeft} hari lagi',
-          ),
-        _Pill(Icons.history, _lastUsed(b.lastUsedAt)),
-        if (family != null)
-          _Pill(Icons.spa_outlined, family.label, tint: heroLiquidColor(entry)),
-      ],
+    // One scrollable line instead of wrapping, to leave height for the bottle.
+    return Center(
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          spacing: AppTokens.spacingXs + 2,
+          children: [
+            _Pill(Icons.water_drop_outlined, '${formatMl(b.remainingMl)} lagi'),
+            if (estimate != null)
+              _Pill(
+                Icons.hourglass_bottom,
+                estimate.daysLeft >= 60
+                    ? '±${(estimate.daysLeft / 30).round()} bln lagi'
+                    : '±${estimate.daysLeft} hari lagi',
+              ),
+            _Pill(Icons.history, _lastUsed(b.lastUsedAt)),
+            if (family != null)
+              _Pill(
+                Icons.spa_outlined,
+                family.label,
+                tint: heroLiquidColor(entry),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -382,14 +390,14 @@ class _HeroBottle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
-      // Bottom-aligned and 90% tall so the cap clears the stage arch.
+      // Bottom-aligned and 93% tall so the cap clears the stage arch.
       builder: (context, c) => Align(
         alignment: Alignment.bottomCenter,
         child: AnimatedBottle(
           shape: entry.shape,
           fraction: entry.bottle.remainingFraction,
           color: heroLiquidColor(entry),
-          height: min(c.maxHeight * 0.9, c.maxWidth / kBottleAspect),
+          height: min(c.maxHeight * 0.93, c.maxWidth / kBottleAspect),
         ),
       ),
     );
