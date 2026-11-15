@@ -215,7 +215,7 @@ class BottlePainter extends CustomPainter {
     final cx = w / 2;
     final base = p.collarY;
     final half = p.collarHalf;
-    final fill = Paint()..color = AppTokens.paper;
+    final fill = Paint()..color = AppTokens.paper2.withValues(alpha: 0.55);
     final line = Paint()
       ..color = AppTokens.gold
       ..style = PaintingStyle.stroke
@@ -311,7 +311,7 @@ class BottlePainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final cx = w / 2;
-    final fill = Paint()..color = AppTokens.paper;
+    final fill = Paint()..color = AppTokens.paper2.withValues(alpha: 0.55);
     final line = Paint()
       ..color = AppTokens.gold
       ..style = PaintingStyle.stroke
