@@ -125,6 +125,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
           Padding(
             padding: const EdgeInsets.only(
               left: AppTokens.spacingXs,
+              top: AppTokens.spacingLg,
               bottom: AppTokens.spacingSm,
             ),
             child: AnimatedSwitcher(
@@ -280,6 +281,9 @@ class _Stage extends StatelessWidget {
               ),
               AnimatedSwitcher(
                 duration: AppTokens.durLiquid,
+                // Default switcher layout is loose; the photo must cover the stage.
+                layoutBuilder: (top, previous) =>
+                    Stack(fit: StackFit.expand, children: [...previous, ?top]),
                 child: art == null
                     ? const SizedBox.shrink()
                     : Image.asset(
