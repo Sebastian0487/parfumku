@@ -264,8 +264,8 @@ class _Stage extends StatelessWidget {
     return Align(
       alignment: Alignment.bottomCenter,
       child: FractionallySizedBox(
-        widthFactor: 0.68,
-        heightFactor: 0.8,
+        widthFactor: 0.9,
+        heightFactor: 0.94,
         child: ClipRRect(
           borderRadius: const BorderRadius.vertical(
             top: Radius.circular(999),
@@ -298,7 +298,7 @@ class _Stage extends StatelessWidget {
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [tint.withValues(alpha: 0), tint],
-                      stops: const [0.55, 0.92],
+                      stops: const [0.78, 1],
                     ),
                   ),
                 ),

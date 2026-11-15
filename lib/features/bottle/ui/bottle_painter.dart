@@ -44,8 +44,15 @@ class BottlePainter extends CustomPainter {
     _paintFloor(canvas, size, floorY, k);
 
     canvas
-      ..drawPath(outer, Paint()..color = AppTokens.paper2)
-      ..drawPath(inner, Paint()..color = AppTokens.card);
+      // Clear glass: whatever sits behind the bottle shows through.
+      ..drawPath(
+        outer,
+        Paint()..color = AppTokens.paper2.withValues(alpha: 0.55),
+      )
+      ..drawPath(
+        inner,
+        Paint()..color = AppTokens.card.withValues(alpha: 0.18),
+      );
 
     _paintLiquid(canvas, inner, k);
 
