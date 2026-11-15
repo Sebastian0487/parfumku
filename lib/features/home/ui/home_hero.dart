@@ -138,7 +138,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                     ),
                     Positioned(
                       left: 0,
-                      top: AppTokens.spacingSm,
+                      top: AppTokens.spacingXl + AppTokens.spacingMd,
                       child: IgnorePointer(
                         child: SizedBox(
                           width: MediaQuery.sizeOf(context).width * 0.4,
