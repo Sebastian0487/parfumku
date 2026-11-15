@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../../bottle/domain/bottle_shape.dart';
+import '../../bottle/domain/scent_art.dart';
 import '../../collection/domain/collection_models.dart';
 import '../../usage/domain/usage_entry.dart';
 import 'home_logic.dart';
@@ -8,21 +9,35 @@ import 'home_logic.dart';
 const kMaxHomeSlots = 3;
 
 class HomeSlot {
-  const HomeSlot({required this.perfumeId, required this.shape, this.color});
+  const HomeSlot({
+    required this.perfumeId,
+    required this.shape,
+    this.color,
+    this.art,
+  });
 
   final int perfumeId;
   final BottleShape shape;
 
   /// ARGB liquid colour; null = follow the perfume's scent family.
   final int? color;
+
+  /// Stage art key, [kNoArt] for plain; null = follow the main accord.
+  final String? art;
 }
 
 class HomeEntry {
-  const HomeEntry({required this.bottle, required this.shape, this.color});
+  const HomeEntry({
+    required this.bottle,
+    required this.shape,
+    this.color,
+    this.art,
+  });
 
   final BottleSnapshot bottle;
   final BottleShape shape;
   final int? color;
+  final String? art;
 }
 
 String encodeSlots(List<HomeSlot> slots) => jsonEncode([
@@ -31,6 +46,7 @@ String encodeSlots(List<HomeSlot> slots) => jsonEncode([
       'perfumeId': s.perfumeId,
       'shape': s.shape.name,
       if (s.color != null) 'color': s.color,
+      if (s.art != null) 'art': s.art,
     },
 ]);
 
@@ -46,6 +62,7 @@ List<HomeSlot>? decodeSlots(String? json) {
             perfumeId: item['perfumeId'] as int,
             shape: BottleShape.fromName(item['shape'] as String?),
             color: item['color'] is int ? item['color'] as int : null,
+            art: item['art'] is String ? item['art'] as String : null,
           ),
     ];
     return slots.isEmpty ? null : slots.take(kMaxHomeSlots).toList();
@@ -66,7 +83,7 @@ List<HomeEntry> resolveHomeEntries({
   final chosen = <HomeEntry>[
     for (final s in slots ?? const <HomeSlot>[])
       if (firstActive(s.perfumeId) case final b?)
-        HomeEntry(bottle: b, shape: s.shape, color: s.color),
+        HomeEntry(bottle: b, shape: s.shape, color: s.color, art: s.art),
   ];
   if (chosen.isNotEmpty) return chosen;
 

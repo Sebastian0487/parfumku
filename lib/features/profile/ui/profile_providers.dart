@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/db_providers.dart';
 import '../../bottle/domain/bottle_shape.dart' show liquidColor;
+import '../../bottle/domain/scent_art.dart';
 import '../../home/domain/home_slots.dart';
 import '../../insights/domain/scent_dna.dart';
 import '../../recommendation/ui/recommendation_providers.dart';
@@ -50,6 +51,12 @@ Color heroLiquidColor(HomeEntry entry) {
   if (entry.color case final c?) return Color(c);
   final main = entry.bottle.mainAccord;
   return liquidColor(main == null ? null : familyOf(main));
+}
+
+/// Asset path of the stage art, or null for the plain tinted stage.
+String? heroArtPath(HomeEntry entry) {
+  final key = entry.art ?? autoArtKey(entry.bottle.mainAccord);
+  return key == null || key == kNoArt ? null : scentArtPath(key);
 }
 
 String initialsOf(String name) {

@@ -127,7 +127,10 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
               : Stack(
                   children: [
                     Positioned.fill(
-                      child: _Stage(color: heroLiquidColor(current)),
+                      child: _Stage(
+                        color: heroLiquidColor(current),
+                        art: heroArtPath(current),
+                      ),
                     ),
                     PageView.builder(
                       controller: _pages,
@@ -250,26 +253,56 @@ String _lastUsed(DateTime? at) {
 
 /// Soft arch "stage" behind the bottle, tinted from the liquid colour.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.color});
+  const _Stage({required this.color, this.art});
 
   final Color color;
+  final String? art;
 
   @override
   Widget build(BuildContext context) {
+    final tint = Color.lerp(color, AppTokens.paper, 0.72)!;
     return Align(
       alignment: Alignment.bottomCenter,
       child: FractionallySizedBox(
         widthFactor: 0.68,
         heightFactor: 0.8,
-        child: AnimatedContainer(
-          duration: AppTokens.durLiquid,
-          curve: Curves.easeOutCubic,
-          decoration: BoxDecoration(
-            color: Color.lerp(color, AppTokens.paper, 0.72),
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(999),
-              bottom: Radius.circular(AppTokens.radiusLg),
-            ),
+        child: ClipRRect(
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(999),
+            bottom: Radius.circular(AppTokens.radiusLg),
+          ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              AnimatedContainer(
+                duration: AppTokens.durLiquid,
+                curve: Curves.easeOutCubic,
+                color: tint,
+              ),
+              AnimatedSwitcher(
+                duration: AppTokens.durLiquid,
+                child: art == null
+                    ? const SizedBox.shrink()
+                    : Image.asset(
+                        art!,
+                        key: ValueKey(art),
+                        fit: BoxFit.cover,
+                        // No file yet for this key: keep the plain stage.
+                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                      ),
+              ),
+              if (art != null)
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [tint.withValues(alpha: 0), tint],
+                      stops: const [0.55, 0.92],
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
       ),

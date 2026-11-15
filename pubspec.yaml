@@ -75,6 +75,7 @@ flutter:
   assets:
     - assets/catalog/
     - assets/icon/
+    - assets/scent/
 
   fonts:
     - family: Outfit

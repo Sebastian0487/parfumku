@@ -6,6 +6,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../bottle/domain/bottle_shape.dart';
+import '../../bottle/domain/scent_art.dart';
 import '../../bottle/ui/animated_bottle.dart';
 import '../../collection/domain/collection_models.dart';
 import '../../home/domain/home_slots.dart';
@@ -49,6 +50,7 @@ class _HomePrefsScreenState extends ConsumerState<HomePrefsScreen> {
             perfumeId: e.bottle.perfumeId,
             shape: e.shape,
             color: e.color,
+            art: e.art,
           ),
       ];
 
@@ -99,7 +101,12 @@ class _HomePrefsScreenState extends ConsumerState<HomePrefsScreen> {
     );
     if (shape != null) {
       _edit(
-        HomeSlot(perfumeId: slot.perfumeId, shape: shape, color: slot.color),
+        HomeSlot(
+          perfumeId: slot.perfumeId,
+          shape: shape,
+          color: slot.color,
+          art: slot.art,
+        ),
       );
     }
   }
@@ -116,6 +123,26 @@ class _HomePrefsScreenState extends ConsumerState<HomePrefsScreen> {
           perfumeId: slot.perfumeId,
           shape: slot.shape,
           color: picked.argb,
+          art: slot.art,
+        ),
+      );
+    }
+  }
+
+  Future<void> _pickArt(HomeSlot slot, String? autoKey) async {
+    final picked = await showModalBottomSheet<_ArtChoice>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (c) => _ArtSheet(current: slot.art, autoKey: autoKey),
+    );
+    if (picked != null) {
+      _edit(
+        HomeSlot(
+          perfumeId: slot.perfumeId,
+          shape: slot.shape,
+          color: slot.color,
+          art: picked.key,
         ),
       );
     }
@@ -172,6 +199,10 @@ class _HomePrefsScreenState extends ConsumerState<HomePrefsScreen> {
                           color: color,
                           onPickShape: () => _pickShape(slot, color),
                           onPickColor: () => _pickColor(slot),
+                          onPickArt: () => _pickArt(
+                            slot,
+                            autoArtKey(firstBottle[slot.perfumeId]!.mainAccord),
+                          ),
                           onSave: () => _save(label),
                           onRemove: () => _toggle(slot.perfumeId),
                         );
@@ -220,6 +251,7 @@ class _SlotTile extends StatelessWidget {
     required this.color,
     required this.onPickShape,
     required this.onPickColor,
+    required this.onPickArt,
     required this.onSave,
     required this.onRemove,
   });
@@ -230,6 +262,7 @@ class _SlotTile extends StatelessWidget {
   final Color color;
   final VoidCallback onPickShape;
   final VoidCallback onPickColor;
+  final VoidCallback onPickArt;
   final VoidCallback onSave;
   final VoidCallback onRemove;
 
@@ -268,19 +301,25 @@ class _SlotTile extends StatelessWidget {
             children: [
               _ActionBox(
                 icon: Icons.local_drink_outlined,
-                label: 'Pilih botol\nuntuk ditampilkan',
+                label: 'Pilih\nbotol',
                 onTap: onPickShape,
               ),
               const SizedBox(width: AppTokens.spacingSm),
               _ActionBox(
                 icon: Icons.palette_outlined,
-                label: 'Pilih warna\nparfum',
+                label: 'Pilih\nwarna',
                 onTap: onPickColor,
               ),
               const SizedBox(width: AppTokens.spacingSm),
               _ActionBox(
+                icon: Icons.wallpaper_outlined,
+                label: 'Pilih\nlatar',
+                onTap: onPickArt,
+              ),
+              const SizedBox(width: AppTokens.spacingSm),
+              _ActionBox(
                 icon: Icons.check_rounded,
-                label: 'Simpan\nperubahan',
+                label: 'Simpan\nubahan',
                 onTap: onSave,
                 primary: true,
               ),
@@ -504,6 +543,134 @@ class _ColorSheet extends StatelessWidget {
               label: const Text('Otomatis (ikuti aroma parfum)'),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Wrapper so "automatic" (null) is distinguishable from a dismissed sheet.
+class _ArtChoice {
+  const _ArtChoice(this.key);
+  final String? key;
+}
+
+class _ArtSheet extends StatelessWidget {
+  const _ArtSheet({required this.current, required this.autoKey});
+
+  final String? current;
+  final String? autoKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final auto = autoKey;
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.8,
+        ),
+        child: GridView.count(
+          shrinkWrap: true,
+          crossAxisCount: 3,
+          mainAxisSpacing: AppTokens.spacingSm,
+          crossAxisSpacing: AppTokens.spacingSm,
+          childAspectRatio: 0.72,
+          padding: const EdgeInsets.fromLTRB(
+            AppTokens.spacingMd,
+            0,
+            AppTokens.spacingMd,
+            AppTokens.spacingMd,
+          ),
+          children: [
+            _ArtTile(
+              label: auto == null
+                  ? 'Otomatis'
+                  : 'Otomatis · ${kScentArtLabels[auto]}',
+              path: auto == null ? null : scentArtPath(auto),
+              selected: current == null,
+              onTap: () => Navigator.pop(context, const _ArtChoice(null)),
+            ),
+            _ArtTile(
+              label: 'Polos',
+              path: null,
+              selected: current == kNoArt,
+              onTap: () => Navigator.pop(context, const _ArtChoice(kNoArt)),
+            ),
+            for (final e in kScentArtLabels.entries)
+              _ArtTile(
+                label: e.value,
+                path: scentArtPath(e.key),
+                selected: current == e.key,
+                onTap: () => Navigator.pop(context, _ArtChoice(e.key)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ArtTile extends StatelessWidget {
+  const _ArtTile({
+    required this.label,
+    required this.path,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final String? path;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    const placeholder = ColoredBox(color: AppTokens.paper2);
+    final path = this.path;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: 'Latar $label',
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(AppTokens.spacingXs),
+          decoration: BoxDecoration(
+            color: selected ? AppTokens.pear : AppTokens.card,
+            borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+            border: Border.all(
+              color: selected ? AppTokens.ink : AppTokens.rule,
+              width: selected ? 2 : 1,
+            ),
+          ),
+          child: Column(
+            children: [
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+                  child: SizedBox.expand(
+                    child: path == null
+                        ? placeholder
+                        : Image.asset(
+                            path,
+                            fit: BoxFit.cover,
+                            cacheWidth: 240,
+                            errorBuilder: (_, _, _) => placeholder,
+                          ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppTokens.spacingXs),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+            ],
+          ),
         ),
       ),
     );
