@@ -11,7 +11,6 @@ import '../../recommendation/ui/recommendation_providers.dart';
 import '../../usage/domain/usage_entry.dart';
 import '../../usage/ui/usage_providers.dart';
 import '../../bottle/ui/animated_bottle.dart';
-import '../../bottle/ui/vertical_name.dart';
 import '../../profile/ui/profile_avatar.dart';
 import '../../profile/ui/profile_providers.dart';
 import '../domain/home_slots.dart';
@@ -125,54 +124,68 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
         Expanded(
           child: current == null
               ? Center(child: _EmptyHero())
-              : Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+              : Stack(
                   children: [
-                    SizedBox(
-                      width: 72,
-                      child: Center(
-                        child: AnimatedSwitcher(
-                          duration: AppTokens.durNav,
-                          child: VerticalName(
-                            current.bottle.perfumeName,
-                            key: ValueKey(current.bottle.bottleId),
-                            brand: current.bottle.brand,
+                    Positioned.fill(
+                      child: _Stage(color: heroLiquidColor(current)),
+                    ),
+                    PageView.builder(
+                      controller: _pages,
+                      itemCount: entries.length,
+                      onPageChanged: ref.read(heroIndexProvider.notifier).show,
+                      itemBuilder: (context, i) =>
+                          _HeroBottle(entry: entries[i]),
+                    ),
+                    Positioned(
+                      left: 0,
+                      top: AppTokens.spacingSm,
+                      child: IgnorePointer(
+                        child: SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.4,
+                          child: AnimatedSwitcher(
+                            duration: AppTokens.durNav,
+                            child: Column(
+                              key: ValueKey(current.bottle.bottleId),
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  current.bottle.perfumeName,
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: text.headlineMedium?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    height: 1.05,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  current.bottle.brand,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: text.bodySmall?.copyWith(
+                                    color: AppTokens.inkMuted,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
-                    Expanded(
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
-                            child: _Stage(color: heroLiquidColor(current)),
+                    if (entries.length > 1)
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: IconButton.outlined(
+                          tooltip: 'Parfum berikutnya',
+                          style: IconButton.styleFrom(
+                            backgroundColor: AppTokens.card,
                           ),
-                          PageView.builder(
-                            controller: _pages,
-                            itemCount: entries.length,
-                            onPageChanged: ref
-                                .read(heroIndexProvider.notifier)
-                                .show,
-                            itemBuilder: (context, i) =>
-                                _HeroBottle(entry: entries[i]),
+                          icon: const ImageIcon(
+                            AssetImage('assets/icon/swipe-right.png'),
                           ),
-                          if (entries.length > 1)
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: IconButton.outlined(
-                                tooltip: 'Parfum berikutnya',
-                                style: IconButton.styleFrom(
-                                  backgroundColor: AppTokens.card,
-                                ),
-                                icon: const ImageIcon(
-                                  AssetImage('assets/icon/swipe-right.png'),
-                                ),
-                                onPressed: () => _next(entries.length),
-                              ),
-                            ),
-                        ],
+                          onPressed: () => _next(entries.length),
+                        ),
                       ),
-                    ),
                   ],
                 ),
         ),
@@ -246,13 +259,13 @@ class _Stage extends StatelessWidget {
     return Align(
       alignment: Alignment.bottomCenter,
       child: FractionallySizedBox(
-        widthFactor: 0.82,
+        widthFactor: 0.68,
         heightFactor: 0.8,
         child: AnimatedContainer(
           duration: AppTokens.durLiquid,
           curve: Curves.easeOutCubic,
           decoration: BoxDecoration(
-            color: Color.lerp(color, AppTokens.paper, 0.8),
+            color: Color.lerp(color, AppTokens.paper, 0.72),
             borderRadius: const BorderRadius.vertical(
               top: Radius.circular(999),
               bottom: Radius.circular(AppTokens.radiusLg),
