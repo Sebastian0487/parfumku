@@ -5,7 +5,7 @@
 | **ID / berkas** | `docs/product/changes/2026-11-14-desain-beranda-botol.md` |
 | **Tipe** | `Perombakan desain` (+ sedikit fitur: profil lokal, preferensi Beranda) |
 | **Pemohon** | pemilik proyek · **Tanggal:** 2026-11-14 · **Prioritas:** tinggi |
-| **Status** | `Dikerjakan` (kode selesai; uji & run oleh pemohon) |
+| **Status** | `Selesai` (2026-11-16; diuji & dijalankan oleh pemohon) |
 | **Ukuran (diisi agent)** | besar: tema global, Beranda baru, navigasi, 2 layar baru |
 
 ## 1. Ringkasan dan Alasan
@@ -115,7 +115,22 @@
 - **Diubah:** `app_tokens.dart`, `app_theme.dart`, `shell.dart`, `home_screen.dart`, `router.dart`, `settings_repository.dart`, `pubspec.yaml`, `try_item.dart` (+ pemakainya), `recap_cards.dart`, `recap_home_card.dart`, `today_card.dart`.
 - **Keputusan agent:** menu Pengaturan tidak dipindah fisik — Profil menautkan ke layar Pengaturan yang sudah ada (perubahan kode lama lebih kecil).
 - **Diverifikasi:** `flutter analyze` bersih. **Test tidak dijalankan & test baru tidak ditulis** (aturan pemohon); test lama yang kemungkinan perlu disesuaikan: `test/app/shell_test.dart` (navigasi bukan `NavigationBar` lagi), `test/features/try_list/try_screen_test.dart` (label `👍 Suka` → `Suka`), `test/features/recap/recap_screen_test.dart` (teks kartu beranda tanpa 🎉).
-- **Belum diverifikasi:** seluruh tampilan & interaksi di emulator.
+- **Iterasi lanjutan (diminta pemohon setelah persetujuan):**
+  - Botol digambar ulang dengan kurva Bézier gaya garis: kaca dua lapis yang bening, atomizer emas, lantai dan pantulan. Bentuk botol sekarang 11 (Klasik, Bulat, Ramping, Flask, Permata, Torso, Persegi, Bahu lebar, Lonjong, Lebar, Apotek), dengan gaya tutup atomizer, balok, bening, cincin, dan sumbat. Isi tutup putih buram.
+  - Palet diganti menjadi "kuning jingga & aubergine" (`#F5B53F`, berry `#A83466`), semua lolos kontras AA. Ikon menu bawah, tombol Semprot, dan tombol geser memakai PNG di `assets/icon/`.
+  - Beranda:
+    - halaman pertama pas satu layar (hero + kartu Rekap), dengan "Pakai apa hari ini?" di bawah lipatan
+    - sapaan sesuai jam dan jumlah semprot hari ini
+    - nama dan merek parfum mendatar di atas panggung (nama vertikal dihapus)
+    - panggung lengkung berisi foto aroma (21 gambar `assets/scent/*.webp`) yang dipilih dari aroma utama, lalu keluarga aroma, dengan pilihan manual di Preferensi
+    - teks perkiraan habis melengkung di sepanjang lengkung panggung
+    - ruang kosong di bawah botol disisakan untuk info berikutnya
+  - Preferensi Beranda:
+    - 3 checkbox cepat dan dropdown pencarian koleksi
+    - per parfum ada tombol Pilih botol (grid 4 kolom), Pilih warna (16 warna + Otomatis), Pilih latar, dan Simpan
+    - menambah atau mengeluarkan parfum langsung tersimpan
+  - Perbaikan bug: dialog Kalibrasi sisa dan Ubah nama tidak lagi crash saat Batal (controller tidak di-dispose di tengah animasi).
+- **Diverifikasi:** pemohon menjalankan aplikasi dan menyesuaikan test hingga lulus (2026-11-16).
 
 ## 10. Persetujuan
 
