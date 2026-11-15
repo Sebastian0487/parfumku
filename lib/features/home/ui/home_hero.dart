@@ -5,6 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/format/formatters.dart';
+import '../../insights/domain/scent_dna.dart';
+import '../../recommendation/ui/recommendation_providers.dart';
+import '../../usage/domain/usage_entry.dart';
+import '../../usage/ui/usage_providers.dart';
 import '../../bottle/ui/animated_bottle.dart';
 import '../../bottle/ui/vertical_name.dart';
 import '../../profile/ui/profile_avatar.dart';
@@ -64,27 +69,51 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
       });
     }
 
+    final todaySprays = _spraysToday(
+      ref.watch(recentUsageProvider).value ?? const [],
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
           children: [
-            InkWell(
-              borderRadius: BorderRadius.circular(999),
-              onTap: () => context.push('/profil'),
-              child: Padding(
-                padding: const EdgeInsets.all(AppTokens.spacingXs),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const ProfileAvatar(),
-                    const SizedBox(width: AppTokens.spacingSm),
-                    Text(name, style: text.titleMedium),
-                  ],
+            Expanded(
+              child: InkWell(
+                borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+                onTap: () => context.push('/profil'),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppTokens.spacingXs),
+                  child: Row(
+                    children: [
+                      const ProfileAvatar(),
+                      const SizedBox(width: AppTokens.spacingSm),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${_greeting(DateTime.now())}, $name',
+                              style: text.titleMedium,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            Text(
+                              todaySprays == 0
+                                  ? 'Belum semprot hari ini'
+                                  : '$todaySprays semprot hari ini',
+                              style: text.bodySmall?.copyWith(
+                                color: AppTokens.inkMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-            const Spacer(),
             IconButton(
               tooltip: 'Preferensi Beranda',
               icon: const Icon(Icons.tune),
@@ -92,7 +121,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
             ),
           ],
         ),
-        const SizedBox(height: AppTokens.spacingMd),
+        const SizedBox(height: AppTokens.spacingSm),
         Expanded(
           child: current == null
               ? Center(child: _EmptyHero())
@@ -100,7 +129,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SizedBox(
-                      width: 92,
+                      width: 72,
                       child: Center(
                         child: AnimatedSwitcher(
                           duration: AppTokens.durNav,
@@ -113,31 +142,44 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                       ),
                     ),
                     Expanded(
-                      child: PageView.builder(
-                        controller: _pages,
-                        itemCount: entries.length,
-                        onPageChanged: ref
-                            .read(heroIndexProvider.notifier)
-                            .show,
-                        itemBuilder: (context, i) =>
-                            _HeroBottle(entry: entries[i]),
-                      ),
-                    ),
-                    SizedBox(
-                      width: 56,
-                      child: entries.length < 2
-                          ? null
-                          : IconButton.outlined(
-                              tooltip: 'Parfum berikutnya',
-                              icon: const ImageIcon(
-                                AssetImage('assets/icon/swipe-right.png'),
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                            child: _Stage(color: heroLiquidColor(current)),
+                          ),
+                          PageView.builder(
+                            controller: _pages,
+                            itemCount: entries.length,
+                            onPageChanged: ref
+                                .read(heroIndexProvider.notifier)
+                                .show,
+                            itemBuilder: (context, i) =>
+                                _HeroBottle(entry: entries[i]),
+                          ),
+                          if (entries.length > 1)
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: IconButton.outlined(
+                                tooltip: 'Parfum berikutnya',
+                                style: IconButton.styleFrom(
+                                  backgroundColor: AppTokens.card,
+                                ),
+                                icon: const ImageIcon(
+                                  AssetImage('assets/icon/swipe-right.png'),
+                                ),
+                                onPressed: () => _next(entries.length),
                               ),
-                              onPressed: () => _next(entries.length),
                             ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
         ),
+        if (current != null) ...[
+          const SizedBox(height: AppTokens.spacingSm),
+          _InfoStrip(entry: current),
+        ],
         if (entries.length > 1)
           Padding(
             padding: const EdgeInsets.only(top: AppTokens.spacingSm),
@@ -159,6 +201,126 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
             ),
           ),
       ],
+    );
+  }
+}
+
+String _greeting(DateTime now) => switch (now.hour) {
+  >= 4 && < 11 => 'Selamat pagi',
+  >= 11 && < 15 => 'Selamat siang',
+  >= 15 && < 18 => 'Selamat sore',
+  _ => 'Selamat malam',
+};
+
+int _spraysToday(List<UsageEntryWithBottle> usage) {
+  final now = DateTime.now();
+  final start = DateTime(now.year, now.month, now.day);
+  return usage
+      .where((u) => !u.entry.usedAt.isBefore(start))
+      .fold(0, (sum, u) => sum + u.entry.sprays);
+}
+
+String _lastUsed(DateTime? at) {
+  if (at == null) return 'Belum dipakai';
+  final now = DateTime.now();
+  final days = DateTime(
+    now.year,
+    now.month,
+    now.day,
+  ).difference(DateTime(at.year, at.month, at.day)).inDays;
+  return switch (days) {
+    <= 0 => 'Dipakai hari ini',
+    1 => 'Dipakai kemarin',
+    _ => 'Dipakai $days hari lalu',
+  };
+}
+
+/// Soft arch "stage" behind the bottle, tinted from the liquid colour.
+class _Stage extends StatelessWidget {
+  const _Stage({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: FractionallySizedBox(
+        widthFactor: 0.82,
+        heightFactor: 0.8,
+        child: AnimatedContainer(
+          duration: AppTokens.durLiquid,
+          curve: Curves.easeOutCubic,
+          decoration: BoxDecoration(
+            color: Color.lerp(color, AppTokens.paper, 0.8),
+            borderRadius: const BorderRadius.vertical(
+              top: Radius.circular(999),
+              bottom: Radius.circular(AppTokens.radiusLg),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _InfoStrip extends ConsumerWidget {
+  const _InfoStrip({required this.entry});
+
+  final HomeEntry entry;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final b = entry.bottle;
+    final estimate = ref.watch(depletionProvider(b.bottleId));
+    final family = b.mainAccord == null ? null : familyOf(b.mainAccord!);
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: AppTokens.spacingXs + 2,
+      runSpacing: AppTokens.spacingXs + 2,
+      children: [
+        _Pill(Icons.water_drop_outlined, '${formatMl(b.remainingMl)} lagi'),
+        if (estimate != null)
+          _Pill(
+            Icons.hourglass_bottom,
+            estimate.daysLeft >= 60
+                ? '±${(estimate.daysLeft / 30).round()} bln lagi'
+                : '±${estimate.daysLeft} hari lagi',
+          ),
+        _Pill(Icons.history, _lastUsed(b.lastUsedAt)),
+        if (family != null)
+          _Pill(Icons.spa_outlined, family.label, tint: heroLiquidColor(entry)),
+      ],
+    );
+  }
+}
+
+class _Pill extends StatelessWidget {
+  const _Pill(this.icon, this.label, {this.tint});
+
+  final IconData icon;
+  final String label;
+  final Color? tint;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: tint == null
+            ? AppTokens.card
+            : Color.lerp(tint, AppTokens.paper, 0.7),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppTokens.rule),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: AppTokens.inkMuted),
+          const SizedBox(width: 4),
+          Text(label, style: Theme.of(context).textTheme.labelMedium),
+        ],
+      ),
     );
   }
 }
