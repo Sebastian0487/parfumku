@@ -265,7 +265,7 @@ class _Stage extends StatelessWidget {
       alignment: Alignment.bottomCenter,
       child: FractionallySizedBox(
         widthFactor: 0.9,
-        heightFactor: 0.94,
+        heightFactor: 1,
         child: ClipRRect(
           borderRadius: const BorderRadius.vertical(
             top: Radius.circular(999),
@@ -382,12 +382,14 @@ class _HeroBottle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
-      builder: (context, c) => Center(
+      // Bottom-aligned and 90% tall so the cap clears the stage arch.
+      builder: (context, c) => Align(
+        alignment: Alignment.bottomCenter,
         child: AnimatedBottle(
           shape: entry.shape,
           fraction: entry.bottle.remainingFraction,
           color: heroLiquidColor(entry),
-          height: min(c.maxHeight, c.maxWidth / kBottleAspect),
+          height: min(c.maxHeight * 0.9, c.maxWidth / kBottleAspect),
         ),
       ),
     );
