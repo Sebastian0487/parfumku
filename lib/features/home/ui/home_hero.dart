@@ -121,6 +121,37 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
           ],
         ),
         const SizedBox(height: AppTokens.spacingSm),
+        if (current != null)
+          Padding(
+            padding: const EdgeInsets.only(
+              left: AppTokens.spacingXs,
+              bottom: AppTokens.spacingSm,
+            ),
+            child: AnimatedSwitcher(
+              duration: AppTokens.durNav,
+              child: Column(
+                key: ValueKey(current.bottle.bottleId),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    current.bottle.perfumeName,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      height: 1.1,
+                    ),
+                  ),
+                  Text(
+                    current.bottle.brand,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.bodyMedium?.copyWith(color: AppTokens.inkMuted),
+                  ),
+                ],
+              ),
+            ),
+          ),
         Expanded(
           child: current == null
               ? Center(child: _EmptyHero())
@@ -138,42 +169,6 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                       onPageChanged: ref.read(heroIndexProvider.notifier).show,
                       itemBuilder: (context, i) =>
                           _HeroBottle(entry: entries[i]),
-                    ),
-                    Positioned(
-                      left: 0,
-                      top: AppTokens.spacingXl + AppTokens.spacingMd,
-                      child: IgnorePointer(
-                        child: SizedBox(
-                          width: MediaQuery.sizeOf(context).width * 0.4,
-                          child: AnimatedSwitcher(
-                            duration: AppTokens.durNav,
-                            child: Column(
-                              key: ValueKey(current.bottle.bottleId),
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  current.bottle.perfumeName,
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: text.headlineMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    height: 1.05,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  current.bottle.brand,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: text.bodySmall?.copyWith(
-                                    color: AppTokens.inkMuted,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
                     ),
                     if (entries.length > 1)
                       Align(
