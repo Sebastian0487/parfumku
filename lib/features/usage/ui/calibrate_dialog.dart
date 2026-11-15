@@ -10,21 +10,25 @@ Future<void> showCalibrateDialog(
   WidgetRef ref,
   BottleSnapshot bottle,
 ) async {
+  // Not disposed: the field still reads it during the dialog's exit animation.
   final controller = TextEditingController();
+  String? error;
   final measured = await showDialog<double>(
     context: context,
     builder: (c) {
-      String? error;
       return StatefulBuilder(
         builder: (c, setState) => AlertDialog(
           title: const Text('Kalibrasi sisa'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 'Perkiraan sekarang ${formatMl(bottle.remainingMl)}. '
                 'Lihat botolnya, lalu isi sisa sebenarnya.',
+                style: const TextStyle(height: 1.45),
               ),
+              const SizedBox(height: 20),
               TextField(
                 controller: controller,
                 autofocus: true,
@@ -61,7 +65,6 @@ Future<void> showCalibrateDialog(
       );
     },
   );
-  controller.dispose();
   if (measured == null) return;
   await ref.read(usageRepositoryProvider).calibrate(bottle.bottleId, measured);
 }

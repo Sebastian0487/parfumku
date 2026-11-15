@@ -3,6 +3,7 @@ import '../../../core/domain/scent.dart';
 
 const kDefaultFavoriteGroups = {BrandGroup.lokal, BrandGroup.timurTengah};
 const kDefaultIdleMonths = 6;
+const kDefaultProfileName = 'Pengguna';
 
 class SettingsRepository {
   SettingsRepository(this._db);
@@ -39,4 +40,23 @@ class SettingsRepository {
   ).map((v) => int.tryParse(v ?? '') ?? kDefaultIdleMonths);
 
   Future<void> setIdleMonths(int months) => _set(_idleMonthsKey, '$months');
+
+  static const _profileNameKey = 'profileName';
+  static const _profilePhotoKey = 'profilePhotoPath';
+  static const _homeSlotsKey = 'homeSlots';
+
+  Stream<String> watchProfileName() => _watch(
+    _profileNameKey,
+  ).map((v) => (v == null || v.trim().isEmpty) ? kDefaultProfileName : v);
+
+  Future<void> setProfileName(String name) =>
+      _set(_profileNameKey, name.trim());
+
+  Stream<String?> watchProfilePhotoPath() => _watch(_profilePhotoKey);
+
+  Future<void> setProfilePhotoPath(String path) => _set(_profilePhotoKey, path);
+
+  Stream<String?> watchHomeSlotsJson() => _watch(_homeSlotsKey);
+
+  Future<void> setHomeSlotsJson(String json) => _set(_homeSlotsKey, json);
 }

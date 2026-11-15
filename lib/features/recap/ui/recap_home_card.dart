@@ -25,7 +25,7 @@ class RecapHomeCard extends StatelessWidget {
               children: [
                 Text(
                   offer.ready
-                      ? 'Rekap ${p.label} sudah siap! 🎉'
+                      ? 'Rekap ${p.label} sudah siap'
                       : 'Rekap ${p.label}',
                   style: text.titleSmall,
                 ),

@@ -89,7 +89,7 @@ class _TryCard extends ConsumerWidget {
     final verdict = item.verdict;
     if (verdict == null) return 'Belum dicoba';
     final when = item.triedAt == null ? '' : ' · ${formatDate(item.triedAt!)}';
-    return '${verdict.emoji} ${verdict.label}$when';
+    return '${verdict.label}$when';
   }
 
   Future<void> _bought(BuildContext context, WidgetRef ref) async {

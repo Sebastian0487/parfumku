@@ -7,6 +7,8 @@ import '../features/finance/ui/finance_screen.dart';
 import '../features/insights/ui/scent_profile_screen.dart';
 import '../features/try_list/ui/try_screen.dart';
 import '../features/home/ui/home_screen.dart';
+import '../features/profile/ui/home_prefs_screen.dart';
+import '../features/profile/ui/profile_screen.dart';
 import '../features/settings/ui/settings_screen.dart';
 import '../features/recap/domain/recap.dart';
 import '../features/recap/ui/recap_screen.dart';
@@ -61,6 +63,8 @@ GoRouter buildRouter() => GoRouter(
       builder: (_, _) => const ScentProfileScreen(),
     ),
     GoRoute(path: '/pengaturan', builder: (_, _) => const SettingsScreen()),
+    GoRoute(path: '/profil', builder: (_, _) => const ProfileScreen()),
+    GoRoute(path: '/preferensi', builder: (_, _) => const HomePrefsScreen()),
     GoRoute(
       path: '/rekap',
       builder: (_, state) {

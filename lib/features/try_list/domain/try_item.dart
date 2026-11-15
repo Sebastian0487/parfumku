@@ -1,11 +1,14 @@
-enum TryVerdict {
-  like('Suka', '👍'),
-  meh('Biasa', '😐'),
-  dislike('Tidak suka', '👎');
+import 'package:flutter/widgets.dart' show IconData;
+import 'package:flutter/material.dart' show Icons;
 
-  const TryVerdict(this.label, this.emoji);
+enum TryVerdict {
+  like('Suka', Icons.thumb_up_alt_outlined),
+  meh('Biasa', Icons.thumbs_up_down_outlined),
+  dislike('Tidak suka', Icons.thumb_down_alt_outlined);
+
+  const TryVerdict(this.label, this.icon);
   final String label;
-  final String emoji;
+  final IconData icon;
 
   static TryVerdict? fromName(String? name) =>
       name == null ? null : TryVerdict.values.firstWhere((v) => v.name == name);
