@@ -129,6 +129,10 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
             ),
             child: AnimatedSwitcher(
               duration: AppTokens.durNav,
+              layoutBuilder: (top, previous) => Stack(
+                alignment: Alignment.topLeft,
+                children: [...previous, ?top],
+              ),
               child: Column(
                 key: ValueKey(current.bottle.bottleId),
                 crossAxisAlignment: CrossAxisAlignment.start,
