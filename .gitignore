@@ -48,3 +48,6 @@ app.*.map.json
 tool/data/raw/
 .superpowers/
 .hallmark/
+
+# Original full-size scent art (kept locally, not bundled)
+scent_originals/
