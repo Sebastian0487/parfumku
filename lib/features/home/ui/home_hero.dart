@@ -5,8 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_tokens.dart';
-import '../../../core/format/formatters.dart';
-import '../../insights/domain/scent_dna.dart';
 import '../../recommendation/ui/recommendation_providers.dart';
 import '../../usage/domain/usage_entry.dart';
 import '../../usage/ui/usage_providers.dart';
@@ -161,12 +159,16 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
           child: current == null
               ? Center(child: _EmptyHero())
               : Stack(
+                  clipBehavior: Clip.none,
                   children: [
                     Positioned.fill(
                       child: _Stage(
                         color: heroLiquidColor(current),
                         art: heroArtPath(current),
                       ),
+                    ),
+                    Positioned.fill(
+                      child: _DepletionArc(bottleId: current.bottle.bottleId),
                     ),
                     PageView.builder(
                       controller: _pages,
@@ -192,10 +194,8 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                   ],
                 ),
         ),
-        if (current != null) ...[
-          const SizedBox(height: AppTokens.spacingSm),
-          _InfoStrip(entry: current),
-        ],
+        // Reserved for upcoming info under the bottle.
+        if (current != null) const SizedBox(height: 44),
         if (entries.length > 1)
           Padding(
             padding: const EdgeInsets.only(top: AppTokens.spacingSm),
@@ -234,21 +234,6 @@ int _spraysToday(List<UsageEntryWithBottle> usage) {
   return usage
       .where((u) => !u.entry.usedAt.isBefore(start))
       .fold(0, (sum, u) => sum + u.entry.sprays);
-}
-
-String _lastUsed(DateTime? at) {
-  if (at == null) return 'Belum dipakai';
-  final now = DateTime.now();
-  final days = DateTime(
-    now.year,
-    now.month,
-    now.day,
-  ).difference(DateTime(at.year, at.month, at.day)).inDays;
-  return switch (days) {
-    <= 0 => 'Dipakai hari ini',
-    1 => 'Dipakai kemarin',
-    _ => 'Dipakai $days hari lalu',
-  };
 }
 
 /// Soft arch "stage" behind the bottle, tinted from the liquid colour.
@@ -313,75 +298,6 @@ class _Stage extends StatelessWidget {
   }
 }
 
-class _InfoStrip extends ConsumerWidget {
-  const _InfoStrip({required this.entry});
-
-  final HomeEntry entry;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final b = entry.bottle;
-    final estimate = ref.watch(depletionProvider(b.bottleId));
-    final family = b.mainAccord == null ? null : familyOf(b.mainAccord!);
-    // One scrollable line instead of wrapping, to leave height for the bottle.
-    return Center(
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          spacing: AppTokens.spacingXs + 2,
-          children: [
-            _Pill(Icons.water_drop_outlined, '${formatMl(b.remainingMl)} lagi'),
-            if (estimate != null)
-              _Pill(
-                Icons.hourglass_bottom,
-                estimate.daysLeft >= 60
-                    ? '±${(estimate.daysLeft / 30).round()} bln lagi'
-                    : '±${estimate.daysLeft} hari lagi',
-              ),
-            _Pill(Icons.history, _lastUsed(b.lastUsedAt)),
-            if (family != null)
-              _Pill(
-                Icons.spa_outlined,
-                family.label,
-                tint: heroLiquidColor(entry),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Pill extends StatelessWidget {
-  const _Pill(this.icon, this.label, {this.tint});
-
-  final IconData icon;
-  final String label;
-  final Color? tint;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: tint == null
-            ? AppTokens.card
-            : Color.lerp(tint, AppTokens.paper, 0.7),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppTokens.rule),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: AppTokens.inkMuted),
-          const SizedBox(width: 4),
-          Text(label, style: Theme.of(context).textTheme.labelMedium),
-        ],
-      ),
-    );
-  }
-}
-
 class _HeroBottle extends StatelessWidget {
   const _HeroBottle({required this.entry});
 
@@ -435,4 +351,87 @@ class _EmptyHero extends StatelessWidget {
       ),
     );
   }
+}
+
+/// "±6 bulan untuk habis" written along the outside of the stage arch.
+class _DepletionArc extends ConsumerWidget {
+  const _DepletionArc({required this.bottleId});
+
+  final int bottleId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final estimate = ref.watch(depletionProvider(bottleId));
+    if (estimate == null) return const SizedBox.shrink();
+    final text = estimate.daysLeft >= 60
+        ? '±${(estimate.daysLeft / 30).round()} bulan untuk habis'
+        : '±${estimate.daysLeft} hari untuk habis';
+    return IgnorePointer(
+      child: Semantics(
+        label: 'Perkiraan habis $text',
+        child: CustomPaint(
+          painter: _ArcTextPainter(
+            text: text,
+            style: Theme.of(context).textTheme.labelLarge!.copyWith(
+              color: AppTokens.ink,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ArcTextPainter extends CustomPainter {
+  _ArcTextPainter({required this.text, required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Matches _Stage: 90% wide, arch radius = half its width, top at y=0.
+    final r = size.width * 0.45;
+    final center = Offset(size.width / 2, r);
+    final radius = r + 6;
+    final icon = Icons.schedule;
+    final glyphs = <TextPainter>[
+      TextPainter(
+        text: TextSpan(
+          text: String.fromCharCode(icon.codePoint),
+          style: style.copyWith(
+            fontFamily: icon.fontFamily,
+            package: icon.fontPackage,
+            fontSize: (style.fontSize ?? 14) + 2,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout(),
+      for (final ch in ' $text'.split(''))
+        TextPainter(
+          text: TextSpan(text: ch, style: style),
+          textDirection: TextDirection.ltr,
+        )..layout(),
+    ];
+    var angle = -72 * pi / 180;
+    for (final g in glyphs) {
+      final half = g.width / 2 / radius;
+      final mid = angle + half;
+      canvas
+        ..save()
+        ..translate(
+          center.dx + radius * cos(mid),
+          center.dy + radius * sin(mid),
+        )
+        ..rotate(mid + pi / 2);
+      g.paint(canvas, Offset(-g.width / 2, -g.height));
+      canvas.restore();
+      angle += half * 2;
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ArcTextPainter old) =>
+      old.text != text || old.style != style;
 }
