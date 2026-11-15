@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppTokens {
-  static const Color paper = Color(0xFFF8F5EC);
-  static const Color paper2 = Color(0xFFF1EDE1);
-  static const Color card = Color(0xFFFCFAF4);
-  static const Color ink = Color(0xFF1B1F27);
-  static const Color inkMuted = Color(0xFF5D636D);
-  static const Color rule = Color(0xFFE3DDCC);
-  static const Color edge = Color(0xFFD6CDB4);
+  static const Color paper = Color(0xFFFBF5EC);
+  static const Color paper2 = Color(0xFFF4EADB);
+  static const Color card = Color(0xFFFFFCF7);
+  static const Color ink = Color(0xFF2B1D2A);
+  static const Color inkMuted = Color(0xFF6B5C68);
+  static const Color rule = Color(0xFFEBDDCB);
+  static const Color edge = Color(0xFFDCC7AC);
 
-  static const Color pear = Color(0xFFE8D33A);
-  static const Color pearDeep = Color(0xFFBBA21C);
-  static const Color blue = Color(0xFF2E64C9);
-  static const Color coral = Color(0xFFF2675E);
-  static const Color mint = Color(0xFF7BD9A1);
-  static const Color mintDeep = Color(0xFF2F8A57);
-  static const Color gold = Color(0xFFB08A45);
+  static const Color pear = Color(0xFFF5B53F);
+  static const Color pearDeep = Color(0xFFC98914);
+  static const Color blue = Color(0xFFA83466);
+  static const Color coral = Color(0xFFEE5A47);
+  static const Color mint = Color(0xFF8FD9BD);
+  static const Color mintDeep = Color(0xFF1F7F5C);
+  static const Color gold = Color(0xFFB7862F);
 
   static const Color seed = pear;
   static const Color surfaceWarm = paper;
@@ -30,12 +30,12 @@ abstract final class AppTokens {
   static const Color familyLainnya = Color(0xFFB8AFA6);
 
   static const List<Color> recapBackgrounds = [
-    Color(0xFF1B1F27),
-    Color(0xFF2E64C9),
+    Color(0xFF2B1D2A),
+    Color(0xFFA83466),
     Color(0xFF8A6A4F),
     Color(0xFFC2573A),
-    Color(0xFF2F8A57),
-    Color(0xFF5D4B8A),
+    Color(0xFF1F7F5C),
+    Color(0xFF5D3B6E),
   ];
 
   static const String fontFamily = 'Outfit';
