@@ -1,28 +1,28 @@
 import 'package:flutter/material.dart';
 
-/// Token Lagoon Glow (LGDS). Sumber: docs/design/lagoon-glow/tokens.json.
+/// Token tema. Palet biru (revisi 2026-12-18) di atas struktur Lagoon Glow.
+/// shortcut: nama lama dipertahankan agar pemakai tak berubah; `leaf` kini biru
+/// langit dan `berry` indigo. Ganti nama bila palet berubah lagi.
 abstract final class AppTokens {
-  static const Color bg = Color(0xFFFFF6EC);
+  static const Color bg = Color(0xFFF3F7FD);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceTint = Color(0xFFFFE9D6);
-  static const Color ink = Color(0xFF2B1A12);
-  static const Color inkMuted = Color(0xFF7A6252);
-  static const Color inkFaint = Color(0xFFA38C7B);
-  static const Color line = Color(0xFFF4E0CE);
+  static const Color surfaceTint = Color(0xFFE2ECFA);
+  static const Color ink = Color(0xFF0F1E33);
+  static const Color inkMuted = Color(0xFF55657D);
+  static const Color inkFaint = Color(0xFF8190A8);
+  static const Color line = Color(0xFFDCE6F3);
 
-  static const Color brand = Color(0xFF0B8074);
-  static const Color brandDeep = Color(0xFF07635B);
-  static const Color brandLight = Color(0xFF1FB09E);
+  static const Color brand = Color(0xFF1F5FD6);
+  static const Color brandDeep = Color(0xFF173F9E);
+  static const Color brandLight = Color(0xFF5B93F0);
   static const Color onBrand = Color(0xFFFFFFFF);
-  static const Color leaf = Color(0xFF3FA34D);
-  static const Color leafDeep = Color(0xFF1F7A33);
+  static const Color leaf = Color(0xFF1E88D8);
+  static const Color leafDeep = Color(0xFF0E5FA8);
   static const Color tangerine = Color(0xFFF26B21);
   static const Color tangerineDeep = Color(0xFFB8420A);
-  static const Color berry = Color(0xFFF0568F);
-  static const Color berryDeep = Color(0xFFC72E73);
-  static const Color pink = Color(0xFFFFA1C6);
+  static const Color berry = Color(0xFF5B5BD6);
+  static const Color berryDeep = Color(0xFF3F3FA8);
   static const Color amber = Color(0xFFFFB075);
-  static const Color amberDeep = Color(0xFFFF9448);
   static const Color gold = Color(0xFFF2C879);
 
   /// Garis tepi tutup botol di atas panggung terang (gold terlalu pucat di sana).
@@ -58,7 +58,7 @@ abstract final class AppTokens {
     colors: [brandLight, brandDeep],
   );
 
-  /// Teal yang cukup gelap di seluruh bidang, untuk teks putih (>= 4,8:1).
+  /// Biru yang cukup gelap di seluruh bidang, untuk teks putih (>= 5,7:1).
   static const LinearGradient gBrandDeep = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
@@ -79,17 +79,6 @@ abstract final class AppTokens {
     end: Alignment.bottomRight,
     colors: [berry, berryDeep],
   );
-  static const LinearGradient gStage = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color(0xFFFFC9A3), Color(0xFFFF8FB8), Color(0xFF0A7468)],
-    stops: [0, 0.45, 1],
-  );
-  static const LinearGradient gFloor = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color(0x000A7468), Color(0xFF055750)],
-  );
 
   /// Satu-satunya bayangan token: lencana persen di botol. Bayangan lain hanya
   /// di sekitar botol (panggung dan lantai), tidak di kartu, tombol, atau nav.
@@ -98,7 +87,6 @@ abstract final class AppTokens {
   ];
 
   static const String fontFamily = 'Onest';
-  static const String displayFamily = 'Syne';
 
   static const double gutter = 18;
   static const double spacingXs = 4;

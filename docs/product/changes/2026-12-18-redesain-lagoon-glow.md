@@ -170,6 +170,15 @@ Tiap tahap diakhiri `flutter analyze` dan langkah uji manual; tahap berikutnya h
 - Token `shadow-*` dan `glow-*` dihapus dari `app_tokens.dart`. Catatan revisi ditambahkan di `docs/design/lagoon-glow/DESIGN.md`.
 - Kriteria penerimaan "tanpa bayangan abu/hitam" dan "bayangan sewarna benda" digantikan oleh revisi ini.
 
+**Revisi palet, 2026-12-18 (permintaan pemohon: "lebih simpel, kombinasi biru"):**
+- Hanya nilai warna di `app_tokens.dart` yang diganti; nama token dan semua pemakai tidak berubah. Latar krem hangat jadi putih kebiruan (`bg` #F3F7FD, `surfaceTint` #E2ECFA, `line` #DCE6F3), `ink` navy #0F1E33. `brand` teal jadi biru #1F5FD6 (putih di atasnya 5,7:1), `brandDeep` #173F9E, `brandLight` #5B93F0. `leaf` (tab aktif, ikon penjualan) jadi biru langit #1E88D8, `berry` jadi indigo #5B5BD6. Aksen hangat satu-satunya tetap `tangerine` (tombol Semprot, Tambah, bahaya).
+- Token tak terpakai `pink`, `amberDeep`, `gStage`, `gFloor` dihapus. Warna cairan keluarga aroma (data) tidak berubah.
+- `docs/design/lagoon-glow/tokens.json` dan PNG pratinjau masih palet lama; yang berlaku di kode adalah `app_tokens.dart`.
+
+**Revisi tombol Semprot nav, 2026-12-18:** tombol Semprot di bar navigasi Beranda (`shell.dart`) berganti dari varian `tangerine` ke `brand` (biru, ikon putih). Tombol Semprot besar di `spray_counter.dart` dan tombol Tambah belum diubah (masih oranye).
+
+**Revisi font, 2026-12-18 (permintaan pemohon: "lebih simpel, clean"):** Syne dihapus; seluruh teks, termasuk judul dan angka besar, memakai Onest (bobot 400 sampai 700). Token `displayFamily`, entri font Syne di `pubspec.yaml`, `Syne-Bold.ttf`, dan `OFL-Syne.txt` dihapus. Ukuran dan jarak huruf tidak diubah.
+
 
 ## 10. Persetujuan
 

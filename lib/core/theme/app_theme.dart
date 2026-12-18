@@ -12,7 +12,7 @@ TextStyle _sans(double size, double lineHeight, FontWeight weight) => TextStyle(
 
 TextStyle _display(double size, double lineHeight, double tracking) =>
     TextStyle(
-      fontFamily: AppTokens.displayFamily,
+      fontFamily: AppTokens.fontFamily,
       color: AppTokens.ink,
       fontSize: size,
       height: lineHeight / size,

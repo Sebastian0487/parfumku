@@ -135,7 +135,7 @@ class AppShell extends ConsumerWidget {
                     child: onHome
                         ? GlowButton(
                             key: const Key('sprayFab'),
-                            variant: GlowButtonVariant.tangerine,
+                            variant: GlowButtonVariant.brand,
                             circle: true,
                             size: AppTokens.sprayFabSize,
                             semanticLabel: 'Semprot parfum utama',
