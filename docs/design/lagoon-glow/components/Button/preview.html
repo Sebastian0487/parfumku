@@ -1,0 +1,25 @@
+<!-- @dsCard group="Actions" height=210 subtitle="Pil gradien dengan glow sewarna" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 20px; }
+  .btn { height: 52px; padding: 0 28px; border: 0; border-radius: var(--radius-pill); font: 600 15px/20px var(--font-sans); cursor: pointer; }
+  .primary { background: var(--g-brand); color: var(--on-brand); box-shadow: var(--glow-brand); }
+  .tangerine { background: var(--g-tangerine); color: var(--on-brand); box-shadow: var(--glow-tangerine); }
+  .soft { background: var(--surface-tint); color: var(--brand-deep); }
+  .off { background: var(--surface-tint); color: var(--ink-faint); cursor: not-allowed; }
+  .on-banner { background: var(--g-leaf); padding: 16px; border-radius: var(--radius-xl); display: inline-flex; }
+  .glossy { height: 44px; padding: 0 20px; background: var(--surface); color: var(--leaf-deep); box-shadow: var(--shadow-glass-button); }
+  .icon { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--surface); box-shadow: var(--shadow-soft); display: inline-grid; place-items: center; }
+  .icon i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); }
+</style>
+<div class="row">
+  <button class="btn primary">Semprot sekarang</button>
+  <button class="btn tangerine">Semprot</button>
+  <button class="btn soft">Batal</button>
+  <button class="btn off">Nonaktif</button>
+</div>
+<div class="row">
+  <div class="on-banner"><button class="btn glossy">Semprot</button></div>
+  <button class="icon" aria-label="Cari"><i></i></button>
+</div>

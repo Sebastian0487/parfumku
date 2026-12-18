@@ -1,0 +1,15 @@
+<!-- @dsCard group="Inputs" height=170 subtitle="Kolom cari pil dengan glow saat fokus" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+  .field { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 18px; background: var(--surface); border-radius: var(--radius-pill); box-shadow: var(--shadow-soft); margin-bottom: 16px; }
+  .field.focus { box-shadow: var(--glow-brand); outline: 2px solid var(--brand-deep); outline-offset: 2px; }
+  .field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 14px/22px var(--font-sans); color: var(--ink); }
+  .field input::placeholder { color: var(--ink-muted); }
+  .mag { width: 14px; height: 14px; border: 2px solid var(--ink-muted); border-radius: 50%; position: relative; flex: none; }
+  .mag::after { content: ""; position: absolute; width: 7px; height: 2px; background: var(--ink-muted); right: -7px; bottom: -3px; transform: rotate(45deg); }
+  .sliders { width: 18px; height: 12px; border-top: 2px solid var(--ink-muted); border-bottom: 2px solid var(--ink-muted); position: relative; flex: none; }
+  .sliders::after { content: ""; position: absolute; left: 3px; right: 3px; top: 3px; height: 2px; background: var(--ink-muted); }
+</style>
+<div class="field"><span class="mag"></span><input id="a" placeholder="Cari parfum atau merek" aria-label="Cari parfum"><span class="sliders"></span></div>
+<div class="field focus"><span class="mag"></span><input id="b" value="Baccarat" aria-label="Cari parfum"><span class="sliders"></span></div>

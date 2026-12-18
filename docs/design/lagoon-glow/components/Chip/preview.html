@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=150 subtitle="Pil pilihan, aktif dan tidak aktif" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chip { height: 38px; padding: 0 16px; border: 0; border-radius: var(--radius-pill); font: 500 13px/18px var(--font-sans); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-soft); cursor: pointer; }
+  .chip.on { background: var(--g-brand); color: var(--on-brand); box-shadow: var(--glow-brand); font-weight: 600; }
+  .stage { background: var(--g-brand); padding: 16px; border-radius: var(--radius-xl); }
+  .glass { background: var(--glass-fill); border: 1px solid var(--glass-edge); color: #fff; box-shadow: none; }
+</style>
+<div class="row"><button class="chip on">Bebas</button><button class="chip">Kantor</button><button class="chip">Kencan</button><button class="chip">Santai</button></div>
+<div class="stage"><div class="row" style="margin:0"><button class="chip glass">±6 bulan untuk habis</button><button class="chip glass">68%</button></div></div>
