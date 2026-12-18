@@ -348,10 +348,10 @@ class _ActionBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Material(
-        color: primary ? AppTokens.pear : AppTokens.card,
+        color: primary ? AppTokens.brandLight : AppTokens.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppTokens.radiusMd),
-          side: BorderSide(color: primary ? AppTokens.ink : AppTokens.edge),
+          side: BorderSide(color: primary ? AppTokens.ink : AppTokens.inkFaint),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(AppTokens.radiusMd),
@@ -412,10 +412,10 @@ class _ShapeSheet extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(AppTokens.spacingXs),
                   decoration: BoxDecoration(
-                    color: s == current ? AppTokens.pear : AppTokens.card,
+                    color: s == current ? AppTokens.brandLight : AppTokens.surface,
                     borderRadius: BorderRadius.circular(AppTokens.radiusMd),
                     border: Border.all(
-                      color: s == current ? AppTokens.ink : AppTokens.rule,
+                      color: s == current ? AppTokens.ink : AppTokens.line,
                       width: s == current ? 2 : 1,
                     ),
                   ),
@@ -519,7 +519,7 @@ class _ColorSheet extends StatelessWidget {
                           border: Border.all(
                             color: c == current
                                 ? AppTokens.ink
-                                : AppTokens.edge,
+                                : AppTokens.inkFaint,
                             width: c == current ? 3 : 1,
                           ),
                         ),
@@ -625,7 +625,7 @@ class _ArtTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const placeholder = ColoredBox(color: AppTokens.paper2);
+    const placeholder = ColoredBox(color: AppTokens.surfaceTint);
     final path = this.path;
     return Semantics(
       button: true,
@@ -638,10 +638,10 @@ class _ArtTile extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(AppTokens.spacingXs),
           decoration: BoxDecoration(
-            color: selected ? AppTokens.pear : AppTokens.card,
+            color: selected ? AppTokens.brandLight : AppTokens.surface,
             borderRadius: BorderRadius.circular(AppTokens.radiusMd),
             border: Border.all(
-              color: selected ? AppTokens.ink : AppTokens.rule,
+              color: selected ? AppTokens.ink : AppTokens.line,
               width: selected ? 2 : 1,
             ),
           ),

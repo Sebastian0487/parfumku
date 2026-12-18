@@ -89,7 +89,7 @@ class _AnimatedBottleState extends State<AnimatedBottle>
                           vertical: AppTokens.spacingXs,
                         ),
                         decoration: BoxDecoration(
-                          color: AppTokens.paper,
+                          color: AppTokens.bg,
                           borderRadius: BorderRadius.circular(999),
                           border: Border.all(color: AppTokens.ink, width: 1.5),
                         ),

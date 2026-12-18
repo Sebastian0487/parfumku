@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/theme/app_tokens.dart';
-import '../core/widgets/press_button.dart';
+import '../core/widgets/glow_button.dart';
 import '../features/home/ui/spray_action.dart';
 import '../features/profile/ui/profile_providers.dart';
 
@@ -50,7 +50,7 @@ class AppShell extends ConsumerWidget {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: selected ? AppTokens.pear : Colors.transparent,
+                      color: selected ? AppTokens.brandLight : Colors.transparent,
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: ImageIcon(
@@ -79,8 +79,9 @@ class AppShell extends ConsumerWidget {
       body: shell,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: onHome
-          ? PressButton(
+          ? GlowButton(
               key: const Key('sprayFab'),
+              variant: GlowButtonVariant.tangerine,
               circle: true,
               size: AppTokens.sprayFabSize,
               semanticLabel: 'Semprot parfum utama',
@@ -95,7 +96,7 @@ class AppShell extends ConsumerWidget {
             )
           : null,
       bottomNavigationBar: BottomAppBar(
-        color: AppTokens.card,
+        color: AppTokens.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.spacingSm),

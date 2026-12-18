@@ -5,7 +5,7 @@
 | **ID / berkas** | `docs/product/changes/2026-12-18-redesain-lagoon-glow.md` |
 | **Tipe** | `Perombakan desain` |
 | **Pemohon** | pemilik proyek · **Tanggal:** 2026-12-18 · **Prioritas:** tinggi |
-| **Status** | `Ditinjau` (menunggu jawaban Bagian 8 dan persetujuan Bagian 10) |
+| **Status** | `Dikerjakan` (Tahap 1 dimulai 2026-12-18) |
 | **Ukuran (diisi agent)** | besar: tema global, navigasi, Beranda, lalu semua layar, dikerjakan dalam 3 tahap |
 
 ## 1. Ringkasan dan Alasan
@@ -114,16 +114,21 @@ Tiap tahap diakhiri `flutter analyze` dan langkah uji manual; tahap berikutnya h
 |---|---|---|
 | Palet dan font: Violet Glow atau Lagoon Glow | **Lagoon Glow** | 2026-12-18 |
 | Tiga tahap (fondasi, cangkang dan Beranda, layar lain) | Setuju | 2026-12-18 |
-| Boleh mengunduh Onest dan Syne (lisensi OFL) dari Google Fonts sekali ke `assets/fonts/`, seperti Outfit dulu? | ? | |
-| Nama token Dart diganti ke nama LGDS (`pear`→`tangerine`/`brand` dst.) beserta pemakainya, bukan mempertahankan nama lama? (usulan agent: ganti, supaya kode dan dokumen desain sama) | ? | |
-| Tema gelap di luar cakupan (usulan agent; LGDS menandainya "usulan, belum teruji") | ? | |
-| Warna ikon dan tampilan widget layar utama Android tidak diubah di PRD ini | ? | |
+| Boleh mengunduh Onest dan Syne (lisensi OFL) dari Google Fonts sekali ke `assets/fonts/`, seperti Outfit dulu? | Ya | 2026-12-18 |
+| Nama token Dart diganti ke nama LGDS (`pear`→`tangerine`/`brand` dst.) beserta pemakainya, bukan mempertahankan nama lama? (usulan agent: ganti, supaya kode dan dokumen desain sama) | Ya, ganti | 2026-12-18 | |
+| Tema gelap di luar cakupan (usulan agent; LGDS menandainya "usulan, belum teruji") | Ya | 2026-12-18 |
+| Warna ikon dan tampilan widget layar utama Android tidak diubah di PRD ini | Ya | 2026-12-18 |
 
 ## 9. Hasil *(diisi agent setelah selesai)*
 
-_Belum dikerjakan._
+**Tahap 1 (fondasi), 2026-12-18:**
+- **Dibuat:** `lib/core/widgets/glow_button.dart` (varian brand, tangerine, soft, glass; pil atau bulat; turun 2px saat ditekan), `lib/core/widgets/glow_card.dart` (kartu putih atau gradien dengan glow sewarna), `assets/fonts/Onest-{Regular,Medium,SemiBold,Bold}.ttf` dan `Syne-Bold.ttf` (instance statis dari font variabel Google Fonts, OFL-Onest.txt dan OFL-Syne.txt).
+- **Diubah:** `app_tokens.dart` dan `app_theme.dart` ditulis ulang (token LGDS, gradien, glow, `ThemeData`); `pubspec.yaml` (font); `shell.dart` (hanya tombol Semprot memakai `GlowButton` dan warna tab aktif); `bottle_painter.dart`, `animated_bottle.dart`, `home_hero.dart`, `home_prefs_screen.dart`, `profile_avatar.dart` (hanya nama token). Nama token lama diganti: `paper`→`bg`, `card`→`surface`, `paper2`→`surfaceTint`, `rule`→`line`, `edge`→`inkFaint`, `pear`→`brandLight` (sementara, isi yang diberi teks `ink`).
+- **Dihapus:** `press_button.dart` dan font Outfit.
+- **Keputusan agent:** gradien tombol dan kartu teal memakai `brand`→`brandDeep` (`gBrandDeep`), bukan `brandLight`→`brandDeep` di mockup, supaya teks putih lolos kontras 4,5:1. Tombol tangerine berteks `ink` (putih di tangerine hanya 3,0:1). `FilledButton` bawaan jadi pil teal dengan bayangan berwarna (bukan gradien).
+- **Diverifikasi:** `flutter analyze` bersih. Aplikasi dan test tidak dijalankan.
 
 ## 10. Persetujuan
 
-- **Disetujui oleh:** ? · **Tanggal:** ?
-- **Perubahan merusak / di luar cakupan yang disetujui eksplisit:** ? (butuh jawaban unduhan font di Bagian 8)
+- **Disetujui oleh:** pemohon · **Tanggal:** 2026-12-18
+- **Perubahan merusak / di luar cakupan yang disetujui eksplisit:** tidak ada. Disetujui: unduhan font Onest dan Syne, penggantian nama token Dart.

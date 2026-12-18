@@ -183,7 +183,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                         child: IconButton.outlined(
                           tooltip: 'Parfum berikutnya',
                           style: IconButton.styleFrom(
-                            backgroundColor: AppTokens.card,
+                            backgroundColor: AppTokens.surface,
                           ),
                           icon: const ImageIcon(
                             AssetImage('assets/icon/swipe-right.png'),
@@ -209,7 +209,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                     width: i == index ? 22 : 8,
                     height: 8,
                     decoration: BoxDecoration(
-                      color: i == index ? AppTokens.ink : AppTokens.edge,
+                      color: i == index ? AppTokens.ink : AppTokens.inkFaint,
                       borderRadius: BorderRadius.circular(999),
                     ),
                   ),
@@ -245,7 +245,7 @@ class _Stage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tint = Color.lerp(color, AppTokens.paper, 0.72)!;
+    final tint = Color.lerp(color, AppTokens.bg, 0.72)!;
     return Align(
       alignment: Alignment.bottomCenter,
       child: FractionallySizedBox(
@@ -327,9 +327,9 @@ class _EmptyHero extends StatelessWidget {
       height: AppTokens.heroBottleHeight * 0.7,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppTokens.card,
+        color: AppTokens.surface,
         borderRadius: BorderRadius.circular(AppTokens.radiusLg),
-        border: Border.all(color: AppTokens.edge, width: 1.5),
+        border: Border.all(color: AppTokens.inkFaint, width: 1.5),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

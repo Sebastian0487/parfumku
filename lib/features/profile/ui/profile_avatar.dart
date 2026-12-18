@@ -19,7 +19,7 @@ class ProfileAvatar extends ConsumerWidget {
     final hasPhoto = file != null && file.existsSync();
     return CircleAvatar(
       radius: radius,
-      backgroundColor: AppTokens.pear,
+      backgroundColor: AppTokens.brandLight,
       foregroundColor: AppTokens.ink,
       backgroundImage: hasPhoto ? FileImage(file) : null,
       child: hasPhoto

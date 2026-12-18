@@ -47,11 +47,11 @@ class BottlePainter extends CustomPainter {
       // Clear glass: whatever sits behind the bottle shows through.
       ..drawPath(
         outer,
-        Paint()..color = AppTokens.paper2.withValues(alpha: 0.55),
+        Paint()..color = AppTokens.surfaceTint.withValues(alpha: 0.55),
       )
       ..drawPath(
         inner,
-        Paint()..color = AppTokens.card.withValues(alpha: 0.18),
+        Paint()..color = AppTokens.surface.withValues(alpha: 0.18),
       );
 
     _paintLiquid(canvas, inner, k);
@@ -215,7 +215,7 @@ class BottlePainter extends CustomPainter {
     final cx = w / 2;
     final base = p.collarY;
     final half = p.collarHalf;
-    final fill = Paint()..color = AppTokens.card.withValues(alpha: 0.85);
+    final fill = Paint()..color = AppTokens.surface.withValues(alpha: 0.85);
     final line = Paint()
       ..color = AppTokens.gold
       ..style = PaintingStyle.stroke
@@ -311,7 +311,7 @@ class BottlePainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final cx = w / 2;
-    final fill = Paint()..color = AppTokens.card.withValues(alpha: 0.85);
+    final fill = Paint()..color = AppTokens.surface.withValues(alpha: 0.85);
     final line = Paint()
       ..color = AppTokens.gold
       ..style = PaintingStyle.stroke
