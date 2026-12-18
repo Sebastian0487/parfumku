@@ -14,6 +14,7 @@ import '../../today/ui/occasion_editor.dart';
 import '../../usage/ui/bottle_usage_section.dart';
 import '../domain/collection_models.dart';
 import 'bottle_form.dart';
+import 'catalog_traits.dart';
 import 'perfume_badge.dart';
 import 'remaining_bar.dart';
 
@@ -165,6 +166,7 @@ class PerfumeDetailScreen extends ConsumerWidget {
                       '${_layerLabel(layer)}: ${p.notes[layer]!.join(', ')}',
                     ),
                   ),
+              CatalogTraits(bottle: p),
               const SizedBox(height: AppTokens.spacingMd),
               OccasionEditor(bottle: p),
               const SectionHeader('Botol'),
