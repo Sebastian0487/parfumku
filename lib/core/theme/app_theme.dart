@@ -4,6 +4,7 @@ import 'app_tokens.dart';
 
 TextStyle _sans(double size, double lineHeight, FontWeight weight) => TextStyle(
   fontFamily: AppTokens.fontFamily,
+  color: AppTokens.ink,
   fontSize: size,
   height: lineHeight / size,
   fontWeight: weight,
@@ -12,6 +13,7 @@ TextStyle _sans(double size, double lineHeight, FontWeight weight) => TextStyle(
 TextStyle _display(double size, double lineHeight, double tracking) =>
     TextStyle(
       fontFamily: AppTokens.displayFamily,
+      color: AppTokens.ink,
       fontSize: size,
       height: lineHeight / size,
       fontWeight: FontWeight.w700,
