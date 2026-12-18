@@ -13,6 +13,14 @@ enum BrandGroup {
   );
 }
 
+/// Porsi suara komunitas per musim (0-1, jumlahnya 1).
+typedef Seasons = ({
+  double winter,
+  double spring,
+  double summer,
+  double autumn,
+});
+
 enum NoteLayer {
   top,
   middle,

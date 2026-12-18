@@ -2,7 +2,7 @@ import 'package:drift/drift.dart';
 
 part 'catalog_database.g.dart';
 
-const kCatalogVersion = 3;
+const kCatalogVersion = 4;
 
 @DataClassName('CatalogPerfumeRow')
 @TableIndex(name: 'idx_catalog_search', columns: {#searchKey})
@@ -17,6 +17,12 @@ class CatalogPerfumes extends Table {
   IntColumn get ratingCount => integer().withDefault(const Constant(0))();
   IntColumn get priceIdr => integer().nullable()();
   RealColumn get sizeMl => real().nullable()();
+  RealColumn get longevity => real().nullable()();
+  RealColumn get sillage => real().nullable()();
+  RealColumn get seasonWinter => real().nullable()();
+  RealColumn get seasonSpring => real().nullable()();
+  RealColumn get seasonSummer => real().nullable()();
+  RealColumn get seasonAutumn => real().nullable()();
   TextColumn get brandGroup => text()();
   BoolColumn get isCurated => boolean().withDefault(const Constant(false))();
   BoolColumn get isPopular => boolean().withDefault(const Constant(false))();

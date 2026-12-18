@@ -10,6 +10,10 @@ class CatalogPerfume {
     required this.ratingCount,
     this.priceIdr,
     this.sizeMl,
+    this.year,
+    this.longevity,
+    this.sillage,
+    this.seasons,
     required this.popularityScore,
     required this.isPopular,
     required this.accords,
@@ -25,6 +29,10 @@ class CatalogPerfume {
   final int ratingCount;
   final int? priceIdr;
   final double? sizeMl;
+  final int? year;
+  final double? longevity;
+  final double? sillage;
+  final Seasons? seasons;
   final double popularityScore;
   final bool isPopular;
   final List<AccordWeight> accords;

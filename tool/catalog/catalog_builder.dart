@@ -20,6 +20,10 @@ class RawCatalogRow {
     required this.ratingCount,
     this.priceIdr,
     this.sizeMl,
+    this.year,
+    this.longevity,
+    this.sillage,
+    this.seasons,
     required this.accords,
     required this.notes,
   });
@@ -32,6 +36,10 @@ class RawCatalogRow {
   final int ratingCount;
   final int? priceIdr;
   final double? sizeMl;
+  final int? year;
+  final double? longevity;
+  final double? sillage;
+  final Seasons? seasons;
   final List<String> accords;
   final Map<NoteLayer, List<String>> notes;
 
@@ -48,6 +56,10 @@ class BuiltPerfume {
     required this.ratingCount,
     this.priceIdr,
     this.sizeMl,
+    this.year,
+    this.longevity,
+    this.sillage,
+    this.seasons,
     required this.brandGroup,
     required this.accords,
     required this.notes,
@@ -65,6 +77,10 @@ class BuiltPerfume {
   final int ratingCount;
   final int? priceIdr;
   final double? sizeMl;
+  final int? year;
+  final double? longevity;
+  final double? sillage;
+  final Seasons? seasons;
   final BrandGroup brandGroup;
   final List<String> accords;
   final Map<NoteLayer, List<String>> notes;
@@ -109,6 +125,12 @@ List<Map<String, String>> readCsvRows(String content) {
 
 CatalogSource? detectFormat(Iterable<String> header) {
   final columns = header.toSet();
+  if (columns.containsAll([
+    FragranticaFullColumns.slug,
+    FragranticaFullColumns.voteCount,
+  ])) {
+    return CatalogSource.fragranticaFull;
+  }
   if (columns.containsAll([FragranticaColumns.name, FragranticaColumns.url])) {
     return CatalogSource.fragrantica;
   }
@@ -187,6 +209,81 @@ RawCatalogRow? parseFragranticaRow(Map<String, String> row) {
   );
 }
 
+int _bucketTotal(Map<String, String> row, List<String> columns) =>
+    columns.fold(0, (sum, c) => sum + _parseCount(row[c]));
+
+/// Rata-rata suara hanya dipercaya bila suaranya cukup; selain itu `null`.
+/// Skala mulai dari 1, jadi nilai 0 berarti data rusak.
+double? _votedAverage(
+  Map<String, String> row,
+  String average,
+  List<String> buckets,
+) {
+  if (_bucketTotal(row, buckets) < kMinAggregateVotes) return null;
+  final value = double.tryParse(row[average] ?? '');
+  return value == null || value < 1 ? null : value;
+}
+
+Seasons? _parseSeasons(Map<String, String> row) {
+  final votes = [
+    for (final s in FragranticaFullColumns.seasons) _parseCount(row[s]),
+  ];
+  final total = votes.fold(0, (a, b) => a + b);
+  if (total < kMinSeasonVotes) return null;
+  return (
+    winter: votes[0] / total,
+    spring: votes[1] / total,
+    summer: votes[2] / total,
+    autumn: votes[3] / total,
+  );
+}
+
+/// "citrus:100|green:41" -> [citrus, green], urutan dipertahankan.
+List<String> _weightedNames(String? value) => [
+  for (final part in (value ?? '').split('|'))
+    if (part.trim().isNotEmpty)
+      (part.contains(':') ? part.substring(0, part.lastIndexOf(':')) : part)
+          .trim()
+          .toLowerCase(),
+];
+
+RawCatalogRow? parseFragranticaFullRow(Map<String, String> row) {
+  final name = (row[FragranticaFullColumns.name] ?? '').trim();
+  final brand = (row[FragranticaFullColumns.brand] ?? '').trim();
+  if (name.isEmpty || brand.isEmpty) return null;
+  final year = int.tryParse(row[FragranticaFullColumns.year] ?? '');
+  final votes = _parseCount(row[FragranticaFullColumns.voteCount]);
+  return RawCatalogRow(
+    name: name,
+    brand: brand,
+    gender: kFragranticaFullGender[row[FragranticaFullColumns.gender]],
+    ratingValue: votes == 0
+        ? null
+        : double.tryParse(row[FragranticaFullColumns.ratingAvg] ?? ''),
+    ratingCount: votes,
+    year: year != null && year >= 1700 && year <= 2027 ? year : null,
+    longevity: _votedAverage(
+      row,
+      FragranticaFullColumns.longevityAvg,
+      FragranticaFullColumns.longevityBuckets,
+    ),
+    sillage: _votedAverage(
+      row,
+      FragranticaFullColumns.sillageAvg,
+      FragranticaFullColumns.sillageBuckets,
+    ),
+    seasons: _parseSeasons(row),
+    accords: _weightedNames(
+      row[FragranticaFullColumns.accords],
+    ).take(kMaxAccords).toList(),
+    notes: {
+      NoteLayer.top: _weightedNames(row[FragranticaFullColumns.notesTop]),
+      NoteLayer.middle: _weightedNames(row[FragranticaFullColumns.notesMiddle]),
+      NoteLayer.base: _weightedNames(row[FragranticaFullColumns.notesBase]),
+    },
+  );
+}
+
 RawCatalogRow? parseLocalRow(Map<String, String> row) {
   final name = (row[LocalColumns.name] ?? '').trim();
   final brand = (row[LocalColumns.brand] ?? '').trim();
@@ -245,6 +342,10 @@ BuiltPerfume buildFromRow(
   ratingCount: row.ratingCount,
   priceIdr: row.priceIdr,
   sizeMl: row.sizeMl,
+  year: row.year,
+  longevity: row.longevity,
+  sillage: row.sillage,
+  seasons: row.seasons,
   brandGroup: resolveBrandGroup(row.brand, row.country, overrides),
   accords: accords ?? row.accords,
   notes: row.notes,
@@ -302,6 +403,10 @@ List<BuiltPerfume> mergeCurated(
             ratingCount: existing.ratingCount,
             priceIdr: existing.priceIdr,
             sizeMl: existing.sizeMl,
+            year: existing.year,
+            longevity: existing.longevity,
+            sillage: existing.sillage,
+            seasons: existing.seasons,
             brandGroup: c.brandGroup,
             accords: c.accords,
             notes: c.notes,
@@ -357,6 +462,10 @@ List<BuiltPerfume> withoutUnusedNotes(List<BuiltPerfume> items) => [
           ratingCount: p.ratingCount,
           priceIdr: p.priceIdr,
           sizeMl: p.sizeMl,
+          year: p.year,
+          longevity: p.longevity,
+          sillage: p.sillage,
+          seasons: p.seasons,
           brandGroup: p.brandGroup,
           accords: p.accords,
           notes: const {},
@@ -384,6 +493,13 @@ Future<void> writeCatalog(CatalogDatabase db, List<BuiltPerfume> items) async {
               ratingCount: Value(p.ratingCount),
               priceIdr: Value(p.priceIdr),
               sizeMl: Value(p.sizeMl),
+              year: Value(p.year),
+              longevity: Value(p.longevity),
+              sillage: Value(p.sillage),
+              seasonWinter: Value(p.seasons?.winter),
+              seasonSpring: Value(p.seasons?.spring),
+              seasonSummer: Value(p.seasons?.summer),
+              seasonAutumn: Value(p.seasons?.autumn),
               brandGroup: p.brandGroup.name,
               isCurated: Value(p.isCurated),
               isPopular: Value(p.isPopular),
