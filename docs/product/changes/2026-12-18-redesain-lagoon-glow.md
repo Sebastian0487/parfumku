@@ -5,7 +5,7 @@
 | **ID / berkas** | `docs/product/changes/2026-12-18-redesain-lagoon-glow.md` |
 | **Tipe** | `Perombakan desain` |
 | **Pemohon** | pemilik proyek · **Tanggal:** 2026-12-18 · **Prioritas:** tinggi |
-| **Status** | `Dikerjakan` (Tahap 1 dimulai 2026-12-18) |
+| **Status** | `Dikerjakan` (semua tahap selesai 2026-12-18, menunggu uji pemohon) |
 | **Ukuran (diisi agent)** | besar: tema global, navigasi, Beranda, lalu semua layar, dikerjakan dalam 3 tahap |
 
 ## 1. Ringkasan dan Alasan
