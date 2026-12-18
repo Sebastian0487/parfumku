@@ -123,22 +123,27 @@ class RecapCardView extends StatelessWidget {
     );
     if (card != RecapCard.closing) return panel;
     return Column(
+      // Column centres non-flex children, which shrank the footer to the button width.
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
           child: RepaintBoundary(key: shareKey, child: panel),
         ),
         ColoredBox(
           color: background,
-          child: Padding(
-            padding: const EdgeInsets.all(AppTokens.spacingMd),
-            child: FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppTokens.surface,
-                foregroundColor: AppTokens.ink,
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.all(AppTokens.spacingMd),
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppTokens.surface,
+                  foregroundColor: AppTokens.ink,
+                ),
+                onPressed: onShare,
+                icon: const Icon(Icons.share_outlined),
+                label: const Text('Bagikan'),
               ),
-              onPressed: onShare,
-              icon: const Icon(Icons.share_outlined),
-              label: const Text('Bagikan'),
             ),
           ),
         ),
