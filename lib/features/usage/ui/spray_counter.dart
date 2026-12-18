@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/glow_button.dart';
+import '../../../core/widgets/round_icon_button.dart';
 import '../domain/usage_math.dart';
 
 class SprayCounter extends StatefulWidget {
@@ -62,7 +64,6 @@ class _SprayCounterState extends State<SprayCounter> {
   @override
   Widget build(BuildContext context) {
     final ml = spraysToMl(_count, widget.mlPerSpray);
-    final scheme = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -74,32 +75,29 @@ class _SprayCounterState extends State<SprayCounter> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            IconButton.outlined(
+            RoundIconButton(
               key: const Key('minusButton'),
               tooltip: 'Kurangi',
               onPressed: _count == 0 ? null : () => setState(() => _count--),
               icon: const Icon(Icons.remove),
             ),
             const SizedBox(width: AppTokens.spacingLg),
-            SizedBox.square(
-              dimension: AppTokens.sprayButtonSize,
-              child: FilledButton(
-                key: const Key('sprayButton'),
-                style: FilledButton.styleFrom(
-                  shape: const CircleBorder(),
-                  backgroundColor: scheme.primary,
-                ),
-                onPressed: () => setState(() => _count++),
-                child: const Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.water_drop_outlined, size: 36),
-                    Text('Semprot'),
-                  ],
-                ),
+            GlowButton(
+              key: const Key('sprayButton'),
+              variant: GlowButtonVariant.tangerine,
+              circle: true,
+              size: AppTokens.sprayButtonSize,
+              semanticLabel: 'Tambah satu semprot',
+              onPressed: () => setState(() => _count++),
+              child: const Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.water_drop_outlined, size: 36),
+                  Text('Semprot'),
+                ],
               ),
             ),
-            const SizedBox(width: AppTokens.spacingLg + 48),
+            const SizedBox(width: AppTokens.spacingLg + AppTokens.sizeTouch),
           ],
         ),
         const SizedBox(height: AppTokens.spacingMd),

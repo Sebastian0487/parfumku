@@ -33,9 +33,9 @@ class _CatalogPickerState extends ConsumerState<_CatalogPicker> {
       height: MediaQuery.of(context).size.height * 0.8,
       child: Padding(
         padding: EdgeInsets.only(
-          left: AppTokens.spacingMd,
-          right: AppTokens.spacingMd,
-          top: AppTokens.spacingMd,
+          left: AppTokens.gutter,
+          right: AppTokens.gutter,
+          top: AppTokens.spacingSm,
           bottom: MediaQuery.of(context).viewInsets.bottom,
         ),
         child: Column(

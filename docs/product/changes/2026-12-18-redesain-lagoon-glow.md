@@ -154,6 +154,16 @@ Tiap tahap diakhiri `flutter analyze` dan langkah uji manual; tahap berikutnya h
   - `app_theme.dart`: `TabBarTheme` (teal, tanpa garis bawah tebal), ikon chip terpilih putih, warna kontainer sekunder untuk tombol tonal.
 - **Diverifikasi:** `flutter analyze` bersih.
 
+**Tahap 3c (Profil, Preferensi, Pengaturan, sheet dan dialog), 2026-12-18:**
+- **Diubah:**
+  - `profile_screen.dart`: foto profil dibingkai cincin gradien teal berpendar; menu Preferensi dan Pengaturan jadi kartu dengan ikon gradien (`_MenuTile`).
+  - `home_prefs_screen.dart`: tiap slot Beranda berupa kartu; tombol aksi (botol, warna, latar) berupa kotak lembut dan "Simpan ubahan" bergradien teal; pilihan botol dan latar yang terpilih ditandai kartu putih bergaris teal 2,5px (bukan lagi isi terang dan garis ink).
+  - `settings_screen.dart`: bagian cadangan dalam kartu, tombol "Ganti data" di dialog impor berwarna `danger`.
+  - `spray_counter.dart`: tombol Semprot besar jadi `GlowButton` tangerine bulat 140px, tombol kurangi jadi `RoundIconButton` (key `sprayButton` dan `minusButton` tetap).
+  - `usage_history.dart`: tombol Hapus di dialog berwarna `danger`; `verdict_sheet.dart`, `sell_bottle_sheet.dart`, `catalog_picker_sheet.dart`, `perfume_detail_screen.dart` (sheet tambah botol): margin sheet 18px.
+- **Tidak diubah:** `calibrate_dialog.dart`, `spray_sheet.dart`, dan dialog lain; sudah mengikuti tema (dialog radius 28, tombol pil).
+- **Diverifikasi:** `flutter analyze` bersih.
+
 
 ## 10. Persetujuan
 

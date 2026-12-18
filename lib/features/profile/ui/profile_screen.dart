@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../../core/db/db_providers.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/glow_card.dart';
 import '../../../core/widgets/section_header.dart';
 import 'profile_avatar.dart';
 import 'profile_providers.dart';
@@ -85,14 +86,30 @@ class ProfileScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Profil')),
       body: ListView(
-        padding: const EdgeInsets.all(AppTokens.spacingMd),
+        padding: const EdgeInsets.all(AppTokens.gutter),
         children: [
           Center(
             child: GestureDetector(
               onTap: () => _pickPhoto(context, ref),
-              child: const ProfileAvatar(radius: 48),
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: AppTokens.gBrand,
+                  boxShadow: AppTokens.glowBrand,
+                ),
+                child: Container(
+                  padding: const EdgeInsets.all(3),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppTokens.surface,
+                  ),
+                  child: const ProfileAvatar(radius: 48),
+                ),
+              ),
             ),
           ),
+          const SizedBox(height: AppTokens.spacingSm),
           TextButton(
             onPressed: () => _pickPhoto(context, ref),
             child: const Text('Ganti foto'),
@@ -122,22 +139,73 @@ class ProfileScreen extends ConsumerWidget {
             ),
           ),
           const SectionHeader('Lainnya'),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.tune),
-            title: const Text('Preferensi Beranda'),
-            subtitle: const Text('Parfum dan bentuk botol yang tampil'),
-            trailing: const Icon(Icons.chevron_right),
+          _MenuTile(
+            icon: Icons.tune,
+            gradient: AppTokens.gBrandDeep,
+            title: 'Preferensi Beranda',
+            subtitle: 'Parfum dan bentuk botol yang tampil',
             onTap: () => context.push('/preferensi'),
           ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.settings_outlined),
-            title: const Text('Pengaturan & cadangan data'),
-            subtitle: const Text('Asal merek favorit, pengingat, ekspor/impor'),
-            trailing: const Icon(Icons.chevron_right),
+          const SizedBox(height: AppTokens.spacing12),
+          _MenuTile(
+            icon: Icons.settings_outlined,
+            gradient: AppTokens.gLeaf,
+            title: 'Pengaturan & cadangan data',
+            subtitle: 'Asal merek favorit, pengingat, ekspor/impor',
             onTap: () => context.push('/pengaturan'),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MenuTile extends StatelessWidget {
+  const _MenuTile({
+    required this.icon,
+    required this.gradient,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Gradient gradient;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return GlowCard(
+      onTap: onTap,
+      padding: const EdgeInsets.all(AppTokens.spacing12),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              gradient: gradient,
+              borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+            ),
+            child: Icon(icon, color: AppTokens.onBrand),
+          ),
+          const SizedBox(width: AppTokens.spacing12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: text.titleSmall),
+                Text(
+                  subtitle,
+                  style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right, color: AppTokens.inkMuted),
         ],
       ),
     );

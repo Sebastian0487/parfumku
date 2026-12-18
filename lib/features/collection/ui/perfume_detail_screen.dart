@@ -28,12 +28,11 @@ class PerfumeDetailScreen extends ConsumerWidget {
       isScrollControlled: true,
       builder: (sheetContext) => Padding(
         padding: EdgeInsets.only(
-          left: AppTokens.spacingMd,
-          right: AppTokens.spacingMd,
-          top: AppTokens.spacingMd,
+          left: AppTokens.gutter,
+          right: AppTokens.gutter,
+          top: AppTokens.spacingSm,
           bottom:
-              MediaQuery.of(sheetContext).viewInsets.bottom +
-              AppTokens.spacingMd,
+              MediaQuery.of(sheetContext).viewInsets.bottom + AppTokens.gutter,
         ),
         child: SingleChildScrollView(
           child: BottleForm(

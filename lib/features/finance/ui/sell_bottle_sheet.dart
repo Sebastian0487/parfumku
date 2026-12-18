@@ -58,10 +58,10 @@ class _SellSheetState extends ConsumerState<_SellSheet> {
     final b = widget.bottle;
     return Padding(
       padding: EdgeInsets.only(
-        left: AppTokens.spacingMd,
-        right: AppTokens.spacingMd,
-        top: AppTokens.spacingMd,
-        bottom: MediaQuery.of(context).viewInsets.bottom + AppTokens.spacingMd,
+        left: AppTokens.gutter,
+        right: AppTokens.gutter,
+        top: AppTokens.spacingSm,
+        bottom: MediaQuery.of(context).viewInsets.bottom + AppTokens.gutter,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

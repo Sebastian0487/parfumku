@@ -30,7 +30,7 @@ class _UsageHistory extends ConsumerWidget {
     final logs = ref.watch(bottleUsageProvider(bottleId)).value ?? const [];
     return ListView(
       controller: controller,
-      padding: const EdgeInsets.all(AppTokens.spacingMd),
+      padding: const EdgeInsets.all(AppTokens.gutter),
       children: [
         Text(
           'Riwayat pemakaian',
@@ -59,6 +59,10 @@ class _UsageHistory extends ConsumerWidget {
                         child: const Text('Batal'),
                       ),
                       FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppTokens.danger,
+                          shadowColor: AppTokens.danger,
+                        ),
                         onPressed: () => Navigator.pop(c, true),
                         child: const Text('Hapus'),
                       ),
