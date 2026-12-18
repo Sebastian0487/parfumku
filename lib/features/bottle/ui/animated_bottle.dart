@@ -72,34 +72,36 @@ class _AnimatedBottleState extends State<AnimatedBottle>
           curve: Curves.easeOutCubic,
           builder: (context, value, _) => AnimatedBuilder(
             animation: _wave,
-            builder: (context, _) => CustomPaint(
-              painter: BottlePainter(
-                shape: widget.shape,
-                fraction: value,
-                color: widget.color,
-                wavePhase: _wave.value * 2 * pi,
-              ),
-              child: !widget.showPercent
-                  ? null
-                  : Align(
-                      alignment: const Alignment(0, 0.25),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppTokens.spacingSm + 2,
-                          vertical: AppTokens.spacingXs,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppTokens.surface,
-                          borderRadius: BorderRadius.circular(999),
-                          boxShadow: AppTokens.shadowSoft,
-                        ),
-                        child: Text(
-                          '$percent%',
-                          style: Theme.of(context).textTheme.titleLarge
-                              ?.copyWith(fontWeight: FontWeight.w700),
+            builder: (context, _) => RepaintBoundary(
+              child: CustomPaint(
+                painter: BottlePainter(
+                  shape: widget.shape,
+                  fraction: value,
+                  color: widget.color,
+                  wavePhase: _wave.value * 2 * pi,
+                ),
+                child: !widget.showPercent
+                    ? null
+                    : Align(
+                        alignment: const Alignment(0, 0.25),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppTokens.spacingSm + 2,
+                            vertical: AppTokens.spacingXs,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppTokens.surface,
+                            borderRadius: BorderRadius.circular(999),
+                            boxShadow: AppTokens.shadowSoft,
+                          ),
+                          child: Text(
+                            '$percent%',
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(fontWeight: FontWeight.w700),
+                          ),
                         ),
                       ),
-                    ),
+              ),
             ),
           ),
         ),

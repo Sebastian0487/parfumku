@@ -160,9 +160,11 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                   clipBehavior: Clip.none,
                   children: [
                     Positioned.fill(
-                      child: _Stage(
-                        color: heroLiquidColor(current),
-                        art: heroArtPath(current),
+                      child: RepaintBoundary(
+                        child: _Stage(
+                          color: heroLiquidColor(current),
+                          art: heroArtPath(current),
+                        ),
                       ),
                     ),
                     Positioned.fill(
