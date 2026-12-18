@@ -143,6 +143,17 @@ Tiap tahap diakhiri `flutter analyze` dan langkah uji manual; tahap berikutnya h
 - **Diubah:** `collection_screen.dart` dan `perfume_detail_screen.dart` (kartu `GlowCard`, tombol Tambah dan Tambah botol jadi `GlowButton` tangerine berteks `ink`, margin 18px, tombol Hapus di dialog berwarna `danger`), `add_perfume_screen.dart` (`SearchField`, hasil cari berupa list tile dengan ikon gradien, key `catalogSearchField` tetap), `remaining_bar.dart` (bar pil 10px), `empty_state.dart` (ikon tetes di lingkaran lembut), `accord_picker.dart` (angka urutan terbaca di chip terpilih), `app_theme.dart` (warna label chip terpilih lewat `WidgetStateColor`).
 - **Diverifikasi:** `flutter analyze` bersih.
 
+**Tahap 3b (Coba, Keuangan, Rekap, Insight), 2026-12-18:**
+- **Diubah:**
+  - `app_card.dart`: kini membungkus `GlowCard` putih, sehingga semua kartu isi (Beranda, Coba, Keuangan, Insight) berbayangan lembut tanpa garis tepi.
+  - `perfume_summary.dart`: ikon aroma di kiri; dipakai tab Ide dan Mau dicoba.
+  - `try_list_tab.dart`, `ideas_tab.dart`: margin 18px; `catalog_picker_sheet.dart`: `SearchField`.
+  - `finance_screen.dart`: ringkasan jadi kartu teal dengan angka bersih besar (Syne), transaksi jadi kartu dengan ikon gradien (hijau daun untuk penjualan, tangerine untuk belanja).
+  - `recap_cards.dart`, `recap_screen.dart`: bidang warna dengan dua lingkaran halo lembut, angka besar Syne, tombol Bagikan putih, bar cerita berbentuk pil.
+  - `dna_card.dart`, `balance_card.dart`, `idle_bottle_card.dart`, `scent_profile_screen.dart`: `GlowCard` dan ikon dalam lingkaran lembut.
+  - `app_theme.dart`: `TabBarTheme` (teal, tanpa garis bawah tebal), ikon chip terpilih putih, warna kontainer sekunder untuk tombol tonal.
+- **Diverifikasi:** `flutter analyze` bersih.
+
 
 ## 10. Persetujuan
 

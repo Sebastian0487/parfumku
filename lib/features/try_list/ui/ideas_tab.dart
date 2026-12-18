@@ -31,9 +31,9 @@ class _IdeasTabState extends ConsumerState<IdeasTab> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(
-            AppTokens.spacingMd,
+            AppTokens.gutter,
             AppTokens.spacingSm,
-            AppTokens.spacingMd,
+            AppTokens.gutter,
             0,
           ),
           child: SegmentedButton<bool>(
@@ -61,8 +61,8 @@ class _IdeasTabState extends ConsumerState<IdeasTab> {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(
-        horizontal: AppTokens.spacingMd,
-        vertical: AppTokens.spacingSm,
+        horizontal: AppTokens.gutter,
+        vertical: AppTokens.spacing12,
       ),
       child: Row(
         children: [
@@ -102,9 +102,14 @@ class _IdeasTabState extends ConsumerState<IdeasTab> {
       );
     }
     return ListView.separated(
-      padding: const EdgeInsets.all(AppTokens.spacingMd),
+      padding: const EdgeInsets.fromLTRB(
+        AppTokens.gutter,
+        0,
+        AppTokens.gutter,
+        AppTokens.spacingLg,
+      ),
       itemCount: items.length,
-      separatorBuilder: (_, _) => const SizedBox(height: AppTokens.spacingSm),
+      separatorBuilder: (_, _) => const SizedBox(height: AppTokens.spacing12),
       itemBuilder: (context, i) => _IdeaCard(items[i]),
     );
   }

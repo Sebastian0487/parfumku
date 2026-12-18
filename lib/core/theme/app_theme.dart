@@ -30,6 +30,8 @@ ThemeData buildAppTheme() {
         onPrimaryContainer: AppTokens.brandDeep,
         secondary: AppTokens.leaf,
         onSecondary: AppTokens.onBrand,
+        secondaryContainer: AppTokens.surfaceTint,
+        onSecondaryContainer: AppTokens.brandDeep,
         tertiary: AppTokens.tangerine,
         onTertiary: AppTokens.onBrand,
         error: AppTokens.danger,
@@ -179,9 +181,26 @@ ThemeData buildAppTheme() {
         18,
         FontWeight.w500,
       ).copyWith(color: AppTokens.onBrand),
+      iconTheme: IconThemeData(
+        size: 18,
+        color: WidgetStateColor.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? AppTokens.onBrand
+              : AppTokens.ink,
+        ),
+      ),
       checkmarkColor: AppTokens.onBrand,
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
       shape: pill,
+    ),
+    tabBarTheme: TabBarThemeData(
+      labelColor: AppTokens.brandDeep,
+      unselectedLabelColor: AppTokens.inkMuted,
+      indicatorColor: AppTokens.brand,
+      indicatorSize: TabBarIndicatorSize.label,
+      dividerColor: AppTokens.line,
+      labelStyle: _sans(15, 20, FontWeight.w600),
+      unselectedLabelStyle: _sans(15, 20, FontWeight.w500),
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(

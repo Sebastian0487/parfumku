@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/db_providers.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/search_field.dart';
 import '../../collection/ui/collection_providers.dart';
 
 Future<void> showCatalogPickerSheet(BuildContext context) {
@@ -39,14 +40,12 @@ class _CatalogPickerState extends ConsumerState<_CatalogPicker> {
         ),
         child: Column(
           children: [
-            TextField(
+            SearchField(
               autofocus: true,
-              decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search),
-                labelText: 'Cari parfum yang mau dicoba',
-              ),
+              hintText: 'Cari parfum yang mau dicoba',
               onChanged: (v) => setState(() => _query = v),
             ),
+            const SizedBox(height: AppTokens.spacingSm),
             Expanded(
               child: results.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
