@@ -126,16 +126,21 @@ class _GlowButtonState extends State<GlowButton> {
                 : BorderRadius.circular(AppTokens.radiusPill),
             boxShadow: shadows,
           ),
-          alignment: Alignment.center,
-          child: DefaultTextStyle.merge(
-            style: TextStyle(
-              color: foreground,
-              fontWeight: FontWeight.w600,
-              fontSize: 15,
-            ),
-            child: IconTheme.merge(
-              data: IconThemeData(color: foreground),
-              child: widget.child,
+          // Align (not Container.alignment) so a loose parent such as the
+          // Scaffold FAB slot gets a shrink-wrapped button, not a full-screen one.
+          child: Align(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: DefaultTextStyle.merge(
+              style: TextStyle(
+                color: foreground,
+                fontWeight: FontWeight.w600,
+                fontSize: 15,
+              ),
+              child: IconTheme.merge(
+                data: IconThemeData(color: foreground),
+                child: widget.child,
+              ),
             ),
           ),
         ),
