@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 
 import 'app_tokens.dart';
 
-TextStyle _sans(double size, double lineHeight, FontWeight weight) =>
-    TextStyle(
-      fontFamily: AppTokens.fontFamily,
-      fontSize: size,
-      height: lineHeight / size,
-      fontWeight: weight,
-    );
+TextStyle _sans(double size, double lineHeight, FontWeight weight) => TextStyle(
+  fontFamily: AppTokens.fontFamily,
+  fontSize: size,
+  height: lineHeight / size,
+  fontWeight: weight,
+);
 
 TextStyle _display(double size, double lineHeight, double tracking) =>
     TextStyle(
@@ -169,11 +168,17 @@ ThemeData buildAppTheme() {
       selectedShadowColor: glowShadow,
       side: BorderSide.none,
       labelStyle: _sans(13, 18, FontWeight.w500).copyWith(
-        color: AppTokens.ink,
+        color: WidgetStateColor.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? AppTokens.onBrand
+              : AppTokens.ink,
+        ),
       ),
-      secondaryLabelStyle: _sans(13, 18, FontWeight.w500).copyWith(
-        color: AppTokens.onBrand,
-      ),
+      secondaryLabelStyle: _sans(
+        13,
+        18,
+        FontWeight.w500,
+      ).copyWith(color: AppTokens.onBrand),
       checkmarkColor: AppTokens.onBrand,
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
       shape: pill,
@@ -223,9 +228,11 @@ ThemeData buildAppTheme() {
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppTokens.ink,
-      contentTextStyle: _sans(14, 22, FontWeight.w500).copyWith(
-        color: AppTokens.bg,
-      ),
+      contentTextStyle: _sans(
+        14,
+        22,
+        FontWeight.w500,
+      ).copyWith(color: AppTokens.bg),
       actionTextColor: AppTokens.amber,
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(

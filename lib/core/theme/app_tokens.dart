@@ -24,6 +24,7 @@ abstract final class AppTokens {
   static const Color amber = Color(0xFFFFB075);
   static const Color amberDeep = Color(0xFFFF9448);
   static const Color gold = Color(0xFFF2C879);
+
   /// Garis tepi tutup botol di atas panggung terang (gold terlalu pucat di sana).
   static const Color goldDeep = Color(0xFFB7862F);
 
@@ -56,6 +57,7 @@ abstract final class AppTokens {
     end: Alignment.bottomRight,
     colors: [brandLight, brandDeep],
   );
+
   /// Teal yang cukup gelap di seluruh bidang, untuk teks putih (>= 4,8:1).
   static const LinearGradient gBrandDeep = LinearGradient(
     begin: Alignment.topLeft,

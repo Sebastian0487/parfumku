@@ -36,7 +36,11 @@ class AccordPicker extends StatelessWidget {
           FilterChip(
             label: Text(accord),
             avatar: selected.contains(accord)
-                ? CircleAvatar(child: Text('${selected.indexOf(accord) + 1}'))
+                ? CircleAvatar(
+                    backgroundColor: AppTokens.onBrand,
+                    foregroundColor: AppTokens.brandDeep,
+                    child: Text('${selected.indexOf(accord) + 1}'),
+                  )
                 : null,
             showCheckmark: false,
             selected: selected.contains(accord),

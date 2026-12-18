@@ -138,6 +138,11 @@ Tiap tahap diakhiri `flutter analyze` dan langkah uji manual; tahap berikutnya h
 - **Test lama disesuaikan:** `test/app/shell_test.dart` mencari tab lewat `InkWell` berlabel, bukan `NavigationBar`. Tidak dijalankan.
 - **Belum dikerjakan:** garis putus-putus badge level dan chip kaca di puncak lengkung (tidak ada di Beranda sekarang, bukan bagian PRD ini).
 - **Diverifikasi:** `flutter analyze` bersih.
+**Tahap 3a (Koleksi, detail parfum, tambah parfum), 2026-12-18:**
+- **Dibuat:** `lib/core/widgets/search_field.dart` (kolom cari pil 54px), `lib/features/collection/ui/perfume_badge.dart` (ikon kotak 52px bergradien warna keluarga aroma + `perfumeColor`).
+- **Diubah:** `collection_screen.dart` dan `perfume_detail_screen.dart` (kartu `GlowCard`, tombol Tambah dan Tambah botol jadi `GlowButton` tangerine berteks `ink`, margin 18px, tombol Hapus di dialog berwarna `danger`), `add_perfume_screen.dart` (`SearchField`, hasil cari berupa list tile dengan ikon gradien, key `catalogSearchField` tetap), `remaining_bar.dart` (bar pil 10px), `empty_state.dart` (ikon tetes di lingkaran lembut), `accord_picker.dart` (angka urutan terbaca di chip terpilih), `app_theme.dart` (warna label chip terpilih lewat `WidgetStateColor`).
+- **Diverifikasi:** `flutter analyze` bersih.
+
 
 ## 10. Persetujuan
 
