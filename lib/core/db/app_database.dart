@@ -1,5 +1,8 @@
 import 'package:drift/drift.dart';
 
+import '../catalog/search_key.dart';
+import '../catalog/stable_catalog_id.dart';
+
 part 'app_database.g.dart';
 
 @DataClassName('PerfumeRow')
@@ -127,7 +130,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -135,9 +138,27 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.createTable(perfumeOccasions);
       if (from < 3) await m.createTable(tryItems);
+      if (from < 4) await migrateToStableCatalogIds();
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
   );
+
+  /// Nomor katalog lama berupa urutan yang bergeser tiap katalog dibangun
+  /// ulang. Parfum koleksi dihitung ulang dari nama dan merek; daftar Coba
+  /// tidak menyimpan keduanya sehingga dikosongkan.
+  Future<void> migrateToStableCatalogIds() async {
+    for (final p in await select(perfumes).get()) {
+      if (p.catalogId == null) continue;
+      await (update(perfumes)..where((t) => t.id.equals(p.id))).write(
+        PerfumesCompanion(
+          catalogId: Value(
+            stableCatalogId(foldForSearch('${p.name} ${p.brand}')),
+          ),
+        ),
+      );
+    }
+    await delete(tryItems).go();
+  }
 }

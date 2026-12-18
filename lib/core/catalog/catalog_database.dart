@@ -2,7 +2,7 @@ import 'package:drift/drift.dart';
 
 part 'catalog_database.g.dart';
 
-const kCatalogVersion = 4;
+const kCatalogVersion = 5;
 
 @DataClassName('CatalogPerfumeRow')
 @TableIndex(name: 'idx_catalog_search', columns: {#searchKey})

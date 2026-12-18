@@ -4,6 +4,7 @@ import 'package:csv/csv.dart';
 import 'package:drift/drift.dart';
 import 'package:parfum_application_1/core/catalog/catalog_database.dart';
 import 'package:parfum_application_1/core/catalog/search_key.dart';
+import 'package:parfum_application_1/core/catalog/stable_catalog_id.dart';
 import 'package:parfum_application_1/core/domain/scent.dart';
 
 import 'csv_mapping.dart';
@@ -479,12 +480,22 @@ List<BuiltPerfume> withoutUnusedNotes(List<BuiltPerfume> items) => [
 ];
 
 Future<void> writeCatalog(CatalogDatabase db, List<BuiltPerfume> items) async {
+  final seenIds = <int, String>{};
   await db.transaction(() async {
     for (final p in items) {
+      final stableId = stableCatalogId(p.key);
+      final clash = seenIds[stableId];
+      if (clash != null) {
+        throw StateError(
+          'Nomor katalog bertabrakan: "$clash" dan "${p.key}" ($stableId)',
+        );
+      }
+      seenIds[stableId] = p.key;
       final id = await db
           .into(db.catalogPerfumes)
           .insert(
             CatalogPerfumesCompanion.insert(
+              id: Value(stableId),
               name: p.name,
               brand: p.brand,
               country: Value(p.country),

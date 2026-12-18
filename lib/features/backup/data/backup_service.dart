@@ -7,6 +7,9 @@ import '../../../core/db/app_database.dart';
 const kBackupAppId = 'parfum';
 const kTableSinceVersion = {'perfume_occasions': 2, 'try_items': 3};
 
+/// Cadangan sebelum versi ini membawa nomor katalog urut yang sudah tidak berlaku.
+const kStableCatalogIdSince = 4;
+
 class BackupFormatException implements Exception {
   const BackupFormatException(this.message);
 
@@ -61,12 +64,15 @@ class BackupService {
         await _db.delete(table).go();
       }
       for (final (name, table, _) in _tables) {
-        await _db.batch((b) => b.insertAll(table, parsed[name]!));
+        await _db.batch((b) => b.insertAll(table, parsed.tables[name]!));
+      }
+      if (parsed.version < kStableCatalogIdSince) {
+        await _db.migrateToStableCatalogIds();
       }
     });
   }
 
-  Map<String, List<Insertable>> _parse(String json) {
+  ({int version, Map<String, List<Insertable>> tables}) _parse(String json) {
     final Object? decoded;
     try {
       decoded = jsonDecode(json);
@@ -104,6 +110,6 @@ class BackupService {
         throw BackupFormatException('Data $name di cadangan rusak.');
       }
     }
-    return result;
+    return (version: version, tables: result);
   }
 }
