@@ -20,12 +20,7 @@ void main() {
       expect(find.text(label), findsWidgets);
     }
 
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Koleksi'),
-      ),
-    );
+    await tester.tap(find.widgetWithText(InkWell, 'Koleksi'));
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 50)),
     );

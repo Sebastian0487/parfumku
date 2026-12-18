@@ -217,12 +217,12 @@ class BottlePainter extends CustomPainter {
     final half = p.collarHalf;
     final fill = Paint()..color = AppTokens.surface.withValues(alpha: 0.85);
     final line = Paint()
-      ..color = AppTokens.gold
+      ..color = AppTokens.goldDeep
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6 * k
       ..strokeJoin = StrokeJoin.round;
     final hair = Paint()
-      ..color = AppTokens.gold.withValues(alpha: 0.6)
+      ..color = AppTokens.goldDeep.withValues(alpha: 0.6)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.9 * k;
 
@@ -313,7 +313,7 @@ class BottlePainter extends CustomPainter {
     final cx = w / 2;
     final fill = Paint()..color = AppTokens.surface.withValues(alpha: 0.85);
     final line = Paint()
-      ..color = AppTokens.gold
+      ..color = AppTokens.goldDeep
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6 * k
       ..strokeJoin = StrokeJoin.round;
@@ -371,7 +371,7 @@ class BottlePainter extends CustomPainter {
     final nozzle = Offset(cx, actuator.top + actuator.height * 0.38);
     canvas
       ..drawCircle(nozzle, 0.022 * w, line)
-      ..drawCircle(nozzle, 1.6 * k, Paint()..color = AppTokens.gold);
+      ..drawCircle(nozzle, 1.6 * k, Paint()..color = AppTokens.goldDeep);
   }
 
   @override

@@ -128,6 +128,17 @@ Tiap tahap diakhiri `flutter analyze` dan langkah uji manual; tahap berikutnya h
 - **Keputusan agent:** gradien tombol dan kartu teal memakai `brand`→`brandDeep` (`gBrandDeep`), bukan `brandLight`→`brandDeep` di mockup, supaya teks putih lolos kontras 4,5:1. Tombol tangerine berteks `ink` (putih di tangerine hanya 3,0:1). `FilledButton` bawaan jadi pil teal dengan bayangan berwarna (bukan gradien).
 - **Diverifikasi:** `flutter analyze` bersih. Aplikasi dan test tidak dijalankan.
 
+**Tahap 2 (cangkang dan Beranda), 2026-12-18:**
+- **Dibuat:** `lib/core/widgets/round_icon_button.dart` (tombol ikon bulat putih 42px, area sentuh 44px).
+- **Diubah:**
+  - `shell.dart`: navigasi pil putih melayang 18px dari tepi dengan `shadowNav`. Tab aktif berupa lingkaran `gLeaf` berpendar dengan ikon putih. Tombol Semprot (`GlowButton` tangerine 72px) menonjol setengah di atas pil, hanya di Beranda, dan perilakunya tidak berubah. Bar menyisakan ruang sendiri, jadi isi layar tidak tertutup.
+  - `home_hero.dart`: tombol preferensi dan tombol berikutnya jadi `RoundIconButton`. Panggung lengkung berupa gradien vertikal dari warna cairan (selalu lebih terang dari cairan) dengan glow sewarna cairan, foto aroma tetap. Penanda halaman aktif berwarna teal. Kartu koleksi kosong tanpa garis tepi.
+  - `animated_bottle.dart` dan `bottle_painter.dart`: badge persen putih dengan bayangan lembut; garis tutup botol memakai `goldDeep` (token baru, `gold` LGDS terlalu pucat di panggung terang).
+  - `recap_home_card.dart`: kartu progres teal (`GlowCard` tone brand). `home_screen.dart`: margin layar 18px.
+- **Test lama disesuaikan:** `test/app/shell_test.dart` mencari tab lewat `InkWell` berlabel, bukan `NavigationBar`. Tidak dijalankan.
+- **Belum dikerjakan:** garis putus-putus badge level dan chip kaca di puncak lengkung (tidak ada di Beranda sekarang, bukan bagian PRD ini).
+- **Diverifikasi:** `flutter analyze` bersih.
+
 ## 10. Persetujuan
 
 - **Disetujui oleh:** pemohon · **Tanggal:** 2026-12-18
