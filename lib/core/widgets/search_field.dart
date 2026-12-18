@@ -23,34 +23,26 @@ class SearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     const pill = OutlineInputBorder(
       borderRadius: BorderRadius.all(Radius.circular(AppTokens.radiusPill)),
-      borderSide: BorderSide.none,
+      borderSide: BorderSide(color: AppTokens.line),
     );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppTokens.radiusPill),
-        boxShadow: AppTokens.shadowSoft,
-      ),
-      child: TextField(
-        key: fieldKey,
-        controller: controller,
-        autofocus: autofocus,
-        onChanged: onChanged,
-        style: Theme.of(context).textTheme.bodyMedium,
-        decoration: InputDecoration(
-          hintText: hintText,
-          prefixIcon: const Icon(Icons.search, color: AppTokens.inkMuted),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.spacingMd,
-            vertical: 16,
-          ),
-          border: pill,
-          enabledBorder: pill,
-          focusedBorder: const OutlineInputBorder(
-            borderRadius: BorderRadius.all(
-              Radius.circular(AppTokens.radiusPill),
-            ),
-            borderSide: BorderSide(color: AppTokens.brandDeep, width: 2),
-          ),
+    return TextField(
+      key: fieldKey,
+      controller: controller,
+      autofocus: autofocus,
+      onChanged: onChanged,
+      style: Theme.of(context).textTheme.bodyMedium,
+      decoration: InputDecoration(
+        hintText: hintText,
+        prefixIcon: const Icon(Icons.search, color: AppTokens.inkMuted),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppTokens.spacingMd,
+          vertical: 16,
+        ),
+        border: pill,
+        enabledBorder: pill,
+        focusedBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(AppTokens.radiusPill)),
+          borderSide: BorderSide(color: AppTokens.brandDeep, width: 2),
         ),
       ),
     );

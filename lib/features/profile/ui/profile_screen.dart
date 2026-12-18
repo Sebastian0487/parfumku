@@ -96,7 +96,6 @@ class ProfileScreen extends ConsumerWidget {
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: AppTokens.gBrand,
-                  boxShadow: AppTokens.glowBrand,
                 ),
                 child: Container(
                   padding: const EdgeInsets.all(3),

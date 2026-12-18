@@ -14,10 +14,6 @@ const _destinations = [
   ('assets/icon/wallet.png', 'Keuangan'),
 ];
 
-const _activeGlow = [
-  BoxShadow(color: Color(0x662E9142), offset: Offset(0, 6), blurRadius: 12),
-];
-
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
@@ -56,7 +52,6 @@ class AppShell extends ConsumerWidget {
                   decoration: BoxDecoration(
                     gradient: selected ? AppTokens.gLeaf : null,
                     shape: BoxShape.circle,
-                    boxShadow: selected ? _activeGlow : const [],
                   ),
                   child: ImageIcon(
                     AssetImage(icon),
@@ -104,7 +99,7 @@ class AppShell extends ConsumerWidget {
                   decoration: BoxDecoration(
                     color: AppTokens.surface,
                     borderRadius: BorderRadius.circular(AppTokens.radiusPill),
-                    boxShadow: AppTokens.shadowNav,
+                    border: Border.all(color: AppTokens.line),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(

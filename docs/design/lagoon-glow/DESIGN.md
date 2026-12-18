@@ -23,6 +23,8 @@ Jika sebuah layar memenuhi sebagian besar daftar ini, itu Lagoon Glow:
 7. Judul dan angka besar memakai Syne 700 (lebar, berkarakter), semua teks lain Onest 400 sampai 700.
 8. Bahasa Indonesia santai, kalimat pendek, tanpa emoji di antarmuka.
 
+> **Revisi 2026-12-18 (permintaan pemilik, berlaku di aplikasi Parfumku):** glow dan bayangan berwarna di kartu, tombol, chip, kolom cari, dan navigasi dihapus karena terbaca seperti bawaan AI. Bayangan hanya dipakai di sekitar benda utama (glow panggung, lantai, pantulan, lencana persen). Pemisah kartu putih dari latar memakai garis rambut `line` 1px. Bagian "Bayangan" dan token `glow-*` di bawah dan di `tokens.json` adalah desain asal dan tidak dipakai di kode.
+
 ## Prinsip
 
 1. **Benda utama adalah bintangnya.** Satu layar, satu benda. Warna panggung mengikuti warna benda itu, bukan sebaliknya.

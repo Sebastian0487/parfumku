@@ -61,7 +61,6 @@ class _UsageHistory extends ConsumerWidget {
                       FilledButton(
                         style: FilledButton.styleFrom(
                           backgroundColor: AppTokens.danger,
-                          shadowColor: AppTokens.danger,
                         ),
                         onPressed: () => Navigator.pop(c, true),
                         child: const Text('Hapus'),

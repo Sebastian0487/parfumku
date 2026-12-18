@@ -92,7 +92,7 @@ class _AnimatedBottleState extends State<AnimatedBottle>
                           decoration: BoxDecoration(
                             color: AppTokens.surface,
                             borderRadius: BorderRadius.circular(999),
-                            boxShadow: AppTokens.shadowSoft,
+                            boxShadow: AppTokens.shadowBottle,
                           ),
                           child: Text(
                             '$percent%',

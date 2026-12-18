@@ -4,7 +4,7 @@ import '../theme/app_tokens.dart';
 
 enum GlowTone { plain, brand, leaf, tangerine, berry }
 
-/// Kartu LGDS: putih dengan bayangan lembut, atau gradien dengan glow sewarna.
+/// Kartu LGDS: putih dengan garis rambut `line`, atau gradien. Tanpa bayangan.
 /// Teks di atas gradien terang (leaf, tangerine, berry) memakai `ink` agar
 /// lolos kontras; di atas teal gelap memakai putih.
 class GlowCard extends StatelessWidget {
@@ -31,14 +31,6 @@ class GlowCard extends StatelessWidget {
     GlowTone.berry => AppTokens.gBerry,
   };
 
-  List<BoxShadow> get _shadows => switch (tone) {
-    GlowTone.plain => AppTokens.shadowSoft,
-    GlowTone.brand => AppTokens.glowBrand,
-    GlowTone.leaf => AppTokens.glowLeaf,
-    GlowTone.tangerine => AppTokens.glowTangerine,
-    GlowTone.berry => AppTokens.glowBerry,
-  };
-
   Color get _foreground => switch (tone) {
     GlowTone.brand => AppTokens.onBrand,
     _ => AppTokens.ink,
@@ -52,7 +44,7 @@ class GlowCard extends StatelessWidget {
         color: _gradient == null ? AppTokens.surface : null,
         gradient: _gradient,
         borderRadius: shape,
-        boxShadow: _shadows,
+        border: _gradient == null ? Border.all(color: AppTokens.line) : null,
       ),
       child: Material(
         type: MaterialType.transparency,

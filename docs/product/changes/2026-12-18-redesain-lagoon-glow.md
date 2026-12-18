@@ -164,6 +164,12 @@ Tiap tahap diakhiri `flutter analyze` dan langkah uji manual; tahap berikutnya h
 - **Tidak diubah:** `calibrate_dialog.dart`, `spray_sheet.dart`, dan dialog lain; sudah mengikuti tema (dialog radius 28, tombol pil).
 - **Diverifikasi:** `flutter analyze` bersih.
 
+**Revisi bayangan, 2026-12-18 (permintaan pemohon):**
+- Semua glow dan bayangan berwarna dihapus dari kartu, tombol (`GlowButton`, `FilledButton`), chip, kolom cari, tombol ikon, navigasi pil, tab aktif, dan cincin foto profil. Pemisah dari latar krem berupa garis rambut `line` 1px (kartu putih, pil nav, chip, kolom cari, tombol ikon bulat, kartu kosong).
+- Bayangan yang tersisa hanya di sekitar botol: glow panggung Beranda (warna cairan), lantai dan pantulan botol (`bottle_painter.dart`), dan lencana persen (`AppTokens.shadowBottle`).
+- Token `shadow-*` dan `glow-*` dihapus dari `app_tokens.dart`. Catatan revisi ditambahkan di `docs/design/lagoon-glow/DESIGN.md`.
+- Kriteria penerimaan "tanpa bayangan abu/hitam" dan "bayangan sewarna benda" digantikan oleh revisi ini.
+
 
 ## 10. Persetujuan
 

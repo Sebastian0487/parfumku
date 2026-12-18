@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
 
-/// Tombol ikon LGDS: lingkaran putih 42px dengan shadow-soft, area sentuh 44px.
+/// Tombol ikon LGDS: lingkaran putih 42px dengan garis rambut, area sentuh 44px.
 class RoundIconButton extends StatelessWidget {
   const RoundIconButton({
     super.key,
@@ -21,10 +21,10 @@ class RoundIconButton extends StatelessWidget {
       dimension: AppTokens.sizeTouch,
       child: Center(
         child: DecoratedBox(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppTokens.surface,
             shape: BoxShape.circle,
-            boxShadow: AppTokens.shadowSoft,
+            border: Border.all(color: AppTokens.line),
           ),
           child: IconButton(
             tooltip: tooltip,

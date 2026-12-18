@@ -67,8 +67,6 @@ ThemeData buildAppTheme() {
   final cardShape = RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(AppTokens.radiusLg),
   );
-  const softShadow = Color(0x330B8074);
-  const glowShadow = Color(0x990B8074);
 
   OutlineInputBorder field(Color color, [double width = 1.5]) =>
       OutlineInputBorder(
@@ -104,11 +102,10 @@ ThemeData buildAppTheme() {
       titleTextStyle: _display(24, 30, -0.24).copyWith(color: AppTokens.ink),
     ),
     cardTheme: CardThemeData(
-      elevation: 3,
+      elevation: 0,
       color: AppTokens.surface,
-      shadowColor: softShadow,
       surfaceTintColor: Colors.transparent,
-      shape: cardShape,
+      shape: cardShape.copyWith(side: const BorderSide(color: AppTokens.line)),
       margin: EdgeInsets.zero,
     ),
     dialogTheme: DialogThemeData(
@@ -133,8 +130,7 @@ ThemeData buildAppTheme() {
         foregroundColor: AppTokens.onBrand,
         disabledBackgroundColor: AppTokens.surfaceTint,
         disabledForegroundColor: AppTokens.inkFaint,
-        elevation: 4,
-        shadowColor: glowShadow,
+        elevation: 0,
         minimumSize: const Size(48, AppTokens.sizeButton),
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.spacingLg),
         shape: pill,
@@ -166,11 +162,9 @@ ThemeData buildAppTheme() {
       selectedColor: AppTokens.brand,
       secondarySelectedColor: AppTokens.brand,
       disabledColor: AppTokens.surfaceTint,
-      elevation: 2,
+      elevation: 0,
       pressElevation: 0,
-      shadowColor: softShadow,
-      selectedShadowColor: glowShadow,
-      side: BorderSide.none,
+      side: const BorderSide(color: AppTokens.line),
       labelStyle: _sans(13, 18, FontWeight.w500).copyWith(
         color: WidgetStateColor.resolveWith(
           (s) => s.contains(WidgetState.selected)
@@ -233,8 +227,8 @@ ThemeData buildAppTheme() {
     searchBarTheme: SearchBarThemeData(
       backgroundColor: const WidgetStatePropertyAll(AppTokens.surface),
       surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
-      shadowColor: const WidgetStatePropertyAll(softShadow),
-      elevation: const WidgetStatePropertyAll(3),
+      elevation: const WidgetStatePropertyAll(0),
+      side: const WidgetStatePropertyAll(BorderSide(color: AppTokens.line)),
       shape: const WidgetStatePropertyAll(pill),
       constraints: const BoxConstraints(minHeight: 54),
       hintStyle: WidgetStatePropertyAll(
@@ -244,7 +238,7 @@ ThemeData buildAppTheme() {
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
       backgroundColor: AppTokens.tangerine,
       foregroundColor: AppTokens.onBrand,
-      elevation: 6,
+      elevation: 0,
       shape: CircleBorder(),
     ),
     snackBarTheme: SnackBarThemeData(

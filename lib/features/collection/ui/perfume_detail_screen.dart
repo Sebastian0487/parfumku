@@ -72,10 +72,7 @@ class PerfumeDetailScreen extends ConsumerWidget {
             child: const Text('Batal'),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: AppTokens.danger,
-              shadowColor: AppTokens.danger,
-            ),
+            style: FilledButton.styleFrom(backgroundColor: AppTokens.danger),
             onPressed: () => Navigator.pop(c, true),
             child: const Text('Hapus'),
           ),

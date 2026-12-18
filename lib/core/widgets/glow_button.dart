@@ -56,28 +56,9 @@ class _GlowButtonState extends State<GlowButton> {
     GlowButtonVariant.glass => AppTokens.leafDeep,
   };
 
-  List<BoxShadow> get _glow => switch (widget.variant) {
-    GlowButtonVariant.brand => AppTokens.glowBrand,
-    GlowButtonVariant.tangerine => AppTokens.glowTangerine,
-    GlowButtonVariant.glass => AppTokens.shadowGlassButton,
-    GlowButtonVariant.soft => const [],
-  };
-
   @override
   Widget build(BuildContext context) {
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final shadows = !_enabled
-        ? const <BoxShadow>[]
-        : _down
-        ? [
-            for (final s in _glow)
-              BoxShadow(
-                color: s.color,
-                offset: Offset(0, s.offset.dy / 3),
-                blurRadius: s.blurRadius / 2,
-              ),
-          ]
-        : _glow;
     final foreground = _enabled ? _foreground : AppTokens.inkFaint;
 
     return Semantics(
@@ -124,7 +105,6 @@ class _GlowButtonState extends State<GlowButton> {
             borderRadius: widget.circle
                 ? null
                 : BorderRadius.circular(AppTokens.radiusPill),
-            boxShadow: shadows,
           ),
           // Align (not Container.alignment) so a loose parent such as the
           // Scaffold FAB slot gets a shrink-wrapped button, not a full-screen one.

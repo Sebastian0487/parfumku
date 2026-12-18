@@ -135,7 +135,6 @@ class RecapCardView extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: AppTokens.surface,
                 foregroundColor: AppTokens.ink,
-                shadowColor: Colors.transparent,
               ),
               onPressed: onShare,
               icon: const Icon(Icons.share_outlined),

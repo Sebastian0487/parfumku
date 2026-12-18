@@ -91,32 +91,10 @@ abstract final class AppTokens {
     colors: [Color(0x000A7468), Color(0xFF055750)],
   );
 
-  static const List<BoxShadow> shadowSoft = [
-    BoxShadow(color: Color(0x220B8074), offset: Offset(0, 6), blurRadius: 14),
-  ];
-  static const List<BoxShadow> shadowNav = [
-    BoxShadow(color: Color(0x3A0B8074), offset: Offset(0, 10), blurRadius: 24),
-  ];
-  static const List<BoxShadow> glowBrand = [
-    BoxShadow(color: Color(0x660B8074), offset: Offset(0, 12), blurRadius: 20),
-  ];
-  static const List<BoxShadow> glowLeaf = [
-    BoxShadow(color: Color(0x662E9142), offset: Offset(0, 14), blurRadius: 22),
-  ];
-  static const List<BoxShadow> glowTangerine = [
-    BoxShadow(color: Color(0x66F26B21), offset: Offset(0, 12), blurRadius: 18),
-  ];
-  static const List<BoxShadow> glowBerry = [
-    BoxShadow(color: Color(0x66F0568F), offset: Offset(0, 12), blurRadius: 18),
-  ];
-  static const List<BoxShadow> glowFab = [
-    BoxShadow(color: Color(0x99F26B21), offset: Offset(0, 10), blurRadius: 20),
-  ];
-  static const List<BoxShadow> glowStage = [
-    BoxShadow(color: Color(0x660B8074), offset: Offset(0, 16), blurRadius: 26),
-  ];
-  static const List<BoxShadow> shadowGlassButton = [
-    BoxShadow(color: Color(0x550F4A22), offset: Offset(0, 6), blurRadius: 14),
+  /// Satu-satunya bayangan token: lencana persen di botol. Bayangan lain hanya
+  /// di sekitar botol (panggung dan lantai), tidak di kartu, tombol, atau nav.
+  static const List<BoxShadow> shadowBottle = [
+    BoxShadow(color: Color(0x2E2B1A12), offset: Offset(0, 6), blurRadius: 14),
   ];
 
   static const String fontFamily = 'Onest';

@@ -352,7 +352,7 @@ class _EmptyHero extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppTokens.surface,
         borderRadius: BorderRadius.circular(AppTokens.radiusXl),
-        boxShadow: AppTokens.shadowSoft,
+        border: Border.all(color: AppTokens.line),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
