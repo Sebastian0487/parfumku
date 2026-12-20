@@ -104,6 +104,10 @@ abstract final class AppTokens {
   static const double radiusXl = 28;
   static const double radiusPill = 999;
 
+  /// Sudut kolom isian, chip, tombol segmen, dan kolom cari: lembut tapi
+  /// tidak sampai pil.
+  static const double radiusField = 12;
+
   static const double strokeBottle = 2.2;
 
   static const double sizeTouch = 44;

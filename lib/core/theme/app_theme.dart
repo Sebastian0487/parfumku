@@ -68,9 +68,13 @@ ThemeData buildAppTheme() {
     borderRadius: BorderRadius.circular(AppTokens.radiusLg),
   );
 
+  final fieldShape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(AppTokens.radiusField),
+  );
+
   OutlineInputBorder field(Color color, [double width = 1.5]) =>
       OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusField),
         borderSide: BorderSide(color: color, width: width),
       );
 
@@ -187,7 +191,7 @@ ThemeData buildAppTheme() {
       ),
       checkmarkColor: AppTokens.onBrand,
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-      shape: pill,
+      shape: fieldShape,
     ),
     tabBarTheme: TabBarThemeData(
       labelColor: AppTokens.brandDeep,
@@ -211,6 +215,7 @@ ThemeData buildAppTheme() {
               : AppTokens.ink,
         ),
         side: const WidgetStatePropertyAll(BorderSide(color: AppTokens.line)),
+        shape: WidgetStatePropertyAll(fieldShape),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
@@ -229,7 +234,7 @@ ThemeData buildAppTheme() {
       surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
       elevation: const WidgetStatePropertyAll(0),
       side: const WidgetStatePropertyAll(BorderSide(color: AppTokens.line)),
-      shape: const WidgetStatePropertyAll(pill),
+      shape: WidgetStatePropertyAll(fieldShape),
       constraints: const BoxConstraints(minHeight: 54),
       hintStyle: WidgetStatePropertyAll(
         _sans(14, 22, FontWeight.w400).copyWith(color: AppTokens.inkMuted),

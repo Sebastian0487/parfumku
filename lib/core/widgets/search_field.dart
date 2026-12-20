@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
 
-/// Kolom cari LGDS: pil putih 54px, tanpa garis tepi, bayangan lembut.
+/// Kolom cari LGDS: putih 54px, sudut `radiusField`, garis tepi tipis.
 class SearchField extends StatelessWidget {
   const SearchField({
     super.key,
@@ -21,8 +21,8 @@ class SearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const pill = OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(AppTokens.radiusPill)),
+    const rounded = OutlineInputBorder(
+      borderRadius: BorderRadius.all(Radius.circular(AppTokens.radiusField)),
       borderSide: BorderSide(color: AppTokens.line),
     );
     return TextField(
@@ -38,10 +38,10 @@ class SearchField extends StatelessWidget {
           horizontal: AppTokens.spacingMd,
           vertical: 16,
         ),
-        border: pill,
-        enabledBorder: pill,
+        border: rounded,
+        enabledBorder: rounded,
         focusedBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppTokens.radiusPill)),
+          borderRadius: BorderRadius.all(Radius.circular(AppTokens.radiusField)),
           borderSide: BorderSide(color: AppTokens.brandDeep, width: 2),
         ),
       ),
