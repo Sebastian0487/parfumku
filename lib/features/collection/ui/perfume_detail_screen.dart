@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/db/db_providers.dart';
 import '../../../core/domain/scent.dart';
@@ -9,6 +10,7 @@ import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/glow_button.dart';
 import '../../../core/widgets/glow_card.dart';
 import '../../../core/widgets/section_header.dart';
+import '../../bottle/ui/bottle_share_sheet.dart';
 import '../../finance/ui/sell_bottle_sheet.dart';
 import '../../today/ui/occasion_editor.dart';
 import '../../usage/ui/bottle_usage_section.dart';
@@ -106,6 +108,20 @@ class PerfumeDetailScreen extends ConsumerWidget {
           appBar: AppBar(
             title: Text(p.perfumeName),
             actions: [
+              IconButton(
+                tooltip: 'Bandingkan dengan…',
+                icon: const Icon(Icons.compare_arrows),
+                onPressed: () => context.push('/bandingkan?a=$perfumeId'),
+              ),
+              IconButton(
+                tooltip: 'Bagikan kartu botol',
+                icon: const Icon(Icons.share_outlined),
+                onPressed: () => showBottleShareSheet(
+                  context,
+                  ref,
+                  bottles.firstWhere((b) => b.isActive, orElse: () => p),
+                ),
+              ),
               IconButton(
                 tooltip: 'Hapus parfum',
                 icon: const Icon(Icons.delete_outline),

@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../usage/ui/spray_sheet.dart';
+import '../../weather/ui/weather_providers.dart';
+import '../../weather/ui/weather_widgets.dart';
+import '../domain/day_part.dart';
 import '../domain/occasion.dart';
 import '../domain/today_picker.dart';
 import 'today_providers.dart';
@@ -17,10 +20,21 @@ class TodayCard extends ConsumerStatefulWidget {
 
 class _TodayCardState extends ConsumerState<TodayCard> {
   Occasion? _occasion;
+  bool _tomorrow = false;
 
   @override
   Widget build(BuildContext context) {
-    final result = ref.watch(todayProvider(_occasion));
+    final days = ref.watch(weatherDaysProvider);
+    final hasTomorrow = days?.tomorrow != null;
+    final showTomorrow = _tomorrow && hasTomorrow;
+    final summary = showTomorrow ? days?.tomorrow : days?.today;
+    final weatherResult = summary == null
+        ? null
+        : ref.watch(
+            weatherPicksProvider((tomorrow: showTomorrow, occasion: _occasion)),
+          );
+    final TodayResult result =
+        weatherResult ?? ref.watch(todayProvider(_occasion));
     final text = Theme.of(context).textTheme;
     return AppCard(
       child: Column(
@@ -41,6 +55,29 @@ class _TodayCardState extends ConsumerState<TodayCard> {
             ],
           ),
           const SizedBox(height: AppTokens.spacingSm),
+          if (summary != null) ...[
+            if (hasTomorrow)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppTokens.spacingXs),
+                child: SegmentedButton<bool>(
+                  showSelectedIcon: false,
+                  segments: const [
+                    ButtonSegment(value: false, label: Text('Hari ini')),
+                    ButtonSegment(value: true, label: Text('Besok')),
+                  ],
+                  selected: {showTomorrow},
+                  onSelectionChanged: (s) => setState(() => _tomorrow = s.first),
+                ),
+              ),
+            WeatherSummaryHeader(summary: summary),
+          ] else ...[
+            if (dayPartOf(DateTime.now()) != DayPart.sore)
+              Text(
+                'Disesuaikan dengan waktu: ${dayPartOf(DateTime.now()).label} hari',
+                style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+              ),
+            const WeatherEnableTile(),
+          ],
           if (result.allUsedToday)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: AppTokens.spacingSm),

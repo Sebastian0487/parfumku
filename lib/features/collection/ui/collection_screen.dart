@@ -25,7 +25,16 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
   Widget build(BuildContext context) {
     final snapshots = ref.watch(bottleSnapshotsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Koleksi')),
+      appBar: AppBar(
+        title: const Text('Koleksi'),
+        actions: [
+          IconButton(
+            tooltip: 'Bandingkan parfum',
+            icon: const Icon(Icons.compare_arrows),
+            onPressed: () => context.push('/bandingkan'),
+          ),
+        ],
+      ),
       floatingActionButton: GlowButton(
         variant: GlowButtonVariant.tangerine,
         onPressed: () => context.push('/koleksi/tambah'),

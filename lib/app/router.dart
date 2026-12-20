@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/collection/ui/add_perfume_screen.dart';
+import '../features/compare/ui/compare_screen.dart';
 import '../features/collection/ui/collection_screen.dart';
 import '../features/collection/ui/perfume_detail_screen.dart';
 import '../features/finance/ui/finance_screen.dart';
@@ -61,6 +62,12 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(
       path: '/profil-aroma',
       builder: (_, _) => const ScentProfileScreen(),
+    ),
+    GoRoute(
+      path: '/bandingkan',
+      builder: (_, state) => CompareScreen(
+        initialPerfumeId: int.tryParse(state.uri.queryParameters['a'] ?? ''),
+      ),
     ),
     GoRoute(path: '/pengaturan', builder: (_, _) => const SettingsScreen()),
     GoRoute(path: '/profil', builder: (_, _) => const ProfileScreen()),

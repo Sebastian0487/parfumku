@@ -10,9 +10,11 @@ import '../../recommendation/ui/recommendation_providers.dart';
 import '../../usage/domain/usage_entry.dart';
 import '../../usage/ui/usage_providers.dart';
 import '../../bottle/ui/animated_bottle.dart';
+import '../../bottle/ui/bottle_share_sheet.dart';
 import '../../profile/ui/profile_avatar.dart';
 import '../../profile/ui/profile_providers.dart';
 import '../domain/home_slots.dart';
+import 'hero_stage.dart';
 
 class HomeHero extends ConsumerStatefulWidget {
   const HomeHero({super.key});
@@ -112,6 +114,13 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                 ),
               ),
             ),
+            if (current != null)
+              RoundIconButton(
+                tooltip: 'Bagikan kartu botol',
+                icon: const Icon(Icons.share_outlined),
+                onPressed: () =>
+                    showBottleShareSheet(context, ref, current.bottle),
+              ),
             RoundIconButton(
               tooltip: 'Preferensi Beranda',
               icon: const Icon(Icons.tune),
@@ -161,7 +170,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                   children: [
                     Positioned.fill(
                       child: RepaintBoundary(
-                        child: _Stage(
+                        child: HeroStage(
                           color: heroLiquidColor(current),
                           art: heroArtPath(current),
                         ),
@@ -231,94 +240,6 @@ int _spraysToday(List<UsageEntryWithBottle> usage) {
   return usage
       .where((u) => !u.entry.usedAt.isBefore(start))
       .fold(0, (sum, u) => sum + u.entry.sprays);
-}
-
-/// Soft arch "stage" behind the bottle, tinted from the liquid colour.
-class _Stage extends StatelessWidget {
-  const _Stage({required this.color, this.art});
-
-  final Color color;
-  final String? art;
-
-  @override
-  Widget build(BuildContext context) {
-    // Light at the top, a little deeper at the floor, always lighter than the
-    // liquid so the bottle keeps reading against it.
-    final top = Color.lerp(color, AppTokens.bg, 0.84)!;
-    final bottom = Color.lerp(color, AppTokens.bg, 0.58)!;
-    const shape = BorderRadius.vertical(
-      top: Radius.circular(999),
-      bottom: Radius.circular(AppTokens.radiusXl),
-    );
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: FractionallySizedBox(
-        widthFactor: 0.9,
-        heightFactor: 1,
-        child: AnimatedContainer(
-          duration: AppTokens.durLiquid,
-          curve: Curves.easeOutCubic,
-          decoration: BoxDecoration(
-            borderRadius: shape,
-            boxShadow: [
-              BoxShadow(
-                color: color.withValues(alpha: 0.4),
-                offset: const Offset(0, 16),
-                blurRadius: 26,
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: shape,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                AnimatedContainer(
-                  duration: AppTokens.durLiquid,
-                  curve: Curves.easeOutCubic,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [top, bottom],
-                    ),
-                  ),
-                ),
-                AnimatedSwitcher(
-                  duration: AppTokens.durLiquid,
-                  // Default switcher layout is loose; the photo must cover the stage.
-                  layoutBuilder: (top, previous) => Stack(
-                    fit: StackFit.expand,
-                    children: [...previous, ?top],
-                  ),
-                  child: art == null
-                      ? const SizedBox.shrink()
-                      : Image.asset(
-                          art!,
-                          key: ValueKey(art),
-                          fit: BoxFit.cover,
-                          // No file yet for this key: keep the plain stage.
-                          errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                        ),
-                ),
-                if (art != null)
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [bottom.withValues(alpha: 0), bottom],
-                        stops: const [0.78, 1],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class _HeroBottle extends StatelessWidget {
@@ -414,7 +335,7 @@ class _ArcTextPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Matches _Stage: 90% wide, arch radius = half its width, top at y=0.
+    // Matches HeroStage: 90% wide, arch radius = half its width, top at y=0.
     final r = size.width * 0.45;
     final center = Offset(size.width / 2, r);
     final radius = r + 6;
