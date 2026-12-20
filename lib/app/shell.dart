@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/theme/app_tokens.dart';
-import '../core/widgets/press_button.dart';
+import '../core/widgets/glow_button.dart';
 import '../features/home/ui/spray_action.dart';
 import '../features/profile/ui/profile_providers.dart';
 
@@ -23,6 +23,10 @@ class AppShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final onHome = shell.currentIndex == 0;
     final hasHero = ref.watch(currentHeroEntryProvider) != null;
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final dur = reduce ? Duration.zero : AppTokens.durNav;
+    // Half of the spray button rises above the pill, so the bar reserves it.
+    final fabRise = onHome ? AppTokens.sprayFabSize / 2 : 0.0;
 
     Widget item(int i) {
       final (icon, label) = _destinations[i];
@@ -34,41 +38,41 @@ class AppShell extends ConsumerWidget {
           label: label,
           excludeSemantics: true,
           child: InkWell(
-            borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+            borderRadius: BorderRadius.circular(AppTokens.radiusLg),
             onTap: () => shell.goBranch(i, initialLocation: selected),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                vertical: AppTokens.spacingSm,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AnimatedContainer(
-                    duration: AppTokens.durNav,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selected ? AppTokens.pear : Colors.transparent,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: ImageIcon(
-                      AssetImage(icon),
-                      color: selected ? AppTokens.ink : AppTokens.inkMuted,
-                    ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AnimatedContainer(
+                  duration: dur,
+                  curve: Curves.easeOutCubic,
+                  width: 40,
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    gradient: selected ? AppTokens.gLeaf : null,
+                    shape: BoxShape.circle,
                   ),
-                  const SizedBox(height: 2),
-                  Text(
+                  child: ImageIcon(
+                    AssetImage(icon),
+                    size: 22,
+                    color: selected ? AppTokens.onBrand : AppTokens.inkMuted,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
                     label,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 11,
+                      height: 16 / 11,
                       fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                       color: selected ? AppTokens.ink : AppTokens.inkMuted,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -77,41 +81,81 @@ class AppShell extends ConsumerWidget {
 
     return Scaffold(
       body: shell,
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: onHome
-          ? PressButton(
-              key: const Key('sprayFab'),
-              circle: true,
-              size: AppTokens.sprayFabSize,
-              semanticLabel: 'Semprot parfum utama',
-              onPressed: hasHero ? () => sprayHeroOnce(context, ref) : null,
-              onLongPress: hasHero
-                  ? () => openHeroSpraySheet(context, ref)
-                  : null,
-              child: const ImageIcon(
-                AssetImage('assets/icon/perfume-spray.png'),
-                size: 30,
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: AnimatedContainer(
+          duration: dur,
+          curve: Curves.easeOutCubic,
+          height: AppTokens.sizeNav + AppTokens.gutter + fabRise,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned(
+                left: AppTokens.gutter,
+                right: AppTokens.gutter,
+                bottom: AppTokens.gutter,
+                height: AppTokens.sizeNav,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppTokens.surface,
+                    borderRadius: BorderRadius.circular(AppTokens.radiusPill),
+                    border: Border.all(color: AppTokens.line),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppTokens.spacingSm,
+                    ),
+                    child: Row(
+                      children: [
+                        item(0),
+                        item(1),
+                        AnimatedContainer(
+                          duration: dur,
+                          curve: Curves.easeOutCubic,
+                          width: onHome ? AppTokens.sprayFabSize + 8 : 0,
+                        ),
+                        item(2),
+                        item(3),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-            )
-          : null,
-      bottomNavigationBar: BottomAppBar(
-        color: AppTokens.card,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        padding: const EdgeInsets.symmetric(horizontal: AppTokens.spacingSm),
-        shape: onHome ? const CircularNotchedRectangle() : null,
-        notchMargin: 8,
-        child: Row(
-          children: [
-            item(0),
-            item(1),
-            AnimatedContainer(
-              duration: AppTokens.durNav,
-              width: onHome ? AppTokens.sprayFabSize + AppTokens.spacingMd : 0,
-            ),
-            item(2),
-            item(3),
-          ],
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: AnimatedSwitcher(
+                    duration: dur,
+                    transitionBuilder: (child, anim) => ScaleTransition(
+                      scale: anim,
+                      child: FadeTransition(opacity: anim, child: child),
+                    ),
+                    child: onHome
+                        ? GlowButton(
+                            key: const Key('sprayFab'),
+                            variant: GlowButtonVariant.brand,
+                            circle: true,
+                            size: AppTokens.sprayFabSize,
+                            semanticLabel: 'Semprot parfum utama',
+                            onPressed: hasHero
+                                ? () => sprayHeroOnce(context, ref)
+                                : null,
+                            onLongPress: hasHero
+                                ? () => openHeroSpraySheet(context, ref)
+                                : null,
+                            child: const ImageIcon(
+                              AssetImage('assets/icon/perfume-spray.png'),
+                              size: 30,
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

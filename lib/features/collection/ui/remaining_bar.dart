@@ -22,8 +22,8 @@ class RemainingBar extends StatelessWidget {
         ),
         const SizedBox(height: AppTokens.spacingXs),
         ClipRRect(
-          borderRadius: BorderRadius.circular(AppTokens.radiusSm),
-          child: LinearProgressIndicator(value: fraction, minHeight: 8),
+          borderRadius: BorderRadius.circular(AppTokens.radiusPill),
+          child: LinearProgressIndicator(value: fraction, minHeight: 10),
         ),
       ],
     );

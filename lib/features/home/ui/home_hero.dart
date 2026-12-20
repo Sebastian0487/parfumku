@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/round_icon_button.dart';
 import '../../recommendation/ui/recommendation_providers.dart';
 import '../../usage/domain/usage_entry.dart';
 import '../../usage/ui/usage_providers.dart';
@@ -111,7 +112,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                 ),
               ),
             ),
-            IconButton(
+            RoundIconButton(
               tooltip: 'Preferensi Beranda',
               icon: const Icon(Icons.tune),
               onPressed: () => context.push('/preferensi'),
@@ -140,10 +141,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                     current.bottle.perfumeName,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: text.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      height: 1.1,
-                    ),
+                    style: text.headlineSmall?.copyWith(height: 1.1),
                   ),
                   Text(
                     current.bottle.brand,
@@ -162,9 +160,11 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                   clipBehavior: Clip.none,
                   children: [
                     Positioned.fill(
-                      child: _Stage(
-                        color: heroLiquidColor(current),
-                        art: heroArtPath(current),
+                      child: RepaintBoundary(
+                        child: _Stage(
+                          color: heroLiquidColor(current),
+                          art: heroArtPath(current),
+                        ),
                       ),
                     ),
                     Positioned.fill(
@@ -180,11 +180,8 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                     if (entries.length > 1)
                       Align(
                         alignment: Alignment.centerRight,
-                        child: IconButton.outlined(
+                        child: RoundIconButton(
                           tooltip: 'Parfum berikutnya',
-                          style: IconButton.styleFrom(
-                            backgroundColor: AppTokens.card,
-                          ),
                           icon: const ImageIcon(
                             AssetImage('assets/icon/swipe-right.png'),
                           ),
@@ -195,7 +192,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                 ),
         ),
         // Reserved for upcoming info under the bottle.
-        if (current != null) const SizedBox(height: 44),
+        if (current != null) const SizedBox(height: AppTokens.spacingMd),
         if (entries.length > 1)
           Padding(
             padding: const EdgeInsets.only(top: AppTokens.spacingSm),
@@ -209,7 +206,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                     width: i == index ? 22 : 8,
                     height: 8,
                     decoration: BoxDecoration(
-                      color: i == index ? AppTokens.ink : AppTokens.edge,
+                      color: i == index ? AppTokens.brand : AppTokens.inkFaint,
                       borderRadius: BorderRadius.circular(999),
                     ),
                   ),
@@ -245,52 +242,78 @@ class _Stage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tint = Color.lerp(color, AppTokens.paper, 0.72)!;
+    // Light at the top, a little deeper at the floor, always lighter than the
+    // liquid so the bottle keeps reading against it.
+    final top = Color.lerp(color, AppTokens.bg, 0.84)!;
+    final bottom = Color.lerp(color, AppTokens.bg, 0.58)!;
+    const shape = BorderRadius.vertical(
+      top: Radius.circular(999),
+      bottom: Radius.circular(AppTokens.radiusXl),
+    );
     return Align(
       alignment: Alignment.bottomCenter,
       child: FractionallySizedBox(
         widthFactor: 0.9,
         heightFactor: 1,
-        child: ClipRRect(
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(999),
-            bottom: Radius.circular(AppTokens.radiusLg),
+        child: AnimatedContainer(
+          duration: AppTokens.durLiquid,
+          curve: Curves.easeOutCubic,
+          decoration: BoxDecoration(
+            borderRadius: shape,
+            boxShadow: [
+              BoxShadow(
+                color: color.withValues(alpha: 0.4),
+                offset: const Offset(0, 16),
+                blurRadius: 26,
+              ),
+            ],
           ),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              AnimatedContainer(
-                duration: AppTokens.durLiquid,
-                curve: Curves.easeOutCubic,
-                color: tint,
-              ),
-              AnimatedSwitcher(
-                duration: AppTokens.durLiquid,
-                // Default switcher layout is loose; the photo must cover the stage.
-                layoutBuilder: (top, previous) =>
-                    Stack(fit: StackFit.expand, children: [...previous, ?top]),
-                child: art == null
-                    ? const SizedBox.shrink()
-                    : Image.asset(
-                        art!,
-                        key: ValueKey(art),
-                        fit: BoxFit.cover,
-                        // No file yet for this key: keep the plain stage.
-                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                      ),
-              ),
-              if (art != null)
-                DecoratedBox(
+          child: ClipRRect(
+            borderRadius: shape,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                AnimatedContainer(
+                  duration: AppTokens.durLiquid,
+                  curve: Curves.easeOutCubic,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [tint.withValues(alpha: 0), tint],
-                      stops: const [0.78, 1],
+                      colors: [top, bottom],
                     ),
                   ),
                 ),
-            ],
+                AnimatedSwitcher(
+                  duration: AppTokens.durLiquid,
+                  // Default switcher layout is loose; the photo must cover the stage.
+                  layoutBuilder: (top, previous) => Stack(
+                    fit: StackFit.expand,
+                    children: [...previous, ?top],
+                  ),
+                  child: art == null
+                      ? const SizedBox.shrink()
+                      : Image.asset(
+                          art!,
+                          key: ValueKey(art),
+                          fit: BoxFit.cover,
+                          // No file yet for this key: keep the plain stage.
+                          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                        ),
+                ),
+                if (art != null)
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [bottom.withValues(alpha: 0), bottom],
+                        stops: const [0.78, 1],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -327,9 +350,9 @@ class _EmptyHero extends StatelessWidget {
       height: AppTokens.heroBottleHeight * 0.7,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppTokens.card,
-        borderRadius: BorderRadius.circular(AppTokens.radiusLg),
-        border: Border.all(color: AppTokens.edge, width: 1.5),
+        color: AppTokens.surface,
+        borderRadius: BorderRadius.circular(AppTokens.radiusXl),
+        border: Border.all(color: AppTokens.line),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

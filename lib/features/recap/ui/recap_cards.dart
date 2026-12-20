@@ -98,33 +98,73 @@ class RecapCardView extends StatelessWidget {
       ),
     };
 
+    const halo = Color(0x1FFFFFFF);
     final panel = ColoredBox(
       color: background,
-      child: Padding(
-        padding: const EdgeInsets.all(AppTokens.spacingXl),
-        child: Center(child: content),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          const Positioned(
+            top: -70,
+            right: -60,
+            child: _Halo(size: 220, color: halo),
+          ),
+          const Positioned(
+            bottom: -90,
+            left: -70,
+            child: _Halo(size: 260, color: halo),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(AppTokens.spacingXl),
+            child: Center(child: content),
+          ),
+        ],
       ),
     );
     if (card != RecapCard.closing) return panel;
     return Column(
+      // Column centres non-flex children, which shrank the footer to the button width.
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
           child: RepaintBoundary(key: shareKey, child: panel),
         ),
         ColoredBox(
           color: background,
-          child: Padding(
-            padding: const EdgeInsets.all(AppTokens.spacingMd),
-            child: FilledButton.icon(
-              onPressed: onShare,
-              icon: const Icon(Icons.share_outlined),
-              label: const Text('Bagikan'),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.all(AppTokens.spacingMd),
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppTokens.surface,
+                  foregroundColor: AppTokens.ink,
+                ),
+                onPressed: onShare,
+                icon: const Icon(Icons.share_outlined),
+                label: const Text('Bagikan'),
+              ),
             ),
           ),
         ),
       ],
     );
   }
+}
+
+class _Halo extends StatelessWidget {
+  const _Halo({required this.size, required this.color});
+
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: DecoratedBox(
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    ),
+  );
 }
 
 class _Lines extends StatelessWidget {
@@ -149,10 +189,7 @@ class _Lines extends StatelessWidget {
         const SizedBox(height: AppTokens.spacingMd),
         Text(
           big,
-          style: text.displaySmall?.copyWith(
-            color: color,
-            fontWeight: FontWeight.bold,
-          ),
+          style: text.displaySmall?.copyWith(color: color),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: AppTokens.spacingMd),

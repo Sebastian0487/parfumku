@@ -78,13 +78,15 @@ flutter:
     - assets/scent/
 
   fonts:
-    - family: Outfit
+    - family: Onest
       fonts:
-        - asset: assets/fonts/Outfit-Medium.ttf
+        - asset: assets/fonts/Onest-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Onest-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Outfit-SemiBold.ttf
+        - asset: assets/fonts/Onest-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Outfit-Bold.ttf
+        - asset: assets/fonts/Onest-Bold.ttf
           weight: 700
 
   # To add assets to your application, add an assets section, like this:

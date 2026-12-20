@@ -125,6 +125,17 @@ class CatalogRepository {
           ratingCount: r.ratingCount,
           priceIdr: r.priceIdr,
           sizeMl: r.sizeMl,
+          year: r.year,
+          longevity: r.longevity,
+          sillage: r.sillage,
+          seasons: r.seasonWinter == null
+              ? null
+              : (
+                  winter: r.seasonWinter!,
+                  spring: r.seasonSpring!,
+                  summer: r.seasonSummer!,
+                  autumn: r.seasonAutumn!,
+                ),
           popularityScore: r.popularityScore,
           isPopular: r.isPopular,
           accordsInferred: r.accordsInferred,

@@ -1,0 +1,27 @@
+<!-- @dsCard group="Navigation" height=200 subtitle="Pil melayang dengan lingkaran aktif dan tombol aksi" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+  body { margin: 0; padding: 40px 24px 24px; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+  .wrap { position: relative; max-width: 354px; margin: 0 auto; }
+  .nav { height: 66px; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-nav); display: flex; align-items: center; justify-content: space-around; padding: 0 8px; }
+  .item { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; border: 0; background: transparent; }
+  .item.on { background: var(--g-brand); box-shadow: var(--glow-brand); }
+  .gap { width: 72px; }
+  .ring { position: absolute; left: 50%; top: -30px; width: 90px; height: 90px; margin-left: -45px; border-radius: 50%; background: var(--bg); }
+  .fab { position: absolute; left: 50%; top: -21px; width: 72px; height: 72px; margin-left: -36px; border-radius: 50%; border: 0; background: var(--g-tangerine); box-shadow: var(--glow-fab); display: grid; place-items: center; }
+  .fab i { width: 28px; height: 28px; border-radius: 9px; background: #fff; display: block; position: relative; }
+  .fab i::before { content: ""; position: absolute; left: 7px; top: -10px; width: 14px; height: 10px; border-radius: 5px 5px 2px 2px; background: #fff; }
+  .g { width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 6px; display: block; }
+  .on .g { border-color: #fff; background: #fff; }
+</style>
+<div class="wrap">
+  <div class="ring"></div>
+  <div class="nav">
+    <button class="item on" aria-label="Beranda"><span class="g"></span></button>
+    <button class="item" aria-label="Koleksi"><span class="g"></span></button>
+    <span class="gap"></span>
+    <button class="item" aria-label="Favorit"><span class="g"></span></button>
+    <button class="item" aria-label="Profil"><span class="g"></span></button>
+  </div>
+  <button class="fab" aria-label="Semprot"><i></i></button>
+</div>

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/db/db_providers.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/glow_card.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../bottle/domain/bottle_shape.dart';
 import '../../bottle/domain/scent_art.dart';
@@ -168,7 +169,7 @@ class _HomePrefsScreenState extends ConsumerState<HomePrefsScreen> {
       body: perfumes.isEmpty
           ? const EmptyState(message: 'Tambah parfum ke koleksi dulu.')
           : ListView(
-              padding: const EdgeInsets.all(AppTokens.spacingMd),
+              padding: const EdgeInsets.all(AppTokens.gutter),
               children: [
                 Text(
                   'Pilih sampai 3 parfum untuk Beranda, lalu atur botol dan warnanya.',
@@ -269,63 +270,66 @@ class _SlotTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppTokens.spacingMd),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              AnimatedBottle(
-                shape: slot.shape,
-                fraction: 0.7,
-                color: color,
-                height: 64,
-                showPercent: false,
-              ),
-              const SizedBox(width: AppTokens.spacingSm),
-              Expanded(
-                child: Text(
-                  '${index + 1}. $label',
-                  style: Theme.of(context).textTheme.titleMedium,
+      padding: const EdgeInsets.only(bottom: AppTokens.spacing12),
+      child: GlowCard(
+        padding: const EdgeInsets.all(AppTokens.spacing12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                AnimatedBottle(
+                  shape: slot.shape,
+                  fraction: 0.7,
+                  color: color,
+                  height: 64,
+                  showPercent: false,
                 ),
-              ),
-              IconButton(
-                tooltip: 'Keluarkan dari Beranda',
-                icon: const Icon(Icons.close),
-                onPressed: onRemove,
-              ),
-            ],
-          ),
-          const SizedBox(height: AppTokens.spacingSm),
-          Row(
-            children: [
-              _ActionBox(
-                icon: Icons.local_drink_outlined,
-                label: 'Pilih\nbotol',
-                onTap: onPickShape,
-              ),
-              const SizedBox(width: AppTokens.spacingSm),
-              _ActionBox(
-                icon: Icons.palette_outlined,
-                label: 'Pilih\nwarna',
-                onTap: onPickColor,
-              ),
-              const SizedBox(width: AppTokens.spacingSm),
-              _ActionBox(
-                icon: Icons.wallpaper_outlined,
-                label: 'Pilih\nlatar',
-                onTap: onPickArt,
-              ),
-              const SizedBox(width: AppTokens.spacingSm),
-              _ActionBox(
-                icon: Icons.check_rounded,
-                label: 'Simpan\nubahan',
-                onTap: onSave,
-                primary: true,
-              ),
-            ],
-          ),
-        ],
+                const SizedBox(width: AppTokens.spacingSm),
+                Expanded(
+                  child: Text(
+                    '${index + 1}. $label',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Keluarkan dari Beranda',
+                  icon: const Icon(Icons.close),
+                  onPressed: onRemove,
+                ),
+              ],
+            ),
+            const SizedBox(height: AppTokens.spacingSm),
+            Row(
+              children: [
+                _ActionBox(
+                  icon: Icons.local_drink_outlined,
+                  label: 'Pilih\nbotol',
+                  onTap: onPickShape,
+                ),
+                const SizedBox(width: AppTokens.spacingSm),
+                _ActionBox(
+                  icon: Icons.palette_outlined,
+                  label: 'Pilih\nwarna',
+                  onTap: onPickColor,
+                ),
+                const SizedBox(width: AppTokens.spacingSm),
+                _ActionBox(
+                  icon: Icons.wallpaper_outlined,
+                  label: 'Pilih\nlatar',
+                  onTap: onPickArt,
+                ),
+                const SizedBox(width: AppTokens.spacingSm),
+                _ActionBox(
+                  icon: Icons.check_rounded,
+                  label: 'Simpan\nubahan',
+                  onTap: onSave,
+                  primary: true,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -346,31 +350,39 @@ class _ActionBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final fg = primary ? AppTokens.onBrand : AppTokens.brandDeep;
+    final radius = BorderRadius.circular(AppTokens.radiusMd);
     return Expanded(
-      child: Material(
-        color: primary ? AppTokens.pear : AppTokens.card,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppTokens.radiusMd),
-          side: BorderSide(color: primary ? AppTokens.ink : AppTokens.edge),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: primary ? null : AppTokens.surfaceTint,
+          gradient: primary ? AppTokens.gBrandDeep : null,
+          borderRadius: radius,
         ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppTokens.radiusMd),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              vertical: AppTokens.spacingSm + 2,
-              horizontal: AppTokens.spacingXs,
-            ),
-            child: Column(
-              children: [
-                Icon(icon, size: 22, color: AppTokens.ink),
-                const SizedBox(height: AppTokens.spacingXs),
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.labelSmall,
-                ),
-              ],
+        child: Material(
+          type: MaterialType.transparency,
+          borderRadius: radius,
+          child: InkWell(
+            borderRadius: radius,
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: AppTokens.spacingSm + 2,
+                horizontal: AppTokens.spacingXs,
+              ),
+              child: Column(
+                children: [
+                  Icon(icon, size: 22, color: fg),
+                  const SizedBox(height: AppTokens.spacingXs),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelSmall?.copyWith(color: fg),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -412,12 +424,13 @@ class _ShapeSheet extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(AppTokens.spacingXs),
                   decoration: BoxDecoration(
-                    color: s == current ? AppTokens.pear : AppTokens.card,
+                    color: s == current
+                        ? AppTokens.surface
+                        : AppTokens.surfaceTint,
                     borderRadius: BorderRadius.circular(AppTokens.radiusMd),
-                    border: Border.all(
-                      color: s == current ? AppTokens.ink : AppTokens.rule,
-                      width: s == current ? 2 : 1,
-                    ),
+                    border: s == current
+                        ? Border.all(color: AppTokens.brand, width: 2.5)
+                        : null,
                   ),
                   child: Column(
                     children: [
@@ -434,7 +447,8 @@ class _ShapeSheet extends StatelessWidget {
                       ),
                       Text(
                         s.label,
-                        maxLines: 1,
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.labelSmall,
                       ),
@@ -519,7 +533,7 @@ class _ColorSheet extends StatelessWidget {
                           border: Border.all(
                             color: c == current
                                 ? AppTokens.ink
-                                : AppTokens.edge,
+                                : AppTokens.inkFaint,
                             width: c == current ? 3 : 1,
                           ),
                         ),
@@ -625,7 +639,7 @@ class _ArtTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const placeholder = ColoredBox(color: AppTokens.paper2);
+    const placeholder = ColoredBox(color: AppTokens.surfaceTint);
     final path = this.path;
     return Semantics(
       button: true,
@@ -638,12 +652,11 @@ class _ArtTile extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(AppTokens.spacingXs),
           decoration: BoxDecoration(
-            color: selected ? AppTokens.pear : AppTokens.card,
+            color: selected ? AppTokens.surface : AppTokens.surfaceTint,
             borderRadius: BorderRadius.circular(AppTokens.radiusMd),
-            border: Border.all(
-              color: selected ? AppTokens.ink : AppTokens.rule,
-              width: selected ? 2 : 1,
-            ),
+            border: selected
+                ? Border.all(color: AppTokens.brand, width: 2.5)
+                : null,
           ),
           child: Column(
             children: [

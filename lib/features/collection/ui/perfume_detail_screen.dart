@@ -5,14 +5,17 @@ import '../../../core/db/db_providers.dart';
 import '../../../core/domain/scent.dart';
 import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/glow_button.dart';
+import '../../../core/widgets/glow_card.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../finance/ui/sell_bottle_sheet.dart';
 import '../../today/ui/occasion_editor.dart';
 import '../../usage/ui/bottle_usage_section.dart';
 import '../domain/collection_models.dart';
 import 'bottle_form.dart';
+import 'catalog_traits.dart';
+import 'perfume_badge.dart';
 import 'remaining_bar.dart';
 
 class PerfumeDetailScreen extends ConsumerWidget {
@@ -26,12 +29,11 @@ class PerfumeDetailScreen extends ConsumerWidget {
       isScrollControlled: true,
       builder: (sheetContext) => Padding(
         padding: EdgeInsets.only(
-          left: AppTokens.spacingMd,
-          right: AppTokens.spacingMd,
-          top: AppTokens.spacingMd,
+          left: AppTokens.gutter,
+          right: AppTokens.gutter,
+          top: AppTokens.spacingSm,
           bottom:
-              MediaQuery.of(sheetContext).viewInsets.bottom +
-              AppTokens.spacingMd,
+              MediaQuery.of(sheetContext).viewInsets.bottom + AppTokens.gutter,
         ),
         child: SingleChildScrollView(
           child: BottleForm(
@@ -71,6 +73,7 @@ class PerfumeDetailScreen extends ConsumerWidget {
             child: const Text('Batal'),
           ),
           FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppTokens.danger),
             onPressed: () => Navigator.pop(c, true),
             child: const Text('Hapus'),
           ),
@@ -110,17 +113,37 @@ class PerfumeDetailScreen extends ConsumerWidget {
               ),
             ],
           ),
-          floatingActionButton: FloatingActionButton.extended(
+          floatingActionButton: GlowButton(
+            variant: GlowButtonVariant.tangerine,
             onPressed: () => _addBottle(context, ref),
-            icon: const Icon(Icons.add),
-            label: const Text('Tambah botol'),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.add),
+                SizedBox(width: AppTokens.spacingSm),
+                Text('Tambah botol'),
+              ],
+            ),
           ),
           body: ListView(
-            padding: const EdgeInsets.all(AppTokens.spacingMd),
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.gutter,
+              AppTokens.spacingSm,
+              AppTokens.gutter,
+              AppTokens.spacingMd,
+            ),
             children: [
-              Text(
-                '${p.brand} · ${p.brandGroup.label}',
-                style: text.titleMedium,
+              Row(
+                children: [
+                  PerfumeBadge(color: perfumeColor(p.mainAccord)),
+                  const SizedBox(width: AppTokens.spacing12),
+                  Expanded(
+                    child: Text(
+                      '${p.brand} · ${p.brandGroup.label}',
+                      style: text.titleMedium,
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: AppTokens.spacingSm),
               if (p.accords.isEmpty)
@@ -130,6 +153,7 @@ class PerfumeDetailScreen extends ConsumerWidget {
               else
                 Wrap(
                   spacing: AppTokens.spacingSm,
+                  runSpacing: AppTokens.spacingSm,
                   children: [
                     for (final a in p.accords) Chip(label: Text(a.accord)),
                   ],
@@ -142,6 +166,7 @@ class PerfumeDetailScreen extends ConsumerWidget {
                       '${_layerLabel(layer)}: ${p.notes[layer]!.join(', ')}',
                     ),
                   ),
+              CatalogTraits(bottle: p),
               const SizedBox(height: AppTokens.spacingMd),
               OccasionEditor(bottle: p),
               const SectionHeader('Botol'),
@@ -160,7 +185,7 @@ class PerfumeDetailScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: AppTokens.spacingSm),
+                const SizedBox(height: AppTokens.spacing12),
               ],
               const SizedBox(height: 80),
             ],
@@ -187,7 +212,7 @@ class BottleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final b = bottle;
-    return AppCard(
+    return GlowCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

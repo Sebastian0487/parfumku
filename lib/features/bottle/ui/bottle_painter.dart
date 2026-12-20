@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_tokens.dart';
 import '../domain/bottle_shape.dart';
+import 'bottle_ornaments.dart';
 
 const kWaveAmplitude = 5.0;
 
@@ -47,11 +48,11 @@ class BottlePainter extends CustomPainter {
       // Clear glass: whatever sits behind the bottle shows through.
       ..drawPath(
         outer,
-        Paint()..color = AppTokens.paper2.withValues(alpha: 0.55),
+        Paint()..color = AppTokens.surfaceTint.withValues(alpha: 0.55),
       )
       ..drawPath(
         inner,
-        Paint()..color = AppTokens.card.withValues(alpha: 0.18),
+        Paint()..color = AppTokens.surface.withValues(alpha: 0.18),
       );
 
     _paintLiquid(canvas, inner, k);
@@ -105,6 +106,7 @@ class BottlePainter extends CustomPainter {
         ..strokeJoin = StrokeJoin.round,
     );
 
+    paintBottleDetails(canvas, size, paths, k);
     _paintCap(canvas, size, paths, k);
   }
 
@@ -215,14 +217,14 @@ class BottlePainter extends CustomPainter {
     final cx = w / 2;
     final base = p.collarY;
     final half = p.collarHalf;
-    final fill = Paint()..color = AppTokens.card.withValues(alpha: 0.85);
+    final fill = Paint()..color = AppTokens.surface.withValues(alpha: 0.85);
     final line = Paint()
-      ..color = AppTokens.gold
+      ..color = AppTokens.goldDeep
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6 * k
       ..strokeJoin = StrokeJoin.round;
     final hair = Paint()
-      ..color = AppTokens.gold.withValues(alpha: 0.6)
+      ..color = AppTokens.goldDeep.withValues(alpha: 0.6)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.9 * k;
 
@@ -298,6 +300,15 @@ class BottlePainter extends CustomPainter {
           ),
           hair,
         );
+      case CapStyle.silverTall ||
+          CapStyle.octagon ||
+          CapStyle.goldDisc ||
+          CapStyle.bar ||
+          CapStyle.ribbed ||
+          CapStyle.wideGold ||
+          CapStyle.drum ||
+          CapStyle.crown:
+        paintStyledCap(canvas, size, p, k);
     }
   }
 
@@ -311,9 +322,9 @@ class BottlePainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final cx = w / 2;
-    final fill = Paint()..color = AppTokens.card.withValues(alpha: 0.85);
+    final fill = Paint()..color = AppTokens.surface.withValues(alpha: 0.85);
     final line = Paint()
-      ..color = AppTokens.gold
+      ..color = AppTokens.goldDeep
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6 * k
       ..strokeJoin = StrokeJoin.round;
@@ -371,7 +382,7 @@ class BottlePainter extends CustomPainter {
     final nozzle = Offset(cx, actuator.top + actuator.height * 0.38);
     canvas
       ..drawCircle(nozzle, 0.022 * w, line)
-      ..drawCircle(nozzle, 1.6 * k, Paint()..color = AppTokens.gold);
+      ..drawCircle(nozzle, 1.6 * k, Paint()..color = AppTokens.goldDeep);
   }
 
   @override

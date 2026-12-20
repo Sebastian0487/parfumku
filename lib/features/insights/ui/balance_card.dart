@@ -23,8 +23,20 @@ class BalanceCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.balance_outlined),
-          const SizedBox(width: AppTokens.spacingSm),
+          Container(
+            width: 36,
+            height: 36,
+            decoration: const BoxDecoration(
+              color: AppTokens.surfaceTint,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.balance_outlined,
+              size: 20,
+              color: AppTokens.brandDeep,
+            ),
+          ),
+          const SizedBox(width: AppTokens.spacing12),
           Expanded(child: Text(describeSurplus(surplus))),
         ],
       ),

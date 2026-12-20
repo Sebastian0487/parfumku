@@ -112,7 +112,10 @@ class _StoryState extends State<_Story> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(AppTokens.spacingSm),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppTokens.gutter,
+            vertical: AppTokens.spacing12,
+          ),
           child: Row(
             children: [
               for (var i = 0; i < widget.cards.length; i++)
@@ -124,7 +127,7 @@ class _StoryState extends State<_Story> {
                       color: i <= _page
                           ? colors[i % colors.length]
                           : AppTokens.familyLainnya,
-                      borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+                      borderRadius: BorderRadius.circular(AppTokens.radiusPill),
                     ),
                   ),
                 ),

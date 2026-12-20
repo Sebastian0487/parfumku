@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_tokens.dart';
-import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/glow_card.dart';
 import '../domain/recap.dart';
 
 class RecapHomeCard extends StatelessWidget {
@@ -13,7 +13,9 @@ class RecapHomeCard extends StatelessWidget {
     final offer = homeRecapOffer(DateTime.now());
     final p = offer.period;
     final text = Theme.of(context).textTheme;
-    return AppCard(
+    const on = TextStyle(color: AppTokens.onBrand);
+    return GlowCard(
+      tone: GlowTone.brand,
       onTap: () => context.push('/rekap?y=${p.year}&m=${p.month}'),
       child: Row(
         children: [
@@ -27,9 +29,9 @@ class RecapHomeCard extends StatelessWidget {
                   offer.ready
                       ? 'Rekap ${p.label} sudah siap'
                       : 'Rekap ${p.label}',
-                  style: text.titleSmall,
+                  style: text.titleSmall?.merge(on),
                 ),
-                Text('Lihat cerita parfummu', style: text.bodySmall),
+                Text('Lihat cerita parfummu', style: text.bodySmall?.merge(on)),
               ],
             ),
           ),

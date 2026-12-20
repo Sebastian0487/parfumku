@@ -4,9 +4,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/db/db_providers.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/glow_button.dart';
+import '../../../core/widgets/glow_card.dart';
 import '../domain/collection_grouping.dart';
+import 'perfume_badge.dart';
 import 'remaining_bar.dart';
 
 class CollectionScreen extends ConsumerStatefulWidget {
@@ -24,10 +26,17 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
     final snapshots = ref.watch(bottleSnapshotsProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Koleksi')),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: GlowButton(
+        variant: GlowButtonVariant.tangerine,
         onPressed: () => context.push('/koleksi/tambah'),
-        icon: const Icon(Icons.add),
-        label: const Text('Tambah'),
+        child: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.add),
+            SizedBox(width: AppTokens.spacingSm),
+            Text('Tambah'),
+          ],
+        ),
       ),
       body: snapshots.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -35,7 +44,12 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
         data: (bottles) {
           final groups = groupByPerfume(bottles, active: _showActive);
           return ListView(
-            padding: const EdgeInsets.all(AppTokens.spacingMd),
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.gutter,
+              AppTokens.spacingSm,
+              AppTokens.gutter,
+              AppTokens.spacingXl * 2,
+            ),
             children: [
               SegmentedButton<bool>(
                 segments: const [
@@ -55,7 +69,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                 ),
               for (final g in groups) ...[
                 _PerfumeCard(group: g),
-                const SizedBox(height: AppTokens.spacingSm),
+                const SizedBox(height: AppTokens.spacing12),
               ],
             ],
           );
@@ -74,33 +88,43 @@ class _PerfumeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final first = group.first;
     final text = Theme.of(context).textTheme;
-    return AppCard(
+    return GlowCard(
       onTap: () => context.push('/koleksi/${group.perfumeId}'),
-      child: Column(
+      padding: const EdgeInsets.all(AppTokens.spacing12),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(first.perfumeName, style: text.titleMedium),
-          Text(
-            '${first.brand} · ${first.brandGroup.label}',
-            style: text.bodySmall,
-          ),
-          if (first.accords.isEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: AppTokens.spacingXs),
-              child: Text(
-                'Lengkapi notes',
-                style: text.labelMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.error,
+          PerfumeBadge(color: perfumeColor(first.mainAccord)),
+          const SizedBox(width: AppTokens.spacing12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(first.perfumeName, style: text.titleSmall),
+                Text(
+                  '${first.brand} · ${first.brandGroup.label}',
+                  style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
                 ),
-              ),
+                if (first.accords.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppTokens.spacingXs),
+                    child: Text(
+                      'Lengkapi notes',
+                      style: text.labelMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ),
+                for (final b in group.bottles) ...[
+                  const SizedBox(height: AppTokens.spacingSm),
+                  if (b.isActive)
+                    RemainingBar(b)
+                  else
+                    Text(b.status.label, style: text.labelLarge),
+                ],
+              ],
             ),
-          for (final b in group.bottles) ...[
-            const SizedBox(height: AppTokens.spacingSm),
-            if (b.isActive)
-              RemainingBar(b)
-            else
-              Text(b.status.label, style: text.labelLarge),
-          ],
+          ),
         ],
       ),
     );

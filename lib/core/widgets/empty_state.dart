@@ -16,6 +16,20 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Container(
+              width: 72,
+              height: 72,
+              decoration: const BoxDecoration(
+                color: AppTokens.surfaceTint,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.water_drop_outlined,
+                size: 32,
+                color: AppTokens.brandDeep,
+              ),
+            ),
+            const SizedBox(height: AppTokens.spacingMd),
             Text(
               message,
               textAlign: TextAlign.center,

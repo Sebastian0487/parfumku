@@ -1,5 +1,7 @@
 # design-system.md
 
+> **Acuan desain aktif:** Lagoon Glow, lihat `docs/design/lagoon-glow/DESIGN.md` dan `tokens.json`. Kode tema: `lib/core/theme/`.
+
 Acuan desain UI proyek: token, komponen, dan pola layar yang **sudah ada**, agar fitur baru tampil selaras dan tidak terlihat seperti template generik buatan AI.
 
 **Status:** `TEMPLATE` → ganti menjadi `TERISI · <tanggal> · commit <hash>` setelah dibuat.

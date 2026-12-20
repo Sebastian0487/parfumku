@@ -37,10 +37,10 @@ class HomeScreen extends ConsumerWidget {
           data: (bottles) => LayoutBuilder(
             builder: (context, c) => ListView(
               padding: const EdgeInsets.fromLTRB(
-                AppTokens.spacingMd,
+                AppTokens.gutter,
                 AppTokens.spacingSm,
-                AppTokens.spacingMd,
-                AppTokens.spacingXl * 2,
+                AppTokens.gutter,
+                AppTokens.spacingLg,
               ),
               children: [
                 // First screen = hero + recap, ending just above the spray FAB.

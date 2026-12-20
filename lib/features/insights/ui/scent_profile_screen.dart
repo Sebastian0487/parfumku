@@ -44,7 +44,7 @@ class _ScentProfileScreenState extends ConsumerState<ScentProfileScreen> {
               message: 'Tambah parfum untuk melihat DNA Aroma-mu',
             )
           : ListView(
-              padding: const EdgeInsets.all(AppTokens.spacingMd),
+              padding: const EdgeInsets.all(AppTokens.gutter),
               children: [
                 RepaintBoundary(
                   key: _cardKey,
@@ -54,7 +54,7 @@ class _ScentProfileScreenState extends ConsumerState<ScentProfileScreen> {
                   const SectionHeader('Keseimbangan koleksi'),
                   for (final s in surplus) ...[
                     BalanceCard(surplus: s),
-                    const SizedBox(height: AppTokens.spacingSm),
+                    const SizedBox(height: AppTokens.spacing12),
                   ],
                 ],
               ],

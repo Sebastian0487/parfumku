@@ -112,6 +112,72 @@ class $CatalogPerfumesTable extends CatalogPerfumes
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _longevityMeta = const VerificationMeta(
+    'longevity',
+  );
+  @override
+  late final GeneratedColumn<double> longevity = GeneratedColumn<double>(
+    'longevity',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sillageMeta = const VerificationMeta(
+    'sillage',
+  );
+  @override
+  late final GeneratedColumn<double> sillage = GeneratedColumn<double>(
+    'sillage',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _seasonWinterMeta = const VerificationMeta(
+    'seasonWinter',
+  );
+  @override
+  late final GeneratedColumn<double> seasonWinter = GeneratedColumn<double>(
+    'season_winter',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _seasonSpringMeta = const VerificationMeta(
+    'seasonSpring',
+  );
+  @override
+  late final GeneratedColumn<double> seasonSpring = GeneratedColumn<double>(
+    'season_spring',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _seasonSummerMeta = const VerificationMeta(
+    'seasonSummer',
+  );
+  @override
+  late final GeneratedColumn<double> seasonSummer = GeneratedColumn<double>(
+    'season_summer',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _seasonAutumnMeta = const VerificationMeta(
+    'seasonAutumn',
+  );
+  @override
+  late final GeneratedColumn<double> seasonAutumn = GeneratedColumn<double>(
+    'season_autumn',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _brandGroupMeta = const VerificationMeta(
     'brandGroup',
   );
@@ -203,6 +269,12 @@ class $CatalogPerfumesTable extends CatalogPerfumes
     ratingCount,
     priceIdr,
     sizeMl,
+    longevity,
+    sillage,
+    seasonWinter,
+    seasonSpring,
+    seasonSummer,
+    seasonAutumn,
     brandGroup,
     isCurated,
     isPopular,
@@ -287,6 +359,54 @@ class $CatalogPerfumesTable extends CatalogPerfumes
       context.handle(
         _sizeMlMeta,
         sizeMl.isAcceptableOrUnknown(data['size_ml']!, _sizeMlMeta),
+      );
+    }
+    if (data.containsKey('longevity')) {
+      context.handle(
+        _longevityMeta,
+        longevity.isAcceptableOrUnknown(data['longevity']!, _longevityMeta),
+      );
+    }
+    if (data.containsKey('sillage')) {
+      context.handle(
+        _sillageMeta,
+        sillage.isAcceptableOrUnknown(data['sillage']!, _sillageMeta),
+      );
+    }
+    if (data.containsKey('season_winter')) {
+      context.handle(
+        _seasonWinterMeta,
+        seasonWinter.isAcceptableOrUnknown(
+          data['season_winter']!,
+          _seasonWinterMeta,
+        ),
+      );
+    }
+    if (data.containsKey('season_spring')) {
+      context.handle(
+        _seasonSpringMeta,
+        seasonSpring.isAcceptableOrUnknown(
+          data['season_spring']!,
+          _seasonSpringMeta,
+        ),
+      );
+    }
+    if (data.containsKey('season_summer')) {
+      context.handle(
+        _seasonSummerMeta,
+        seasonSummer.isAcceptableOrUnknown(
+          data['season_summer']!,
+          _seasonSummerMeta,
+        ),
+      );
+    }
+    if (data.containsKey('season_autumn')) {
+      context.handle(
+        _seasonAutumnMeta,
+        seasonAutumn.isAcceptableOrUnknown(
+          data['season_autumn']!,
+          _seasonAutumnMeta,
+        ),
       );
     }
     if (data.containsKey('brand_group')) {
@@ -384,6 +504,30 @@ class $CatalogPerfumesTable extends CatalogPerfumes
         DriftSqlType.double,
         data['${effectivePrefix}size_ml'],
       ),
+      longevity: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}longevity'],
+      ),
+      sillage: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}sillage'],
+      ),
+      seasonWinter: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}season_winter'],
+      ),
+      seasonSpring: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}season_spring'],
+      ),
+      seasonSummer: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}season_summer'],
+      ),
+      seasonAutumn: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}season_autumn'],
+      ),
       brandGroup: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}brand_group'],
@@ -429,6 +573,12 @@ class CatalogPerfumeRow extends DataClass
   final int ratingCount;
   final int? priceIdr;
   final double? sizeMl;
+  final double? longevity;
+  final double? sillage;
+  final double? seasonWinter;
+  final double? seasonSpring;
+  final double? seasonSummer;
+  final double? seasonAutumn;
   final String brandGroup;
   final bool isCurated;
   final bool isPopular;
@@ -446,6 +596,12 @@ class CatalogPerfumeRow extends DataClass
     required this.ratingCount,
     this.priceIdr,
     this.sizeMl,
+    this.longevity,
+    this.sillage,
+    this.seasonWinter,
+    this.seasonSpring,
+    this.seasonSummer,
+    this.seasonAutumn,
     required this.brandGroup,
     required this.isCurated,
     required this.isPopular,
@@ -478,6 +634,24 @@ class CatalogPerfumeRow extends DataClass
     if (!nullToAbsent || sizeMl != null) {
       map['size_ml'] = Variable<double>(sizeMl);
     }
+    if (!nullToAbsent || longevity != null) {
+      map['longevity'] = Variable<double>(longevity);
+    }
+    if (!nullToAbsent || sillage != null) {
+      map['sillage'] = Variable<double>(sillage);
+    }
+    if (!nullToAbsent || seasonWinter != null) {
+      map['season_winter'] = Variable<double>(seasonWinter);
+    }
+    if (!nullToAbsent || seasonSpring != null) {
+      map['season_spring'] = Variable<double>(seasonSpring);
+    }
+    if (!nullToAbsent || seasonSummer != null) {
+      map['season_summer'] = Variable<double>(seasonSummer);
+    }
+    if (!nullToAbsent || seasonAutumn != null) {
+      map['season_autumn'] = Variable<double>(seasonAutumn);
+    }
     map['brand_group'] = Variable<String>(brandGroup);
     map['is_curated'] = Variable<bool>(isCurated);
     map['is_popular'] = Variable<bool>(isPopular);
@@ -509,6 +683,24 @@ class CatalogPerfumeRow extends DataClass
       sizeMl: sizeMl == null && nullToAbsent
           ? const Value.absent()
           : Value(sizeMl),
+      longevity: longevity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(longevity),
+      sillage: sillage == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sillage),
+      seasonWinter: seasonWinter == null && nullToAbsent
+          ? const Value.absent()
+          : Value(seasonWinter),
+      seasonSpring: seasonSpring == null && nullToAbsent
+          ? const Value.absent()
+          : Value(seasonSpring),
+      seasonSummer: seasonSummer == null && nullToAbsent
+          ? const Value.absent()
+          : Value(seasonSummer),
+      seasonAutumn: seasonAutumn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(seasonAutumn),
       brandGroup: Value(brandGroup),
       isCurated: Value(isCurated),
       isPopular: Value(isPopular),
@@ -534,6 +726,12 @@ class CatalogPerfumeRow extends DataClass
       ratingCount: serializer.fromJson<int>(json['ratingCount']),
       priceIdr: serializer.fromJson<int?>(json['priceIdr']),
       sizeMl: serializer.fromJson<double?>(json['sizeMl']),
+      longevity: serializer.fromJson<double?>(json['longevity']),
+      sillage: serializer.fromJson<double?>(json['sillage']),
+      seasonWinter: serializer.fromJson<double?>(json['seasonWinter']),
+      seasonSpring: serializer.fromJson<double?>(json['seasonSpring']),
+      seasonSummer: serializer.fromJson<double?>(json['seasonSummer']),
+      seasonAutumn: serializer.fromJson<double?>(json['seasonAutumn']),
       brandGroup: serializer.fromJson<String>(json['brandGroup']),
       isCurated: serializer.fromJson<bool>(json['isCurated']),
       isPopular: serializer.fromJson<bool>(json['isPopular']),
@@ -556,6 +754,12 @@ class CatalogPerfumeRow extends DataClass
       'ratingCount': serializer.toJson<int>(ratingCount),
       'priceIdr': serializer.toJson<int?>(priceIdr),
       'sizeMl': serializer.toJson<double?>(sizeMl),
+      'longevity': serializer.toJson<double?>(longevity),
+      'sillage': serializer.toJson<double?>(sillage),
+      'seasonWinter': serializer.toJson<double?>(seasonWinter),
+      'seasonSpring': serializer.toJson<double?>(seasonSpring),
+      'seasonSummer': serializer.toJson<double?>(seasonSummer),
+      'seasonAutumn': serializer.toJson<double?>(seasonAutumn),
       'brandGroup': serializer.toJson<String>(brandGroup),
       'isCurated': serializer.toJson<bool>(isCurated),
       'isPopular': serializer.toJson<bool>(isPopular),
@@ -576,6 +780,12 @@ class CatalogPerfumeRow extends DataClass
     int? ratingCount,
     Value<int?> priceIdr = const Value.absent(),
     Value<double?> sizeMl = const Value.absent(),
+    Value<double?> longevity = const Value.absent(),
+    Value<double?> sillage = const Value.absent(),
+    Value<double?> seasonWinter = const Value.absent(),
+    Value<double?> seasonSpring = const Value.absent(),
+    Value<double?> seasonSummer = const Value.absent(),
+    Value<double?> seasonAutumn = const Value.absent(),
     String? brandGroup,
     bool? isCurated,
     bool? isPopular,
@@ -593,6 +803,12 @@ class CatalogPerfumeRow extends DataClass
     ratingCount: ratingCount ?? this.ratingCount,
     priceIdr: priceIdr.present ? priceIdr.value : this.priceIdr,
     sizeMl: sizeMl.present ? sizeMl.value : this.sizeMl,
+    longevity: longevity.present ? longevity.value : this.longevity,
+    sillage: sillage.present ? sillage.value : this.sillage,
+    seasonWinter: seasonWinter.present ? seasonWinter.value : this.seasonWinter,
+    seasonSpring: seasonSpring.present ? seasonSpring.value : this.seasonSpring,
+    seasonSummer: seasonSummer.present ? seasonSummer.value : this.seasonSummer,
+    seasonAutumn: seasonAutumn.present ? seasonAutumn.value : this.seasonAutumn,
     brandGroup: brandGroup ?? this.brandGroup,
     isCurated: isCurated ?? this.isCurated,
     isPopular: isPopular ?? this.isPopular,
@@ -616,6 +832,20 @@ class CatalogPerfumeRow extends DataClass
           : this.ratingCount,
       priceIdr: data.priceIdr.present ? data.priceIdr.value : this.priceIdr,
       sizeMl: data.sizeMl.present ? data.sizeMl.value : this.sizeMl,
+      longevity: data.longevity.present ? data.longevity.value : this.longevity,
+      sillage: data.sillage.present ? data.sillage.value : this.sillage,
+      seasonWinter: data.seasonWinter.present
+          ? data.seasonWinter.value
+          : this.seasonWinter,
+      seasonSpring: data.seasonSpring.present
+          ? data.seasonSpring.value
+          : this.seasonSpring,
+      seasonSummer: data.seasonSummer.present
+          ? data.seasonSummer.value
+          : this.seasonSummer,
+      seasonAutumn: data.seasonAutumn.present
+          ? data.seasonAutumn.value
+          : this.seasonAutumn,
       brandGroup: data.brandGroup.present
           ? data.brandGroup.value
           : this.brandGroup,
@@ -644,6 +874,12 @@ class CatalogPerfumeRow extends DataClass
           ..write('ratingCount: $ratingCount, ')
           ..write('priceIdr: $priceIdr, ')
           ..write('sizeMl: $sizeMl, ')
+          ..write('longevity: $longevity, ')
+          ..write('sillage: $sillage, ')
+          ..write('seasonWinter: $seasonWinter, ')
+          ..write('seasonSpring: $seasonSpring, ')
+          ..write('seasonSummer: $seasonSummer, ')
+          ..write('seasonAutumn: $seasonAutumn, ')
           ..write('brandGroup: $brandGroup, ')
           ..write('isCurated: $isCurated, ')
           ..write('isPopular: $isPopular, ')
@@ -655,7 +891,7 @@ class CatalogPerfumeRow extends DataClass
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     name,
     brand,
@@ -666,13 +902,19 @@ class CatalogPerfumeRow extends DataClass
     ratingCount,
     priceIdr,
     sizeMl,
+    longevity,
+    sillage,
+    seasonWinter,
+    seasonSpring,
+    seasonSummer,
+    seasonAutumn,
     brandGroup,
     isCurated,
     isPopular,
     accordsInferred,
     popularityScore,
     searchKey,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -687,6 +929,12 @@ class CatalogPerfumeRow extends DataClass
           other.ratingCount == this.ratingCount &&
           other.priceIdr == this.priceIdr &&
           other.sizeMl == this.sizeMl &&
+          other.longevity == this.longevity &&
+          other.sillage == this.sillage &&
+          other.seasonWinter == this.seasonWinter &&
+          other.seasonSpring == this.seasonSpring &&
+          other.seasonSummer == this.seasonSummer &&
+          other.seasonAutumn == this.seasonAutumn &&
           other.brandGroup == this.brandGroup &&
           other.isCurated == this.isCurated &&
           other.isPopular == this.isPopular &&
@@ -706,6 +954,12 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
   final Value<int> ratingCount;
   final Value<int?> priceIdr;
   final Value<double?> sizeMl;
+  final Value<double?> longevity;
+  final Value<double?> sillage;
+  final Value<double?> seasonWinter;
+  final Value<double?> seasonSpring;
+  final Value<double?> seasonSummer;
+  final Value<double?> seasonAutumn;
   final Value<String> brandGroup;
   final Value<bool> isCurated;
   final Value<bool> isPopular;
@@ -723,6 +977,12 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     this.ratingCount = const Value.absent(),
     this.priceIdr = const Value.absent(),
     this.sizeMl = const Value.absent(),
+    this.longevity = const Value.absent(),
+    this.sillage = const Value.absent(),
+    this.seasonWinter = const Value.absent(),
+    this.seasonSpring = const Value.absent(),
+    this.seasonSummer = const Value.absent(),
+    this.seasonAutumn = const Value.absent(),
     this.brandGroup = const Value.absent(),
     this.isCurated = const Value.absent(),
     this.isPopular = const Value.absent(),
@@ -741,6 +1001,12 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     this.ratingCount = const Value.absent(),
     this.priceIdr = const Value.absent(),
     this.sizeMl = const Value.absent(),
+    this.longevity = const Value.absent(),
+    this.sillage = const Value.absent(),
+    this.seasonWinter = const Value.absent(),
+    this.seasonSpring = const Value.absent(),
+    this.seasonSummer = const Value.absent(),
+    this.seasonAutumn = const Value.absent(),
     required String brandGroup,
     this.isCurated = const Value.absent(),
     this.isPopular = const Value.absent(),
@@ -762,6 +1028,12 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     Expression<int>? ratingCount,
     Expression<int>? priceIdr,
     Expression<double>? sizeMl,
+    Expression<double>? longevity,
+    Expression<double>? sillage,
+    Expression<double>? seasonWinter,
+    Expression<double>? seasonSpring,
+    Expression<double>? seasonSummer,
+    Expression<double>? seasonAutumn,
     Expression<String>? brandGroup,
     Expression<bool>? isCurated,
     Expression<bool>? isPopular,
@@ -780,6 +1052,12 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
       if (ratingCount != null) 'rating_count': ratingCount,
       if (priceIdr != null) 'price_idr': priceIdr,
       if (sizeMl != null) 'size_ml': sizeMl,
+      if (longevity != null) 'longevity': longevity,
+      if (sillage != null) 'sillage': sillage,
+      if (seasonWinter != null) 'season_winter': seasonWinter,
+      if (seasonSpring != null) 'season_spring': seasonSpring,
+      if (seasonSummer != null) 'season_summer': seasonSummer,
+      if (seasonAutumn != null) 'season_autumn': seasonAutumn,
       if (brandGroup != null) 'brand_group': brandGroup,
       if (isCurated != null) 'is_curated': isCurated,
       if (isPopular != null) 'is_popular': isPopular,
@@ -800,6 +1078,12 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     Value<int>? ratingCount,
     Value<int?>? priceIdr,
     Value<double?>? sizeMl,
+    Value<double?>? longevity,
+    Value<double?>? sillage,
+    Value<double?>? seasonWinter,
+    Value<double?>? seasonSpring,
+    Value<double?>? seasonSummer,
+    Value<double?>? seasonAutumn,
     Value<String>? brandGroup,
     Value<bool>? isCurated,
     Value<bool>? isPopular,
@@ -818,6 +1102,12 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
       ratingCount: ratingCount ?? this.ratingCount,
       priceIdr: priceIdr ?? this.priceIdr,
       sizeMl: sizeMl ?? this.sizeMl,
+      longevity: longevity ?? this.longevity,
+      sillage: sillage ?? this.sillage,
+      seasonWinter: seasonWinter ?? this.seasonWinter,
+      seasonSpring: seasonSpring ?? this.seasonSpring,
+      seasonSummer: seasonSummer ?? this.seasonSummer,
+      seasonAutumn: seasonAutumn ?? this.seasonAutumn,
       brandGroup: brandGroup ?? this.brandGroup,
       isCurated: isCurated ?? this.isCurated,
       isPopular: isPopular ?? this.isPopular,
@@ -860,6 +1150,24 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
     if (sizeMl.present) {
       map['size_ml'] = Variable<double>(sizeMl.value);
     }
+    if (longevity.present) {
+      map['longevity'] = Variable<double>(longevity.value);
+    }
+    if (sillage.present) {
+      map['sillage'] = Variable<double>(sillage.value);
+    }
+    if (seasonWinter.present) {
+      map['season_winter'] = Variable<double>(seasonWinter.value);
+    }
+    if (seasonSpring.present) {
+      map['season_spring'] = Variable<double>(seasonSpring.value);
+    }
+    if (seasonSummer.present) {
+      map['season_summer'] = Variable<double>(seasonSummer.value);
+    }
+    if (seasonAutumn.present) {
+      map['season_autumn'] = Variable<double>(seasonAutumn.value);
+    }
     if (brandGroup.present) {
       map['brand_group'] = Variable<String>(brandGroup.value);
     }
@@ -894,6 +1202,12 @@ class CatalogPerfumesCompanion extends UpdateCompanion<CatalogPerfumeRow> {
           ..write('ratingCount: $ratingCount, ')
           ..write('priceIdr: $priceIdr, ')
           ..write('sizeMl: $sizeMl, ')
+          ..write('longevity: $longevity, ')
+          ..write('sillage: $sillage, ')
+          ..write('seasonWinter: $seasonWinter, ')
+          ..write('seasonSpring: $seasonSpring, ')
+          ..write('seasonSummer: $seasonSummer, ')
+          ..write('seasonAutumn: $seasonAutumn, ')
           ..write('brandGroup: $brandGroup, ')
           ..write('isCurated: $isCurated, ')
           ..write('isPopular: $isPopular, ')
@@ -1691,6 +2005,12 @@ typedef $$CatalogPerfumesTableCreateCompanionBuilder =
       Value<int> ratingCount,
       Value<int?> priceIdr,
       Value<double?> sizeMl,
+      Value<double?> longevity,
+      Value<double?> sillage,
+      Value<double?> seasonWinter,
+      Value<double?> seasonSpring,
+      Value<double?> seasonSummer,
+      Value<double?> seasonAutumn,
       required String brandGroup,
       Value<bool> isCurated,
       Value<bool> isPopular,
@@ -1710,6 +2030,12 @@ typedef $$CatalogPerfumesTableUpdateCompanionBuilder =
       Value<int> ratingCount,
       Value<int?> priceIdr,
       Value<double?> sizeMl,
+      Value<double?> longevity,
+      Value<double?> sillage,
+      Value<double?> seasonWinter,
+      Value<double?> seasonSpring,
+      Value<double?> seasonSummer,
+      Value<double?> seasonAutumn,
       Value<String> brandGroup,
       Value<bool> isCurated,
       Value<bool> isPopular,
@@ -1825,6 +2151,36 @@ class $$CatalogPerfumesTableFilterComposer
 
   ColumnFilters<double> get sizeMl => $composableBuilder(
     column: $table.sizeMl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get longevity => $composableBuilder(
+    column: $table.longevity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get sillage => $composableBuilder(
+    column: $table.sillage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get seasonWinter => $composableBuilder(
+    column: $table.seasonWinter,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get seasonSpring => $composableBuilder(
+    column: $table.seasonSpring,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get seasonSummer => $composableBuilder(
+    column: $table.seasonSummer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get seasonAutumn => $composableBuilder(
+    column: $table.seasonAutumn,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1968,6 +2324,36 @@ class $$CatalogPerfumesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<double> get longevity => $composableBuilder(
+    column: $table.longevity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get sillage => $composableBuilder(
+    column: $table.sillage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get seasonWinter => $composableBuilder(
+    column: $table.seasonWinter,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get seasonSpring => $composableBuilder(
+    column: $table.seasonSpring,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get seasonSummer => $composableBuilder(
+    column: $table.seasonSummer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get seasonAutumn => $composableBuilder(
+    column: $table.seasonAutumn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get brandGroup => $composableBuilder(
     column: $table.brandGroup,
     builder: (column) => ColumnOrderings(column),
@@ -2041,6 +2427,32 @@ class $$CatalogPerfumesTableAnnotationComposer
 
   GeneratedColumn<double> get sizeMl =>
       $composableBuilder(column: $table.sizeMl, builder: (column) => column);
+
+  GeneratedColumn<double> get longevity =>
+      $composableBuilder(column: $table.longevity, builder: (column) => column);
+
+  GeneratedColumn<double> get sillage =>
+      $composableBuilder(column: $table.sillage, builder: (column) => column);
+
+  GeneratedColumn<double> get seasonWinter => $composableBuilder(
+    column: $table.seasonWinter,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get seasonSpring => $composableBuilder(
+    column: $table.seasonSpring,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get seasonSummer => $composableBuilder(
+    column: $table.seasonSummer,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get seasonAutumn => $composableBuilder(
+    column: $table.seasonAutumn,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get brandGroup => $composableBuilder(
     column: $table.brandGroup,
@@ -2160,6 +2572,12 @@ class $$CatalogPerfumesTableTableManager
                 Value<int> ratingCount = const Value.absent(),
                 Value<int?> priceIdr = const Value.absent(),
                 Value<double?> sizeMl = const Value.absent(),
+                Value<double?> longevity = const Value.absent(),
+                Value<double?> sillage = const Value.absent(),
+                Value<double?> seasonWinter = const Value.absent(),
+                Value<double?> seasonSpring = const Value.absent(),
+                Value<double?> seasonSummer = const Value.absent(),
+                Value<double?> seasonAutumn = const Value.absent(),
                 Value<String> brandGroup = const Value.absent(),
                 Value<bool> isCurated = const Value.absent(),
                 Value<bool> isPopular = const Value.absent(),
@@ -2177,6 +2595,12 @@ class $$CatalogPerfumesTableTableManager
                 ratingCount: ratingCount,
                 priceIdr: priceIdr,
                 sizeMl: sizeMl,
+                longevity: longevity,
+                sillage: sillage,
+                seasonWinter: seasonWinter,
+                seasonSpring: seasonSpring,
+                seasonSummer: seasonSummer,
+                seasonAutumn: seasonAutumn,
                 brandGroup: brandGroup,
                 isCurated: isCurated,
                 isPopular: isPopular,
@@ -2196,6 +2620,12 @@ class $$CatalogPerfumesTableTableManager
                 Value<int> ratingCount = const Value.absent(),
                 Value<int?> priceIdr = const Value.absent(),
                 Value<double?> sizeMl = const Value.absent(),
+                Value<double?> longevity = const Value.absent(),
+                Value<double?> sillage = const Value.absent(),
+                Value<double?> seasonWinter = const Value.absent(),
+                Value<double?> seasonSpring = const Value.absent(),
+                Value<double?> seasonSummer = const Value.absent(),
+                Value<double?> seasonAutumn = const Value.absent(),
                 required String brandGroup,
                 Value<bool> isCurated = const Value.absent(),
                 Value<bool> isPopular = const Value.absent(),
@@ -2213,6 +2643,12 @@ class $$CatalogPerfumesTableTableManager
                 ratingCount: ratingCount,
                 priceIdr: priceIdr,
                 sizeMl: sizeMl,
+                longevity: longevity,
+                sillage: sillage,
+                seasonWinter: seasonWinter,
+                seasonSpring: seasonSpring,
+                seasonSummer: seasonSummer,
+                seasonAutumn: seasonAutumn,
                 brandGroup: brandGroup,
                 isCurated: isCurated,
                 isPopular: isPopular,

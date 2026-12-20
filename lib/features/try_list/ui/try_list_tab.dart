@@ -35,7 +35,7 @@ class _TryListTabState extends ConsumerState<TryListTab> {
   Widget build(BuildContext context) {
     final entries = ref.watch(tryEntriesProvider);
     return ListView(
-      padding: const EdgeInsets.all(AppTokens.spacingMd),
+      padding: const EdgeInsets.all(AppTokens.gutter),
       children: [
         SegmentedButton<_Filter>(
           segments: const [
@@ -70,7 +70,7 @@ class _TryListTabState extends ConsumerState<TryListTab> {
             return [
               for (final e in shown) ...[
                 _TryCard(entry: e),
-                const SizedBox(height: AppTokens.spacingSm),
+                const SizedBox(height: AppTokens.spacing12),
               ],
             ];
           },

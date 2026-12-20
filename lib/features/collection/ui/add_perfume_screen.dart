@@ -5,10 +5,13 @@ import '../../../core/catalog/catalog_perfume.dart';
 import '../../../core/db/db_providers.dart';
 import '../../../core/domain/scent.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/glow_card.dart';
+import '../../../core/widgets/search_field.dart';
 import '../../../core/widgets/section_header.dart';
 import 'accord_picker.dart';
 import 'bottle_form.dart';
 import 'collection_providers.dart';
+import 'perfume_badge.dart';
 
 class AddPerfumeScreen extends ConsumerStatefulWidget {
   const AddPerfumeScreen({super.key, this.onSaved, this.initial});
@@ -83,7 +86,7 @@ class _AddPerfumeScreenState extends ConsumerState<AddPerfumeScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Tambah parfum')),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppTokens.spacingMd),
+        padding: const EdgeInsets.all(AppTokens.gutter),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -105,25 +108,53 @@ class _AddPerfumeScreenState extends ConsumerState<AddPerfumeScreen> {
         ? const AsyncValue<List<CatalogPerfume>>.data([])
         : ref.watch(catalogSearchProvider(_query));
     return [
-      TextField(
-        key: const Key('catalogSearchField'),
+      SearchField(
+        fieldKey: const Key('catalogSearchField'),
         autofocus: true,
-        decoration: const InputDecoration(
-          prefixIcon: Icon(Icons.search),
-          labelText: 'Cari nama atau merek parfum',
-        ),
+        hintText: 'Cari nama atau merek parfum',
         onChanged: (v) => setState(() => _query = v),
       ),
       const SizedBox(height: AppTokens.spacingSm),
       ...results.when(
         data: (items) => [
-          for (final p in items)
-            ListTile(
-              title: Text(p.name),
-              subtitle: Text('${p.brand} · ${p.brandGroup.label}'),
-              trailing: Text(p.accordNames.take(2).join(', ')),
+          for (final p in items) ...[
+            GlowCard(
               onTap: () => setState(() => _selected = p),
+              padding: const EdgeInsets.all(AppTokens.spacing12),
+              child: Row(
+                children: [
+                  PerfumeBadge(
+                    color: perfumeColor(
+                      p.accordNames.isEmpty ? null : p.accordNames.first,
+                    ),
+                  ),
+                  const SizedBox(width: AppTokens.spacing12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          p.name,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                        Text(
+                          '${p.brand} · ${p.brandGroup.label}',
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: AppTokens.inkMuted),
+                        ),
+                        if (p.accordNames.isNotEmpty)
+                          Text(
+                            p.accordNames.take(2).join(', '),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
+            const SizedBox(height: AppTokens.spacing12),
+          ],
           if (_query.trim().length >= 2 && items.isEmpty)
             const ListTile(title: Text('Tidak ada hasil')),
         ],
@@ -154,6 +185,7 @@ class _AddPerfumeScreenState extends ConsumerState<AddPerfumeScreen> {
     ),
     Wrap(
       spacing: AppTokens.spacingSm,
+      runSpacing: AppTokens.spacingSm,
       children: [for (final a in p.accordNames) Chip(label: Text(a))],
     ),
   ];

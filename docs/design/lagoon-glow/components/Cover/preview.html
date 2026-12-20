@@ -1,0 +1,32 @@
+<!-- @dsCard height=288 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap">
+<style>
+  html, body { margin: 0; background: var(--bg); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--bg); font-family: var(--font-sans); }
+  .cover svg { position: absolute; left: 0; top: 0; width: 960px; height: 288px; }
+  .name { position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+  .name h1 { margin: 0; font: 700 96px/.95 var(--font-sans); letter-spacing: -2px; color: var(--ink); }
+  .name p { margin: 8px 0 0; font: 400 14px/20px var(--font-sans); color: var(--ink-muted); }
+  .brand { fill: var(--brand); } .leaf { fill: var(--leaf); } .tangerine { fill: var(--tangerine); } .berry { fill: var(--berry); }
+  .ink { fill: var(--ink); } .glass { fill: var(--surface); } .amber { fill: var(--amber); } .pink { fill: var(--pink); }
+</style>
+<div class="cover">
+  <svg viewBox="0 0 960 288" aria-hidden="true">
+    <!--
+      blocks: brand 128x232, leaf 128x168, tangerine 128x264, berry 128x200 (token scale: multiples of 8; arch = radius-arch, half of the width).
+      arrangement: four arches side by side from x=496, stepped heights, all standing on the bottom edge, the last one bleeding off the right edge.
+      pattern: discs and one pill (radius-pill), because the soft large radii and the arched product stage are the one thing Lagoon Glow is known for; the arches are the stage, the discs are the glass bubbles and the glow orbs.
+      steps and radii: widths 128, gaps 16, disc radii 24/16/12, pill 96x24 with rx 12 (radius-pill).
+    -->
+    <path class="brand" d="M496 120 A64 64 0 0 1 624 120 V288 H496 Z"/>
+    <path class="leaf" d="M640 184 A64 64 0 0 1 768 184 V288 H640 Z"/>
+    <path class="tangerine" d="M784 88 A64 64 0 0 1 912 88 V288 H784 Z"/>
+    <path class="berry" d="M928 152 A64 64 0 0 1 1056 152 V288 H928 Z"/>
+    <circle class="glass" cx="560" cy="152" r="24"/>
+    <circle class="amber" cx="704" cy="216" r="16"/>
+    <rect class="ink" x="800" y="152" width="96" height="24" rx="12"/>
+    <circle class="pink" cx="848" cy="40" r="12"/>
+    <circle class="glass" cx="944" cy="200" r="12"/>
+  </svg>
+  <div class="name"><h1>Lagoon<br>Glow</h1><p>Design system playful dari kaca, gradien, dan cahaya.</p></div>
+</div>

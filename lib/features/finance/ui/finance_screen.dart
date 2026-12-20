@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/glow_card.dart';
 import '../../../core/widgets/section_header.dart';
 import '../domain/finance_summary.dart';
 import 'finance_providers.dart';
@@ -47,7 +47,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Keuangan')),
       body: ListView(
-        padding: const EdgeInsets.all(AppTokens.spacingMd),
+        padding: const EdgeInsets.all(AppTokens.gutter),
         children: [
           SegmentedButton<_Period>(
             segments: const [
@@ -59,10 +59,25 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
             onSelectionChanged: (s) => setState(() => _period = s.first),
           ),
           const SizedBox(height: AppTokens.spacingMd),
-          AppCard(
+          GlowCard(
+            tone: GlowTone.brand,
+            padding: const EdgeInsets.all(AppTokens.spacing20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(
+                  'Pengeluaran bersih',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(color: AppTokens.onBrand),
+                ),
+                Text(
+                  formatRupiah(summary.net),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.displaySmall?.copyWith(color: AppTokens.onBrand),
+                ),
+                const Divider(color: Color(0x4DFFFFFF)),
                 _row(
                   context,
                   'Total belanja',
@@ -73,51 +88,82 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                   'Total penjualan',
                   formatRupiah(summary.totalSold),
                 ),
-                const Divider(),
-                _row(
-                  context,
-                  'Pengeluaran bersih',
-                  formatRupiah(summary.net),
-                  bold: true,
-                ),
               ],
             ),
           ),
           const SectionHeader('Transaksi'),
           if (entries.isEmpty)
             const EmptyState(message: 'Belum ada transaksi di periode ini.'),
-          for (final e in entries)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(
-                e.isSale ? Icons.sell_outlined : Icons.shopping_bag_outlined,
-              ),
-              title: Text(e.label),
-              subtitle: Text('${formatDate(e.date)} · ${e.detail}'),
-              trailing: Text(
-                '${e.isSale ? '+' : '−'}${formatRupiah(e.amount)}',
-              ),
-            ),
+          for (final e in entries) ...[
+            _EntryTile(entry: e),
+            const SizedBox(height: AppTokens.spacing12),
+          ],
         ],
       ),
     );
   }
 
-  Widget _row(
-    BuildContext context,
-    String label,
-    String value, {
-    bool bold = false,
-  }) {
-    final style = bold
-        ? Theme.of(context).textTheme.titleMedium
-        : Theme.of(context).textTheme.bodyLarge;
+  Widget _row(BuildContext context, String label, String value) {
+    final style = Theme.of(
+      context,
+    ).textTheme.bodyLarge?.copyWith(color: AppTokens.onBrand);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppTokens.spacingXs),
       child: Row(
         children: [
           Expanded(child: Text(label, style: style)),
           Text(value, style: style),
+        ],
+      ),
+    );
+  }
+}
+
+class _EntryTile extends StatelessWidget {
+  const _EntryTile({required this.entry});
+
+  final _Entry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = entry;
+    final text = Theme.of(context).textTheme;
+    return GlowCard(
+      padding: const EdgeInsets.all(AppTokens.spacing12),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              gradient: e.isSale ? AppTokens.gLeaf : AppTokens.gTangerine,
+              borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+            ),
+            child: Icon(
+              e.isSale ? Icons.sell_outlined : Icons.shopping_bag_outlined,
+              color: e.isSale ? AppTokens.onBrand : AppTokens.ink,
+            ),
+          ),
+          const SizedBox(width: AppTokens.spacing12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(e.label, style: text.titleSmall),
+                Text(
+                  '${formatDate(e.date)} · ${e.detail}',
+                  style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppTokens.spacingSm),
+          Text(
+            '${e.isSale ? '+' : '−'}${formatRupiah(e.amount)}',
+            style: text.titleSmall?.copyWith(
+              color: e.isSale ? AppTokens.success : AppTokens.ink,
+            ),
+          ),
         ],
       ),
     );
