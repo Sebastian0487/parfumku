@@ -44,7 +44,11 @@ class CatalogRepository {
     return {for (final p in await _hydrate(rows)) p.id: p};
   }
 
-  Future<List<CatalogPerfume>> loadRecommendationCandidates() async {
+  /// Parfum populer berikut accord-nya. [withNotes] false melewati pembacaan
+  /// notes (272 ribu baris) untuk penilaian yang tidak memakainya.
+  Future<List<CatalogPerfume>> loadRecommendationCandidates({
+    bool withNotes = true,
+  }) async {
     final rows = await (_db.select(
       _db.catalogPerfumes,
     )..where((t) => t.isPopular.equals(true))).get();
@@ -57,15 +61,16 @@ class CatalogRepository {
             ])..where(_db.catalogPerfumes.isPopular.equals(true)))
             .map((r) => r.readTable(_db.catalogAccords))
             .get();
-    final notes =
-        await (_db.select(_db.catalogNotes).join([
-              innerJoin(
-                _db.catalogPerfumes,
-                _db.catalogPerfumes.id.equalsExp(_db.catalogNotes.perfumeId),
-              ),
-            ])..where(_db.catalogPerfumes.isPopular.equals(true)))
-            .map((r) => r.readTable(_db.catalogNotes))
-            .get();
+    final notes = withNotes
+        ? await (_db.select(_db.catalogNotes).join([
+                innerJoin(
+                  _db.catalogPerfumes,
+                  _db.catalogPerfumes.id.equalsExp(_db.catalogNotes.perfumeId),
+                ),
+              ])..where(_db.catalogPerfumes.isPopular.equals(true)))
+              .map((r) => r.readTable(_db.catalogNotes))
+              .get()
+        : <CatalogNote>[];
     return _assemble(
       rows,
       accords,
@@ -139,6 +144,7 @@ class CatalogRepository {
           popularityScore: r.popularityScore,
           isPopular: r.isPopular,
           accordsInferred: r.accordsInferred,
+          searchKey: r.searchKey,
           accords: (accordsById[r.id] ?? [])
             ..sort((a, b) => b.weight.compareTo(a.weight)),
           notes: notesById[r.id] ?? const {},

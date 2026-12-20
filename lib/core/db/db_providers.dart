@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:drift/native.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/collection/data/collection_repository.dart';
@@ -13,8 +16,16 @@ import '../catalog/catalog_repository.dart';
 import 'app_database.dart';
 import 'open_app_database.dart';
 
-final catalogDatabaseProvider = FutureProvider<CatalogDatabase>((ref) async {
+/// Berkas katalog di penyimpanan aplikasi; disalin dari aset sekali per sesi.
+final catalogFileProvider = FutureProvider<File>((ref) async {
+  final clock = Stopwatch()..start();
   final file = await ensureCatalogFile();
+  debugPrint('Berkas katalog siap: ${clock.elapsedMilliseconds} ms');
+  return file;
+});
+
+final catalogDatabaseProvider = FutureProvider<CatalogDatabase>((ref) async {
+  final file = await ref.watch(catalogFileProvider.future);
   final db = CatalogDatabase(
     NativeDatabase.createInBackground(
       file,

@@ -47,7 +47,9 @@ Map<String, double> _noteMap(Map<NoteLayer, List<String>> notes) => {
   for (final n in notes.values.expand((n) => n)) n: 1.0,
 };
 
-bool Function(CatalogPerfume) _eligible({
+/// Syarat sebuah parfum katalog boleh disarankan: belum dimiliki, belum ada di
+/// daftar Coba, dan sesuai filter.
+bool Function(CatalogPerfume) eligibleFor({
   required List<BottleSnapshot> owned,
   Set<int> excluded = const {},
   String? gender,
@@ -63,7 +65,7 @@ bool Function(CatalogPerfume) _eligible({
   return (c) =>
       !excluded.contains(c.id) &&
       !ownedCatalogIds.contains(c.id) &&
-      !ownedKeys.contains(foldForSearch('${c.name} ${c.brand}')) &&
+      !ownedKeys.contains(c.searchKey ?? foldForSearch('${c.name} ${c.brand}')) &&
       (gender == null || c.gender == gender || c.gender == 'unisex') &&
       (groupFilter == null || c.brandGroup == groupFilter);
 }
@@ -111,7 +113,7 @@ List<Recommendation> recommendSimilar({
   int limit = 30,
 }) {
   if (profile.isEmpty) return [];
-  final eligible = _eligible(
+  final eligible = eligibleFor(
     owned: owned,
     excluded: excludedCatalogIds,
     gender: gender,
@@ -119,20 +121,18 @@ List<Recommendation> recommendSimilar({
   );
   final likedProfile = feedbackProfile(liked);
   final dislikedProfile = feedbackProfile(disliked);
-  final scored = <(CatalogPerfume, double)>[
-    for (final c in candidates.where(eligible))
-      (
-        c,
-        kAccordScoreWeight * cosine(profile.accords, _accordMap(c.accords)) +
-            kNoteScoreWeight * cosine(profile.notes, _noteMap(c.notes)) +
-            (favorites.contains(c.brandGroup) ? kFavoriteSimilarBonus : 0) +
-            _feedbackAdjustment(
-              _accordMap(c.accords),
-              likedProfile,
-              dislikedProfile,
-            ),
-      ),
-  ]..sort((a, b) => b.$2.compareTo(a.$2));
+  final scored = <(CatalogPerfume, double)>[];
+  for (final c in candidates.where(eligible)) {
+    final accordMap = _accordMap(c.accords);
+    scored.add((
+      c,
+      kAccordScoreWeight * cosine(profile.accords, accordMap) +
+          kNoteScoreWeight * cosine(profile.notes, _noteMap(c.notes)) +
+          (favorites.contains(c.brandGroup) ? kFavoriteSimilarBonus : 0) +
+          _feedbackAdjustment(accordMap, likedProfile, dislikedProfile),
+    ));
+  }
+  scored.sort((a, b) => b.$2.compareTo(a.$2));
   return [
     for (final (c, score) in scored.take(limit))
       Recommendation(perfume: c, score: score, reason: _ideaReason(c, profile)),
@@ -168,7 +168,7 @@ List<Recommendation> recommendNew({
   if (profile.isEmpty) return [];
   final likedProfile = feedbackProfile(liked);
   final dislikedProfile = feedbackProfile(disliked);
-  final eligible = _eligible(
+  final eligible = eligibleFor(
     owned: owned,
     excluded: excludedCatalogIds,
     gender: gender,

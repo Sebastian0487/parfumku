@@ -19,6 +19,7 @@ class CatalogPerfume {
     required this.accords,
     required this.notes,
     this.accordsInferred = false,
+    this.searchKey,
   });
 
   final int id;
@@ -38,6 +39,9 @@ class CatalogPerfume {
   final List<AccordWeight> accords;
   final Map<NoteLayer, List<String>> notes;
   final bool accordsInferred;
+
+  /// `foldForSearch('nama merek')`; null bila tidak dimuat dari katalog.
+  final String? searchKey;
 
   List<String> get accordNames => [for (final a in accords) a.accord];
 }

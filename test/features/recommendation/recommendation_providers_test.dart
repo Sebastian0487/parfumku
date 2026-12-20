@@ -52,16 +52,14 @@ void main() {
     final container = ProviderContainer(overrides: dbs.overrides);
     addTearDown(container.dispose);
 
-    final sub = container.listen(
-      recommendationsProvider((gender: null, group: null)),
-      (_, _) {},
+    final similar = await container.read(
+      recommendationsProvider((gender: null, group: null, fresh: false)).future,
     );
-    addTearDown(sub.close);
-    final result = await container.read(
-      recommendationsProvider((gender: null, group: null)).future,
+    final fresh = await container.read(
+      recommendationsProvider((gender: null, group: null, fresh: true)).future,
     );
 
-    expect(result.similar.first.perfume.name, 'Citrus Local');
-    expect(result.fresh.map((r) => r.perfume.name), contains('Oud Bomb'));
+    expect(similar.first.perfume.name, 'Citrus Local');
+    expect(fresh.map((r) => r.perfume.name), contains('Oud Bomb'));
   });
 }

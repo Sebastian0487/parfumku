@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,6 +8,7 @@ import '../../../core/domain/scent.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../recommendation/domain/ranking.dart';
 import '../../recommendation/domain/recommender.dart';
 import '../../recommendation/ui/recommendation_providers.dart';
 import 'perfume_summary.dart';
@@ -21,11 +24,18 @@ class _IdeasTabState extends ConsumerState<IdeasTab> {
   String? _gender;
   BrandGroup? _group;
   bool _fresh = false;
+  int _shown = kIdeasPageSize;
+
+  /// Mengubah tab atau filter selalu kembali ke halaman pertama.
+  void _reset(VoidCallback change) => setState(() {
+    change();
+    _shown = kIdeasPageSize;
+  });
 
   @override
   Widget build(BuildContext context) {
     final result = ref.watch(
-      recommendationsProvider((gender: _gender, group: _group)),
+      recommendationsProvider((gender: _gender, group: _group, fresh: _fresh)),
     );
     return Column(
       children: [
@@ -42,15 +52,16 @@ class _IdeasTabState extends ConsumerState<IdeasTab> {
               ButtonSegment(value: true, label: Text('Keluar dari kebiasaan')),
             ],
             selected: {_fresh},
-            onSelectionChanged: (s) => setState(() => _fresh = s.first),
+            onSelectionChanged: (s) => _reset(() => _fresh = s.first),
           ),
         ),
         _filters(),
         Expanded(
           child: result.when(
+            skipLoadingOnReload: true,
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (e, _) => EmptyState(message: 'Gagal memuat ide: $e'),
-            data: (r) => _list(_fresh ? r.fresh : r.similar),
+            data: _list,
           ),
         ),
       ],
@@ -76,7 +87,7 @@ class _IdeasTabState extends ConsumerState<IdeasTab> {
               child: ChoiceChip(
                 label: Text(label),
                 selected: _gender == value,
-                onSelected: (_) => setState(() => _gender = value),
+                onSelected: (_) => _reset(() => _gender = value),
               ),
             ),
           const SizedBox(width: AppTokens.spacingMd),
@@ -86,7 +97,7 @@ class _IdeasTabState extends ConsumerState<IdeasTab> {
               child: ChoiceChip(
                 label: Text(group?.label ?? 'Semua asal'),
                 selected: _group == group,
-                onSelected: (_) => setState(() => _group = group),
+                onSelected: (_) => _reset(() => _group = group),
               ),
             ),
         ],
@@ -101,6 +112,7 @@ class _IdeasTabState extends ConsumerState<IdeasTab> {
             'Belum ada ide. Tambah minimal 1 parfum (dengan notes) ke koleksi dulu.',
       );
     }
+    final visible = min(_shown, items.length);
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(
         AppTokens.gutter,
@@ -108,9 +120,22 @@ class _IdeasTabState extends ConsumerState<IdeasTab> {
         AppTokens.gutter,
         AppTokens.spacingLg,
       ),
-      itemCount: items.length,
+      itemCount: visible + 1,
       separatorBuilder: (_, _) => const SizedBox(height: AppTokens.spacing12),
-      itemBuilder: (context, i) => _IdeaCard(items[i]),
+      itemBuilder: (context, i) {
+        if (i < visible) return _IdeaCard(items[i]);
+        final remaining = items.length - visible;
+        if (remaining <= 0) {
+          return const Padding(
+            padding: EdgeInsets.symmetric(vertical: AppTokens.spacingSm),
+            child: Center(child: Text('Itu semua ide untuk saat ini')),
+          );
+        }
+        return OutlinedButton(
+          onPressed: () => setState(() => _shown += kIdeasPageSize),
+          child: Text('Tampilkan ${min(kIdeasPageSize, remaining)} lagi'),
+        );
+      },
     );
   }
 }

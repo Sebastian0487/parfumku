@@ -10,6 +10,8 @@ import 'package:parfum_application_1/core/db/app_database.dart';
 import 'package:parfum_application_1/core/db/db_providers.dart';
 import 'package:parfum_application_1/core/domain/scent.dart';
 import 'package:parfum_application_1/core/theme/app_theme.dart';
+import 'package:parfum_application_1/features/recommendation/domain/ranking.dart';
+import 'package:parfum_application_1/features/recommendation/ui/recommendation_providers.dart';
 
 import '../../tool/catalog/catalog_builder.dart';
 
@@ -31,6 +33,15 @@ class TestDbs {
     appDatabaseProvider.overrideWithValue(app),
     catalogRepositoryProvider.overrideWith(
       (ref) async => CatalogRepository(catalog),
+    ),
+    rankingRunnerProvider.overrideWithValue(
+      (job) => rankIdeas(
+        job,
+        ({required withNotes}) =>
+            CatalogRepository(catalog).loadRecommendationCandidates(
+              withNotes: withNotes,
+            ),
+      ),
     ),
   ];
 
