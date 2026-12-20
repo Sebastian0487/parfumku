@@ -4,17 +4,25 @@ import '../../../core/theme/app_tokens.dart';
 import '../../insights/domain/scent_dna.dart';
 
 enum BottleShape {
-  kotak('Klasik'),
-  bulat('Bulat'),
-  tabung('Ramping'),
-  flask('Flask'),
-  oktagonal('Permata'),
-  torso('Torso'),
-  persegi('Persegi'),
-  bahu('Bahu lebar'),
-  lonjong('Lonjong'),
-  lebar('Lebar'),
-  apotek('Apotek');
+  kotak('Insp. by Dior Sauvage'),
+  bulat('Insp. by Marc Jacobs'),
+  tabung('Insp. by CK One'),
+  flask('Insp. by Armani'),
+  oktagonal('Insp. by Flowerbomb'),
+  torso('Insp. by J.P. Gaultier'),
+  persegi('Insp. by Tom Ford'),
+  bahu('Insp. by Bvlgari'),
+  lonjong('Insp. by Hermès'),
+  lebar('Insp. by Byredo'),
+  apotek('Insp. by Margiela'),
+  menara('Insp. by Creed'),
+  koin('Insp. by LV'),
+  amfora('Insp. by Dior'),
+  beralur('Insp. by YSL'),
+  batangan('Insp. by Rabanne'),
+  attar('Insp. by Attar'),
+  bersudut('Insp. by Chanel'),
+  berfaset('Insp. by Versace');
 
   const BottleShape(this.label);
   final String label;
@@ -27,7 +35,23 @@ enum BottleShape {
 
 const kFloorY = 0.90;
 
-enum CapStyle { atomizer, block, clear, ring, stopper }
+enum CapStyle {
+  atomizer,
+  block,
+  clear,
+  ring,
+  stopper,
+  silverTall,
+  octagon,
+  goldDisc,
+  bar,
+  ribbed,
+  wideGold,
+  drum,
+  crown,
+}
+
+enum LabelStyle { paper, gold }
 
 class BottlePaths {
   const BottlePaths({
@@ -36,6 +60,9 @@ class BottlePaths {
     required this.collarHalf,
     this.facets = const [],
     this.cap = CapStyle.atomizer,
+    this.label,
+    this.labelStyle = LabelStyle.gold,
+    this.lines = const [],
   });
 
   final Path body;
@@ -43,7 +70,19 @@ class BottlePaths {
   final double collarHalf;
   final List<Offset> facets;
   final CapStyle cap;
+
+  /// Blank label plate in unit coordinates (no text, no logo).
+  final Rect? label;
+  final LabelStyle labelStyle;
+
+  /// Extra thin lines in unit coordinates: x1, y1, x2, y2.
+  final List<List<double>> lines;
 }
+
+List<Offset> _facetsOf(List<Offset> outer, Size s) => [
+  for (final o in outer) Offset(o.dx * s.width, o.dy * s.height),
+  for (final o in outer.reversed) Offset((1 - o.dx) * s.width, o.dy * s.height),
+];
 
 Path _mirrored(Size s, double topY, List<List<double>> segs) {
   Offset at(double x, double y) => Offset(x * s.width, y * s.height);
@@ -228,6 +267,141 @@ BottlePaths bottlePaths(BottleShape shape, Size s) {
           [0.82, 0.895, 0.79, 0.905, 0.72, 0.905],
           [0.5, 0.905],
         ]),
+      );
+    case BottleShape.menara:
+      return BottlePaths(
+        collarY: 0.366,
+        collarHalf: 0.13,
+        cap: CapStyle.silverTall,
+        lines: const [
+          [0.095, 0.84, 0.905, 0.84],
+        ],
+        body: _mirrored(s, 0.366, const [
+          [0.63, 0.366],
+          [0.75, 0.41, 0.91, 0.45, 0.91, 0.53],
+          [0.905, 0.835],
+          [0.94, 0.842, 0.94, 0.89, 0.915, 0.898],
+          [0.90, 0.905, 0.88, 0.905, 0.84, 0.905],
+          [0.5, 0.905],
+        ]),
+      );
+    case BottleShape.koin:
+      return BottlePaths(
+        collarY: 0.325,
+        collarHalf: 0.14,
+        cap: CapStyle.drum,
+        body: _mirrored(s, 0.325, const [
+          [0.64, 0.325],
+          [0.76, 0.325, 0.80, 0.34, 0.80, 0.40],
+          [0.80, 0.86],
+          [0.80, 0.89, 0.78, 0.905, 0.72, 0.905],
+          [0.5, 0.905],
+        ]),
+      );
+    case BottleShape.amfora:
+      return BottlePaths(
+        collarY: 0.225,
+        collarHalf: 0.075,
+        cap: CapStyle.goldDisc,
+        body: _mirrored(s, 0.225, const [
+          [0.575, 0.225],
+          [0.575, 0.40],
+          [0.575, 0.50, 0.89, 0.46, 0.89, 0.60],
+          [0.89, 0.74, 0.74, 0.80, 0.68, 0.895],
+          [0.675, 0.903, 0.66, 0.905, 0.62, 0.905],
+          [0.5, 0.905],
+        ]),
+      );
+    case BottleShape.beralur:
+      return BottlePaths(
+        collarY: 0.333,
+        collarHalf: 0.15,
+        cap: CapStyle.ribbed,
+        label: const Rect.fromLTRB(0.40, 0.56, 0.60, 0.70),
+        body: _mirrored(s, 0.333, const [
+          [0.74, 0.333],
+          [0.80, 0.333, 0.82, 0.340, 0.82, 0.375],
+          [0.82, 0.875],
+          [0.82, 0.895, 0.805, 0.905, 0.77, 0.905],
+          [0.5, 0.905],
+        ]),
+      );
+    case BottleShape.batangan:
+      return BottlePaths(
+        collarY: 0.262,
+        collarHalf: 0.10,
+        cap: CapStyle.bar,
+        label: const Rect.fromLTRB(0.40, 0.45, 0.60, 0.62),
+        lines: const [
+          [0.165, 0.33, 0.835, 0.33],
+        ],
+        body: _mirrored(s, 0.262, const [
+          [0.72, 0.262],
+          [0.835, 0.33],
+          [0.845, 0.875],
+          [0.82, 0.905],
+          [0.5, 0.905],
+        ]),
+        facets: _facetsOf(const [
+          Offset(0.72, 0.262),
+          Offset(0.835, 0.33),
+          Offset(0.845, 0.875),
+          Offset(0.82, 0.905),
+        ], s),
+      );
+    case BottleShape.attar:
+      return BottlePaths(
+        collarY: 0.315,
+        collarHalf: 0.125,
+        cap: CapStyle.crown,
+        body: _mirrored(s, 0.315, const [
+          [0.575, 0.315],
+          [0.575, 0.37],
+          [0.60, 0.42, 0.94, 0.45, 0.94, 0.65],
+          [0.94, 0.82, 0.88, 0.905, 0.72, 0.905],
+          [0.5, 0.905],
+        ]),
+      );
+    case BottleShape.bersudut:
+      return BottlePaths(
+        collarY: 0.37,
+        collarHalf: 0.085,
+        cap: CapStyle.octagon,
+        label: const Rect.fromLTRB(0.31, 0.55, 0.69, 0.75),
+        labelStyle: LabelStyle.paper,
+        body: _mirrored(s, 0.37, const [
+          [0.80, 0.37],
+          [0.86, 0.41],
+          [0.86, 0.865],
+          [0.82, 0.905],
+          [0.5, 0.905],
+        ]),
+        facets: _facetsOf(const [
+          Offset(0.80, 0.37),
+          Offset(0.86, 0.41),
+          Offset(0.86, 0.865),
+          Offset(0.82, 0.905),
+        ], s),
+      );
+    case BottleShape.berfaset:
+      return BottlePaths(
+        collarY: 0.33,
+        collarHalf: 0.12,
+        cap: CapStyle.wideGold,
+        label: const Rect.fromLTRB(0.38, 0.50, 0.62, 0.70),
+        body: _mirrored(s, 0.33, const [
+          [0.69, 0.33],
+          [0.83, 0.39],
+          [0.83, 0.84],
+          [0.76, 0.905],
+          [0.5, 0.905],
+        ]),
+        facets: _facetsOf(const [
+          Offset(0.69, 0.33),
+          Offset(0.83, 0.39),
+          Offset(0.83, 0.84),
+          Offset(0.76, 0.905),
+        ], s),
       );
   }
 }

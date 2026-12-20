@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_tokens.dart';
 import '../domain/bottle_shape.dart';
+import 'bottle_ornaments.dart';
 
 const kWaveAmplitude = 5.0;
 
@@ -105,6 +106,7 @@ class BottlePainter extends CustomPainter {
         ..strokeJoin = StrokeJoin.round,
     );
 
+    paintBottleDetails(canvas, size, paths, k);
     _paintCap(canvas, size, paths, k);
   }
 
@@ -298,6 +300,15 @@ class BottlePainter extends CustomPainter {
           ),
           hair,
         );
+      case CapStyle.silverTall ||
+          CapStyle.octagon ||
+          CapStyle.goldDisc ||
+          CapStyle.bar ||
+          CapStyle.ribbed ||
+          CapStyle.wideGold ||
+          CapStyle.drum ||
+          CapStyle.crown:
+        paintStyledCap(canvas, size, p, k);
     }
   }
 
