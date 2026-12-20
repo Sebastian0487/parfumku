@@ -51,3 +51,6 @@ tool/data/raw/
 
 # Original full-size scent art (kept locally, not bundled)
 scent_originals/
+
+# CodeGraph index
+.codegraph/
