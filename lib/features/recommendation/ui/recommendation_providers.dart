@@ -1,13 +1,11 @@
 import 'dart:io';
-import 'dart:isolate';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../../core/catalog/catalog_perfume.dart';
-import '../../../core/catalog/catalog_raw_loader.dart';
+import '../../../core/catalog/catalog_platform.dart';
 import '../../../core/db/db_providers.dart';
 import '../../../core/domain/scent.dart';
 import '../../try_list/domain/try_item.dart';
@@ -35,26 +33,9 @@ final recentUsageProvider = StreamProvider<List<UsageEntryWithBottle>>(
       .watchUsageSince(DateTime.now().subtract(const Duration(days: 30))),
 );
 
-Future<List<Recommendation>> _rankFromFile(RankingJob job, String path) =>
-    rankIdeas(
-      job,
-      ({required withNotes}) async =>
-          loadRecommendationCandidatesFromFile(path, withNotes: withNotes),
-      log: debugPrint,
-    );
-
-/// Menjalankan perhitungan di isolate yang membaca katalog sendiri (langsung
-/// dengan sqlite3), sehingga puluhan ribu parfum tidak disalin antar-isolate;
-/// hanya hasilnya yang kembali.
-Future<List<Recommendation>> rankInIsolate(RankingJob job, String path) =>
-    Isolate.run(() => _rankFromFile(job, path));
-
 /// Titik sambung agar tes bisa memakai katalog dalam memori.
 final rankingRunnerProvider = Provider<RankingRunner>((ref) {
-  return (job) async {
-    final file = await ref.read(catalogFileProvider.future);
-    return rankInIsolate(job, file.path);
-  };
+  return (job) => rankCatalog(ref, job);
 });
 
 /// Penyimpanan hasil ide terakhir; kegagalan membukanya berarti tanpa cache.

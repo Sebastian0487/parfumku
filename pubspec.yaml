@@ -49,6 +49,7 @@ dependencies:
   geolocator: ^14.0.1
   http: ^1.7.0
   sqlite3: ^3.5.2
+  typed_data: ^1.4.0
 
 dev_dependencies:
   flutter_test:

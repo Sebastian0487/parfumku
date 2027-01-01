@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -31,8 +33,25 @@ class SettingsScreen extends ConsumerWidget {
     final json = await BackupService(
       ref.read(appDatabaseProvider),
     ).exportJson();
-    final dir = await getTemporaryDirectory();
     final stamp = DateFormat('yyyyMMdd').format(DateTime.now());
+    if (kIsWeb) {
+      final name = 'parfum-cadangan-$stamp.json';
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [
+            XFile.fromData(
+              utf8.encode(json),
+              mimeType: 'application/json',
+              name: name,
+            ),
+          ],
+          fileNameOverrides: [name],
+          text: 'Cadangan Parfumku $stamp',
+        ),
+      );
+      return;
+    }
+    final dir = await getTemporaryDirectory();
     final file = File(p.join(dir.path, 'parfum-cadangan-$stamp.json'));
     await file.writeAsString(json, flush: true);
     await SharePlus.instance.share(

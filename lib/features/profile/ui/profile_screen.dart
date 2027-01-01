@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -53,6 +54,12 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   Future<void> _pickPhoto(BuildContext context, WidgetRef ref) async {
+    if (kIsWeb) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Foto profil belum tersedia di versi web.')),
+      );
+      return;
+    }
     try {
       final picked = await FilePicker.pickFiles(
         dialogTitle: 'Pilih foto profil',
