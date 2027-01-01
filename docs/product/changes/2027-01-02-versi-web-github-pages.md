@@ -13,7 +13,7 @@
 - **Hosting:** GitHub Pages lewat GitHub Actions (`.github/workflows/deploy-web.yml`).
 
 ## 2. Rincian
-- **Database pengguna:** `driftDatabase(web: ...)` + `web/sqlite3.wasm` + `web/drift_worker.js` (versi mengikuti `pubspec.lock`: sqlite3 3.5.2, drift 2.35.4). Data tersimpan di IndexedDB browser.
+- **Database pengguna:** `WasmDatabase` + `IndexedDbFileSystem` di thread utama (tanpa web worker; error "Load failed" di iPhone mode layar utama, diduga dari worker) + `web/sqlite3.wasm` (sqlite3 3.5.2). Data tersimpan di IndexedDB browser.
 - **Katalog (48 MB):** dimuat dari aset ke sqlite3 wasm dalam memori (`lib/core/catalog/catalog_platform_web.dart`); hanya baca.
 - **Ide parfum:** di web dihitung di thread utama (tidak ada isolate); di Android tetap isolate.
 - **Dibatasi di web:** foto profil, widget layar utama, cache ide dan cuaca antar-sesi (cuaca harus diaktifkan ulang tiap buka).

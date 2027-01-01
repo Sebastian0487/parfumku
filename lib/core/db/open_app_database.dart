@@ -1,14 +1,2 @@
-import 'package:drift_flutter/drift_flutter.dart';
-
-import 'app_database.dart';
-
-AppDatabase openAppDatabase() => AppDatabase(
-  driftDatabase(
-    name: 'parfum',
-    native: const DriftNativeOptions(shareAcrossIsolates: true),
-    web: DriftWebOptions(
-      sqlite3Wasm: Uri.parse('sqlite3.wasm'),
-      driftWorker: Uri.parse('drift_worker.js'),
-    ),
-  ),
-);
+export 'open_app_database_native.dart'
+    if (dart.library.js_interop) 'open_app_database_web.dart';
