@@ -6,6 +6,7 @@ import '../../../core/db/db_providers.dart';
 import '../../../core/db/open_app_database.dart';
 import '../../collection/data/collection_repository.dart';
 import '../../recommendation/ui/recommendation_providers.dart';
+import '../../reminder/data/reminder_platform.dart';
 import '../data/widget_pusher.dart';
 import '../data/widget_tap_handler.dart';
 import '../domain/widget_rows.dart';
@@ -57,7 +58,7 @@ Future<void> widgetBackgroundCallback(Uri? uri) async {
   WidgetsFlutterBinding.ensureInitialized();
   final db = openAppDatabase();
   try {
-    await handleWidgetTap(uri, db);
+    if (await handleWidgetTap(uri, db)) await cancelTodayReminder();
     await pushWidgetFromDatabase(db, HomeWidgetPusher());
   } finally {
     await db.close();

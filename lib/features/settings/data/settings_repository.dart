@@ -1,5 +1,6 @@
 import '../../../core/db/app_database.dart';
 import '../../../core/domain/scent.dart';
+import '../../reminder/domain/reminder_planner.dart';
 
 const kDefaultFavoriteGroups = {BrandGroup.lokal, BrandGroup.timurTengah};
 const kDefaultIdleMonths = 6;
@@ -59,4 +60,19 @@ class SettingsRepository {
   Stream<String?> watchHomeSlotsJson() => _watch(_homeSlotsKey);
 
   Future<void> setHomeSlotsJson(String json) => _set(_homeSlotsKey, json);
+
+  static const _reminderEnabledKey = 'reminderEnabled';
+  static const _reminderTimeKey = 'reminderTime';
+
+  Stream<bool> watchReminderEnabled() =>
+      _watch(_reminderEnabledKey).map((v) => v == '1');
+
+  Future<void> setReminderEnabled(bool on) =>
+      _set(_reminderEnabledKey, on ? '1' : '0');
+
+  Stream<ReminderTime> watchReminderTime() =>
+      _watch(_reminderTimeKey).map(ReminderTime.parse);
+
+  Future<void> setReminderTime(ReminderTime time) =>
+      _set(_reminderTimeKey, time.toStorage());
 }

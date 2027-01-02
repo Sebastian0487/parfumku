@@ -18,6 +18,7 @@ import '../../../core/widgets/section_header.dart';
 import '../../backup/data/backup_service.dart';
 import '../../insights/ui/insights_providers.dart';
 import '../../recommendation/ui/recommendation_providers.dart';
+import '../../reminder/ui/reminder_settings.dart';
 import '../data/settings_repository.dart';
 
 const kIdleMonthOptions = [3, 6, 9, 12];
@@ -137,6 +138,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
             ],
           ),
+          const ReminderSettings(),
           const SectionHeader('Cadangan data'),
           GlowCard(
             child: Column(

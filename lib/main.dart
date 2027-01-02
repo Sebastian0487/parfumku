@@ -5,6 +5,8 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'app/app.dart';
 import 'features/home_widget/ui/widget_sync.dart';
+import 'features/reminder/data/reminder_platform.dart';
+import 'features/reminder/ui/reminder_sync.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,5 +16,14 @@ Future<void> main() async {
   } on Object catch (e) {
     debugPrint('home widget callback not registered: $e');
   }
-  runApp(const ProviderScope(child: WidgetSync(child: App())));
+  try {
+    await initReminders();
+  } on Object catch (e) {
+    debugPrint('reminders not initialised: $e');
+  }
+  runApp(
+    const ProviderScope(
+      child: ReminderSync(child: WidgetSync(child: App())),
+    ),
+  );
 }
