@@ -1,0 +1,35 @@
+{
+  "brand": "Parfumku",
+  "tagline": "Koleksi parfum pribadi Anda",
+  "brief": "Aplikasi untuk mencatat, mengenal, dan memilih parfum dari koleksi sendiri. Harus terasa personal, rapi, dan hangat, bukan toko online yang ramai.",
+  "adjectives": ["personal", "segar", "rapi", "hangat"],
+  "criteria": "Berhasil bila: langsung terbaca sebagai parfum, tetap dikenali di 16 px, tetap bekerja dalam satu warna, dan tidak mirip logo parfum lain.",
+  "mockups": ["app-icon", "website", "social", "favicon-tab", "shopping-bag", "box"],
+  "nav": ["Koleksi", "Rekomendasi", "Profil"],
+  "brand_color": "#1F5FD6",
+  "greyscale": false,
+  "final": true,
+  "designer": "Parfumku",
+  "concepts": [
+    {
+      "name": "Flakon Mekar",
+      "symbol": "../svg/parfumku-symbol.svg",
+      "lockup": "../svg/parfumku-horizontal.svg",
+      "stacked": "../svg/parfumku-stacked.svg",
+      "avatar": "../svg/parfumku-symbol.svg",
+      "symbol_on_tile": "../svg/parfumku-symbol-reversed.svg",
+      "stacked_on_tile": "../svg/parfumku-stacked-reversed.svg",
+      "lockup_on_tile": "../svg/parfumku-horizontal-reversed.svg",
+      "symbol_on_dark": "../svg/parfumku-symbol-reversed.svg",
+      "lockup_on_dark": "../svg/parfumku-horizontal-reversed.svg",
+      "stacked_on_dark": "../svg/parfumku-stacked-reversed.svg",
+      "idea": "Botol parfum yang jendela kacanya berbentuk empat kelopak mekar; satu kelopak jingga menandai parfum hari ini.",
+      "rationale": [
+        "Siluet botol langsung berkata 'parfum', empat kelopak berkata 'aroma dan koleksi'",
+        "Hanya dua warna; tetap terbaca di satu warna dan di ukuran kecil",
+        "Kelopak jingga bisa dipakai ulang sebagai penanda 'favorit' atau 'dipakai hari ini' di dalam aplikasi"
+      ]
+    }
+  ],
+  "recommendation": "Flakon Mekar adalah logo final Parfumku."
+}
