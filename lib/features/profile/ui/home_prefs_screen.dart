@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/db_providers.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/glow_card.dart';
@@ -350,12 +351,12 @@ class _ActionBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = primary ? AppTokens.onBrand : AppTokens.brandDeep;
+    final fg = primary ? AppTokens.onBrand : context.colors.brandText;
     final radius = BorderRadius.circular(AppTokens.radiusMd);
     return Expanded(
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: primary ? null : AppTokens.surfaceTint,
+          color: primary ? null : context.colors.surfaceTint,
           gradient: primary ? AppTokens.gBrandDeep : null,
           borderRadius: radius,
         ),
@@ -425,8 +426,8 @@ class _ShapeSheet extends StatelessWidget {
                   padding: const EdgeInsets.all(AppTokens.spacingXs),
                   decoration: BoxDecoration(
                     color: s == current
-                        ? AppTokens.surface
-                        : AppTokens.surfaceTint,
+                        ? context.colors.surface
+                        : context.colors.surfaceTint,
                     borderRadius: BorderRadius.circular(AppTokens.radiusMd),
                     border: s == current
                         ? Border.all(color: AppTokens.brand, width: 2.5)
@@ -532,8 +533,8 @@ class _ColorSheet extends StatelessWidget {
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: c == current
-                                ? AppTokens.ink
-                                : AppTokens.inkFaint,
+                                ? context.colors.ink
+                                : context.colors.inkFaint,
                             width: c == current ? 3 : 1,
                           ),
                         ),
@@ -639,7 +640,7 @@ class _ArtTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const placeholder = ColoredBox(color: AppTokens.surfaceTint);
+    final placeholder = ColoredBox(color: context.colors.surfaceTint);
     final path = this.path;
     return Semantics(
       button: true,
@@ -652,7 +653,7 @@ class _ArtTile extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(AppTokens.spacingXs),
           decoration: BoxDecoration(
-            color: selected ? AppTokens.surface : AppTokens.surfaceTint,
+            color: selected ? context.colors.surface : context.colors.surfaceTint,
             borderRadius: BorderRadius.circular(AppTokens.radiusMd),
             border: selected
                 ? Border.all(color: AppTokens.brand, width: 2.5)

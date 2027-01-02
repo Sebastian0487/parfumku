@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/round_icon_button.dart';
 import '../../recommendation/ui/recommendation_providers.dart';
@@ -103,7 +104,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                                   ? 'Belum semprot hari ini'
                                   : '$todaySprays semprot hari ini',
                               style: text.bodySmall?.copyWith(
-                                color: AppTokens.inkMuted,
+                                color: context.colors.inkMuted,
                               ),
                             ),
                           ],
@@ -156,7 +157,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                     current.bottle.brand,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: text.bodyMedium?.copyWith(color: AppTokens.inkMuted),
+                    style: text.bodyMedium?.copyWith(color: context.colors.inkMuted),
                   ),
                 ],
               ),
@@ -215,7 +216,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> {
                     width: i == index ? 22 : 8,
                     height: 8,
                     decoration: BoxDecoration(
-                      color: i == index ? AppTokens.brand : AppTokens.inkFaint,
+                      color: i == index ? AppTokens.brand : context.colors.inkFaint,
                       borderRadius: BorderRadius.circular(999),
                     ),
                   ),
@@ -271,17 +272,17 @@ class _EmptyHero extends StatelessWidget {
       height: AppTokens.heroBottleHeight * 0.7,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppTokens.surface,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(AppTokens.radiusXl),
-        border: Border.all(color: AppTokens.line),
+        border: Border.all(color: context.colors.line),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(
+          Icon(
             Icons.water_drop_outlined,
             size: 48,
-            color: AppTokens.inkMuted,
+            color: context.colors.inkMuted,
           ),
           const SizedBox(height: AppTokens.spacingSm),
           const Text('Koleksimu masih kosong'),
@@ -317,7 +318,7 @@ class _DepletionArc extends ConsumerWidget {
           painter: _ArcTextPainter(
             text: text,
             style: Theme.of(context).textTheme.labelLarge!.copyWith(
-              color: AppTokens.ink,
+              color: context.colors.ink,
               fontWeight: FontWeight.w600,
             ),
           ),

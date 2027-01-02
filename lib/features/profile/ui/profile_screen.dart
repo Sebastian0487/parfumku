@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../../core/db/db_providers.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/glow_card.dart';
@@ -106,9 +107,9 @@ class ProfileScreen extends ConsumerWidget {
                 ),
                 child: Container(
                   padding: const EdgeInsets.all(3),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppTokens.surface,
+                    color: context.colors.surface,
                   ),
                   child: const ProfileAvatar(radius: 48),
                 ),
@@ -129,9 +130,9 @@ class ProfileScreen extends ConsumerWidget {
           AppCard(
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.account_circle_outlined,
-                  color: AppTokens.inkMuted,
+                  color: context.colors.inkMuted,
                 ),
                 const SizedBox(width: AppTokens.spacingSm),
                 const Expanded(
@@ -206,12 +207,12 @@ class _MenuTile extends StatelessWidget {
                 Text(title, style: text.titleSmall),
                 Text(
                   subtitle,
-                  style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+                  style: text.bodySmall?.copyWith(color: context.colors.inkMuted),
                 ),
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, color: AppTokens.inkMuted),
+          Icon(Icons.chevron_right, color: context.colors.inkMuted),
         ],
       ),
     );

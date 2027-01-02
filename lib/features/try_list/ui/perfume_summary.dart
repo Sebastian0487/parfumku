@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/catalog/catalog_perfume.dart';
 import '../../../core/format/formatters.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../collection/ui/perfume_badge.dart';
 
@@ -32,7 +33,7 @@ class PerfumeSummary extends StatelessWidget {
               Text(p.name, style: text.titleMedium),
               Text(
                 '${p.brand} · ${p.brandGroup.label}',
-                style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+                style: text.bodySmall?.copyWith(color: context.colors.inkMuted),
               ),
               if (formatPriceSize(p.priceIdr, p.sizeMl) case final price?)
                 Text(price, style: text.labelLarge),

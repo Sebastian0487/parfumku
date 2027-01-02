@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
 
 enum GlowTone { plain, brand, leaf, tangerine, berry }
@@ -31,20 +32,23 @@ class GlowCard extends StatelessWidget {
     GlowTone.berry => AppTokens.gBerry,
   };
 
-  Color get _foreground => switch (tone) {
+  Color _foreground(AppColors c) => switch (tone) {
     GlowTone.brand => AppTokens.onBrand,
+    GlowTone.plain => c.ink,
     _ => AppTokens.ink,
   };
 
   @override
   Widget build(BuildContext context) {
     final shape = BorderRadius.circular(radius);
+    final colors = context.colors;
+    final foreground = _foreground(colors);
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: _gradient == null ? AppTokens.surface : null,
+        color: _gradient == null ? colors.surface : null,
         gradient: _gradient,
         borderRadius: shape,
-        border: _gradient == null ? Border.all(color: AppTokens.line) : null,
+        border: _gradient == null ? Border.all(color: colors.line) : null,
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -55,9 +59,9 @@ class GlowCard extends StatelessWidget {
           child: Padding(
             padding: padding,
             child: DefaultTextStyle.merge(
-              style: TextStyle(color: _foreground),
+              style: TextStyle(color: foreground),
               child: IconTheme.merge(
-                data: IconThemeData(color: _foreground),
+                data: IconThemeData(color: foreground),
                 child: child,
               ),
             ),

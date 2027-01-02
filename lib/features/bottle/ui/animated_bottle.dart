@@ -97,7 +97,10 @@ class _AnimatedBottleState extends State<AnimatedBottle>
                           child: Text(
                             '$percent%',
                             style: Theme.of(context).textTheme.titleLarge
-                                ?.copyWith(fontWeight: FontWeight.w700),
+                                ?.copyWith(
+                                  color: AppTokens.ink,
+                                  fontWeight: FontWeight.w700,
+                                ),
                           ),
                         ),
                       ),

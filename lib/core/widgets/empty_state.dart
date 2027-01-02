@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
 
 class EmptyState extends StatelessWidget {
@@ -19,14 +20,14 @@ class EmptyState extends StatelessWidget {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
-                color: AppTokens.surfaceTint,
+              decoration: BoxDecoration(
+                color: context.colors.surfaceTint,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.water_drop_outlined,
                 size: 32,
-                color: AppTokens.brandDeep,
+                color: context.colors.brandText,
               ),
             ),
             const SizedBox(height: AppTokens.spacingMd),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
 
 enum GlowButtonVariant { brand, tangerine, soft, glass }
@@ -44,22 +45,23 @@ class _GlowButtonState extends State<GlowButton> {
     _ => null,
   };
 
-  Color get _face => switch (widget.variant) {
-    GlowButtonVariant.glass => AppTokens.surface,
-    _ => AppTokens.surfaceTint,
+  Color _face(AppColors c) => switch (widget.variant) {
+    GlowButtonVariant.glass => c.surface,
+    _ => c.surfaceTint,
   };
 
-  Color get _foreground => switch (widget.variant) {
+  Color _foreground(AppColors c) => switch (widget.variant) {
     GlowButtonVariant.brand => AppTokens.onBrand,
     GlowButtonVariant.tangerine => AppTokens.ink,
-    GlowButtonVariant.soft => AppTokens.brandDeep,
-    GlowButtonVariant.glass => AppTokens.leafDeep,
+    GlowButtonVariant.soft => c.brandText,
+    GlowButtonVariant.glass => c.leafText,
   };
 
   @override
   Widget build(BuildContext context) {
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final foreground = _enabled ? _foreground : AppTokens.inkFaint;
+    final colors = context.colors;
+    final foreground = _enabled ? _foreground(colors) : colors.inkFaint;
 
     return Semantics(
       button: true,
@@ -99,7 +101,7 @@ class _GlowButtonState extends State<GlowButton> {
               ? const EdgeInsets.symmetric(horizontal: AppTokens.spacingLg)
               : EdgeInsets.zero,
           decoration: BoxDecoration(
-            color: _enabled && _gradient != null ? null : _face,
+            color: _enabled && _gradient != null ? null : _face(colors),
             gradient: _enabled ? _gradient : null,
             shape: widget.circle ? BoxShape.circle : BoxShape.rectangle,
             borderRadius: widget.circle

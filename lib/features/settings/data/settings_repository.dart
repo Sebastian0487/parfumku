@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart' show ThemeMode;
+
 import '../../../core/db/app_database.dart';
 import '../../../core/domain/scent.dart';
 import '../../reminder/domain/reminder_planner.dart';
@@ -75,4 +77,12 @@ class SettingsRepository {
 
   Future<void> setReminderTime(ReminderTime time) =>
       _set(_reminderTimeKey, time.toStorage());
+
+  static const _themeModeKey = 'themeMode';
+
+  Stream<ThemeMode> watchThemeMode() => _watch(
+    _themeModeKey,
+  ).map((v) => ThemeMode.values.asNameMap()[v] ?? ThemeMode.system);
+
+  Future<void> setThemeMode(ThemeMode mode) => _set(_themeModeKey, mode.name);
 }

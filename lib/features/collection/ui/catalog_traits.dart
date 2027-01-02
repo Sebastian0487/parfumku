@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/catalog/catalog_perfume.dart';
 import '../../../core/catalog/search_key.dart';
 import '../../../core/db/db_providers.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/glow_card.dart';
 import '../domain/collection_models.dart';
@@ -127,7 +128,7 @@ class _TraitRow extends StatelessWidget {
             value: value / max,
             minHeight: 8,
             color: AppTokens.brand,
-            backgroundColor: AppTokens.surfaceTint,
+            backgroundColor: context.colors.surfaceTint,
           ),
         ],
       ),

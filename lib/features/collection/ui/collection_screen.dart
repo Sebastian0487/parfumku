@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/db/db_providers.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/glow_button.dart';
@@ -112,7 +113,7 @@ class _PerfumeCard extends StatelessWidget {
                 Text(first.perfumeName, style: text.titleSmall),
                 Text(
                   '${first.brand} · ${first.brandGroup.label}',
-                  style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+                  style: text.bodySmall?.copyWith(color: context.colors.inkMuted),
                 ),
                 if (first.accords.isEmpty)
                   Padding(

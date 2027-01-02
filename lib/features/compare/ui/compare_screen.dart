@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/db_providers.dart';
 import '../../../core/format/formatters.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/glow_card.dart';
 import '../../../core/widgets/section_header.dart';
@@ -105,7 +106,7 @@ class _SlotCard extends StatelessWidget {
           children: [
             Text(
               'Parfum $tag',
-              style: text.labelMedium?.copyWith(color: AppTokens.inkMuted),
+              style: text.labelMedium?.copyWith(color: context.colors.inkMuted),
             ),
             const SizedBox(height: AppTokens.spacingXs),
             if (s == null)
@@ -125,7 +126,7 @@ class _SlotCard extends StatelessWidget {
               ),
               Text(
                 s.brand,
-                style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+                style: text.bodySmall?.copyWith(color: context.colors.inkMuted),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -233,7 +234,7 @@ class _Result extends StatelessWidget {
         Text(
           'Daya tahan, sillage, dan musim dari suara pengguna Fragrantica '
           '(katalog). Harga koleksi adalah harga beli Anda.',
-          style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+          style: text.bodySmall?.copyWith(color: context.colors.inkMuted),
         ),
       ],
     );
@@ -273,7 +274,7 @@ class _ChipGroup extends StatelessWidget {
         children: [
           Text(
             label,
-            style: text.labelMedium?.copyWith(color: AppTokens.inkMuted),
+            style: text.labelMedium?.copyWith(color: context.colors.inkMuted),
           ),
           const SizedBox(height: AppTokens.spacingXs),
           Wrap(
@@ -284,7 +285,7 @@ class _ChipGroup extends StatelessWidget {
                 Chip(
                   label: Text(i),
                   visualDensity: VisualDensity.compact,
-                  backgroundColor: highlight ? AppTokens.surfaceTint : null,
+                  backgroundColor: highlight ? context.colors.surfaceTint : null,
                 ),
             ],
           ),
@@ -322,7 +323,7 @@ class _MetricRow extends StatelessWidget {
             child: Text(
               label,
               textAlign: TextAlign.center,
-              style: text.labelMedium?.copyWith(color: AppTokens.inkMuted),
+              style: text.labelMedium?.copyWith(color: context.colors.inkMuted),
             ),
           ),
           Expanded(

@@ -1,66 +1,81 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
+import 'app_colors.dart';
 import 'app_tokens.dart';
 
-TextStyle _sans(double size, double lineHeight, FontWeight weight) => TextStyle(
+TextStyle _sans(
+  Color color,
+  double size,
+  double lineHeight,
+  FontWeight weight,
+) => TextStyle(
   fontFamily: AppTokens.fontFamily,
-  color: AppTokens.ink,
+  color: color,
   fontSize: size,
   height: lineHeight / size,
   fontWeight: weight,
 );
 
-TextStyle _display(double size, double lineHeight, double tracking) =>
-    TextStyle(
-      fontFamily: AppTokens.fontFamily,
-      color: AppTokens.ink,
-      fontSize: size,
-      height: lineHeight / size,
-      fontWeight: FontWeight.w700,
-      letterSpacing: tracking,
-    );
+TextStyle _display(
+  Color color,
+  double size,
+  double lineHeight,
+  double tracking,
+) => TextStyle(
+  fontFamily: AppTokens.fontFamily,
+  color: color,
+  fontSize: size,
+  height: lineHeight / size,
+  fontWeight: FontWeight.w700,
+  letterSpacing: tracking,
+);
 
-ThemeData buildAppTheme() {
+ThemeData buildAppTheme([Brightness brightness = Brightness.light]) {
+  final dark = brightness == Brightness.dark;
+  final c = dark ? AppColors.dark : AppColors.light;
   final scheme =
       ColorScheme.fromSeed(
         seedColor: AppTokens.brand,
-        surface: AppTokens.bg,
+        brightness: brightness,
+        surface: c.bg,
       ).copyWith(
         primary: AppTokens.brand,
         onPrimary: AppTokens.onBrand,
-        primaryContainer: AppTokens.surfaceTint,
-        onPrimaryContainer: AppTokens.brandDeep,
+        primaryContainer: c.surfaceTint,
+        onPrimaryContainer: c.brandText,
         secondary: AppTokens.leaf,
         onSecondary: AppTokens.onBrand,
-        secondaryContainer: AppTokens.surfaceTint,
-        onSecondaryContainer: AppTokens.brandDeep,
+        secondaryContainer: c.surfaceTint,
+        onSecondaryContainer: c.brandText,
         tertiary: AppTokens.tangerine,
         onTertiary: AppTokens.onBrand,
-        error: AppTokens.danger,
+        error: c.dangerText,
         onError: AppTokens.onBrand,
-        surface: AppTokens.bg,
-        onSurface: AppTokens.ink,
-        onSurfaceVariant: AppTokens.inkMuted,
-        surfaceContainerLowest: AppTokens.surface,
-        surfaceContainerLow: AppTokens.surface,
-        surfaceContainer: AppTokens.surfaceTint,
-        surfaceContainerHigh: AppTokens.surfaceTint,
-        surfaceContainerHighest: AppTokens.surfaceTint,
-        outline: AppTokens.inkFaint,
-        outlineVariant: AppTokens.line,
+        surface: c.bg,
+        onSurface: c.ink,
+        onSurfaceVariant: c.inkMuted,
+        surfaceContainerLowest: c.surface,
+        surfaceContainerLow: c.surface,
+        surfaceContainer: c.surfaceTint,
+        surfaceContainerHigh: c.surfaceTint,
+        surfaceContainerHighest: c.surfaceTint,
+        outline: c.inkFaint,
+        outlineVariant: c.line,
       );
 
   final base = ThemeData(
     useMaterial3: true,
+    brightness: brightness,
     colorScheme: scheme,
     fontFamily: AppTokens.fontFamily,
-    scaffoldBackgroundColor: AppTokens.bg,
+    scaffoldBackgroundColor: c.bg,
   );
 
   final text = base.textTheme.apply(
     fontFamily: AppTokens.fontFamily,
-    bodyColor: AppTokens.ink,
-    displayColor: AppTokens.ink,
+    bodyColor: c.ink,
+    displayColor: c.ink,
   );
 
   const pill = StadiumBorder();
@@ -79,48 +94,52 @@ ThemeData buildAppTheme() {
       );
 
   return base.copyWith(
+    extensions: [c],
     textTheme: text.copyWith(
-      displayLarge: _display(34, 40, -0.68),
-      displayMedium: _display(34, 40, -0.68),
-      displaySmall: _display(30, 36, -0.6),
-      headlineLarge: _display(24, 30, -0.24),
-      headlineMedium: _display(24, 30, -0.24),
-      headlineSmall: _display(24, 30, -0.24),
-      titleLarge: _sans(20, 28, FontWeight.w600),
-      titleMedium: _sans(17, 24, FontWeight.w600),
-      titleSmall: _sans(15, 22, FontWeight.w600),
-      bodyLarge: _sans(15, 22, FontWeight.w400),
-      bodyMedium: _sans(14, 22, FontWeight.w400),
-      bodySmall: _sans(12, 18, FontWeight.w400),
-      labelLarge: _sans(15, 20, FontWeight.w600),
-      labelMedium: _sans(13, 18, FontWeight.w500),
-      labelSmall: _sans(11, 16, FontWeight.w500),
+      displayLarge: _display(c.ink, 34, 40, -0.68),
+      displayMedium: _display(c.ink, 34, 40, -0.68),
+      displaySmall: _display(c.ink, 30, 36, -0.6),
+      headlineLarge: _display(c.ink, 24, 30, -0.24),
+      headlineMedium: _display(c.ink, 24, 30, -0.24),
+      headlineSmall: _display(c.ink, 24, 30, -0.24),
+      titleLarge: _sans(c.ink, 20, 28, FontWeight.w600),
+      titleMedium: _sans(c.ink, 17, 24, FontWeight.w600),
+      titleSmall: _sans(c.ink, 15, 22, FontWeight.w600),
+      bodyLarge: _sans(c.ink, 15, 22, FontWeight.w400),
+      bodyMedium: _sans(c.ink, 14, 22, FontWeight.w400),
+      bodySmall: _sans(c.ink, 12, 18, FontWeight.w400),
+      labelLarge: _sans(c.ink, 15, 20, FontWeight.w600),
+      labelMedium: _sans(c.ink, 13, 18, FontWeight.w500),
+      labelSmall: _sans(c.ink, 11, 16, FontWeight.w500),
     ),
     appBarTheme: AppBarTheme(
-      backgroundColor: AppTokens.bg,
-      foregroundColor: AppTokens.ink,
+      backgroundColor: c.bg,
+      foregroundColor: c.ink,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
+      systemOverlayStyle: dark
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
       centerTitle: false,
-      titleTextStyle: _display(24, 30, -0.24).copyWith(color: AppTokens.ink),
+      titleTextStyle: _display(c.ink, 24, 30, -0.24).copyWith(color: c.ink),
     ),
     cardTheme: CardThemeData(
       elevation: 0,
-      color: AppTokens.surface,
+      color: c.surface,
       surfaceTintColor: Colors.transparent,
-      shape: cardShape.copyWith(side: const BorderSide(color: AppTokens.line)),
+      shape: cardShape.copyWith(side: BorderSide(color: c.line)),
       margin: EdgeInsets.zero,
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: AppTokens.surface,
+      backgroundColor: c.surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppTokens.radiusXl),
       ),
     ),
-    bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: AppTokens.surface,
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: c.surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
@@ -132,51 +151,50 @@ ThemeData buildAppTheme() {
       style: FilledButton.styleFrom(
         backgroundColor: AppTokens.brand,
         foregroundColor: AppTokens.onBrand,
-        disabledBackgroundColor: AppTokens.surfaceTint,
-        disabledForegroundColor: AppTokens.inkFaint,
+        disabledBackgroundColor: c.surfaceTint,
+        disabledForegroundColor: c.inkFaint,
         elevation: 0,
         minimumSize: const Size(48, AppTokens.sizeButton),
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.spacingLg),
         shape: pill,
-        textStyle: _sans(15, 20, FontWeight.w600),
+        textStyle: _sans(c.ink, 15, 20, FontWeight.w600),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppTokens.brandDeep,
+        foregroundColor: c.brandText,
         minimumSize: const Size(48, AppTokens.sizeButton),
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.spacingLg),
         side: const BorderSide(color: AppTokens.brand, width: 1.5),
         shape: pill,
-        textStyle: _sans(15, 20, FontWeight.w600),
+        textStyle: _sans(c.ink, 15, 20, FontWeight.w600),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: AppTokens.brandDeep,
+        foregroundColor: c.brandText,
         shape: pill,
-        textStyle: _sans(15, 20, FontWeight.w600),
+        textStyle: _sans(c.ink, 15, 20, FontWeight.w600),
       ),
     ),
     iconButtonTheme: IconButtonThemeData(
-      style: IconButton.styleFrom(foregroundColor: AppTokens.ink),
+      style: IconButton.styleFrom(foregroundColor: c.ink),
     ),
     chipTheme: base.chipTheme.copyWith(
-      backgroundColor: AppTokens.surface,
+      backgroundColor: c.surface,
       selectedColor: AppTokens.brand,
       secondarySelectedColor: AppTokens.brand,
-      disabledColor: AppTokens.surfaceTint,
+      disabledColor: c.surfaceTint,
       elevation: 0,
       pressElevation: 0,
-      side: const BorderSide(color: AppTokens.line),
-      labelStyle: _sans(13, 18, FontWeight.w500).copyWith(
+      side: BorderSide(color: c.line),
+      labelStyle: _sans(c.ink, 13, 18, FontWeight.w500).copyWith(
         color: WidgetStateColor.resolveWith(
-          (s) => s.contains(WidgetState.selected)
-              ? AppTokens.onBrand
-              : AppTokens.ink,
+          (s) => s.contains(WidgetState.selected) ? AppTokens.onBrand : c.ink,
         ),
       ),
       secondaryLabelStyle: _sans(
+        c.ink,
         13,
         18,
         FontWeight.w500,
@@ -184,9 +202,7 @@ ThemeData buildAppTheme() {
       iconTheme: IconThemeData(
         size: 18,
         color: WidgetStateColor.resolveWith(
-          (s) => s.contains(WidgetState.selected)
-              ? AppTokens.onBrand
-              : AppTokens.ink,
+          (s) => s.contains(WidgetState.selected) ? AppTokens.onBrand : c.ink,
         ),
       ),
       checkmarkColor: AppTokens.onBrand,
@@ -194,50 +210,46 @@ ThemeData buildAppTheme() {
       shape: fieldShape,
     ),
     tabBarTheme: TabBarThemeData(
-      labelColor: AppTokens.brandDeep,
-      unselectedLabelColor: AppTokens.inkMuted,
+      labelColor: c.brandText,
+      unselectedLabelColor: c.inkMuted,
       indicatorColor: AppTokens.brand,
       indicatorSize: TabBarIndicatorSize.label,
-      dividerColor: AppTokens.line,
-      labelStyle: _sans(15, 20, FontWeight.w600),
-      unselectedLabelStyle: _sans(15, 20, FontWeight.w500),
+      dividerColor: c.line,
+      labelStyle: _sans(c.ink, 15, 20, FontWeight.w600),
+      unselectedLabelStyle: _sans(c.ink, 15, 20, FontWeight.w500),
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected)
-              ? AppTokens.brand
-              : AppTokens.surface,
+          (s) => s.contains(WidgetState.selected) ? AppTokens.brand : c.surface,
         ),
         foregroundColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected)
-              ? AppTokens.onBrand
-              : AppTokens.ink,
+          (s) => s.contains(WidgetState.selected) ? AppTokens.onBrand : c.ink,
         ),
-        side: const WidgetStatePropertyAll(BorderSide(color: AppTokens.line)),
+        side: WidgetStatePropertyAll(BorderSide(color: c.line)),
         shape: WidgetStatePropertyAll(fieldShape),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: AppTokens.surface,
-      hintStyle: const TextStyle(color: AppTokens.inkMuted),
-      border: field(AppTokens.line),
-      enabledBorder: field(AppTokens.line),
-      focusedBorder: field(AppTokens.brandDeep, 2),
-      errorBorder: field(AppTokens.danger),
-      focusedErrorBorder: field(AppTokens.danger, 2),
-      errorStyle: const TextStyle(color: AppTokens.danger),
+      fillColor: c.surface,
+      hintStyle: TextStyle(color: c.inkMuted),
+      border: field(c.line),
+      enabledBorder: field(c.line),
+      focusedBorder: field(c.brandText, 2),
+      errorBorder: field(c.dangerText),
+      focusedErrorBorder: field(c.dangerText, 2),
+      errorStyle: TextStyle(color: c.dangerText),
     ),
     searchBarTheme: SearchBarThemeData(
-      backgroundColor: const WidgetStatePropertyAll(AppTokens.surface),
+      backgroundColor: WidgetStatePropertyAll(c.surface),
       surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
       elevation: const WidgetStatePropertyAll(0),
-      side: const WidgetStatePropertyAll(BorderSide(color: AppTokens.line)),
+      side: WidgetStatePropertyAll(BorderSide(color: c.line)),
       shape: WidgetStatePropertyAll(fieldShape),
       constraints: const BoxConstraints(minHeight: 54),
       hintStyle: WidgetStatePropertyAll(
-        _sans(14, 22, FontWeight.w400).copyWith(color: AppTokens.inkMuted),
+        _sans(c.ink, 14, 22, FontWeight.w400).copyWith(color: c.inkMuted),
       ),
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
@@ -247,13 +259,14 @@ ThemeData buildAppTheme() {
       shape: CircleBorder(),
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: AppTokens.ink,
+      backgroundColor: c.ink,
       contentTextStyle: _sans(
+        c.ink,
         14,
         22,
         FontWeight.w500,
-      ).copyWith(color: AppTokens.bg),
-      actionTextColor: AppTokens.amber,
+      ).copyWith(color: c.bg),
+      actionTextColor: dark ? AppTokens.brandDeep : AppTokens.amber,
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppTokens.radiusMd),
@@ -261,10 +274,10 @@ ThemeData buildAppTheme() {
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(
       color: AppTokens.brand,
-      linearTrackColor: AppTokens.surfaceTint,
-      circularTrackColor: AppTokens.surfaceTint,
+      linearTrackColor: c.surfaceTint,
+      circularTrackColor: c.surfaceTint,
       borderRadius: BorderRadius.circular(AppTokens.radiusPill),
     ),
-    dividerTheme: const DividerThemeData(color: AppTokens.line),
+    dividerTheme: DividerThemeData(color: c.line),
   );
 }

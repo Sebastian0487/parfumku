@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/db_providers.dart';
 import '../../../core/format/formatters.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../finance/ui/sell_bottle_sheet.dart';
@@ -30,14 +31,14 @@ class IdleBottleCard extends ConsumerWidget {
               Container(
                 width: 36,
                 height: 36,
-                decoration: const BoxDecoration(
-                  color: AppTokens.surfaceTint,
+                decoration: BoxDecoration(
+                  color: context.colors.surfaceTint,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.inventory_outlined,
                   size: 20,
-                  color: AppTokens.brandDeep,
+                  color: context.colors.brandText,
                 ),
               ),
               const SizedBox(width: AppTokens.spacing12),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/format/formatters.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/glow_card.dart';
 import '../../../core/widgets/section_header.dart';
@@ -32,7 +33,7 @@ class _CostPerUseSectionState extends ConsumerState<CostPerUseSection> {
         if (rows.isEmpty)
           Text(
             'Isi harga beli di botol untuk melihat biaya per pakai.',
-            style: text.bodyMedium?.copyWith(color: AppTokens.inkMuted),
+            style: text.bodyMedium?.copyWith(color: context.colors.inkMuted),
           )
         else ...[
           for (final r in shown) ...[
@@ -47,7 +48,7 @@ class _CostPerUseSectionState extends ConsumerState<CostPerUseSection> {
           Text(
             'Satu pakai = satu hari ada catatan semprot. Dari yang paling '
             'hemat.',
-            style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+            style: text.bodySmall?.copyWith(color: context.colors.inkMuted),
           ),
         ],
       ],
@@ -78,14 +79,14 @@ class _CostTile extends StatelessWidget {
                 Text(b.perfumeName, style: text.titleSmall),
                 Text(
                   '${formatRupiah(row.price)} · ${formatMl(b.sizeMl)}$status',
-                  style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+                  style: text.bodySmall?.copyWith(color: context.colors.inkMuted),
                 ),
                 Text(
                   perWear == null
                       ? 'Belum dipakai'
                       : '${row.wearDays} hari pakai · ${row.sprays} semprot'
                             ' · ${formatRupiah(perSpray!.round())}/semprot',
-                  style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+                  style: text.bodySmall?.copyWith(color: context.colors.inkMuted),
                 ),
               ],
             ),

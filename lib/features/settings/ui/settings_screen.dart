@@ -20,6 +20,7 @@ import '../../insights/ui/insights_providers.dart';
 import '../../recommendation/ui/recommendation_providers.dart';
 import '../../reminder/ui/reminder_settings.dart';
 import '../data/settings_repository.dart';
+import 'appearance_section.dart';
 
 const kIdleMonthOptions = [3, 6, 9, 12];
 
@@ -110,6 +111,7 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppTokens.gutter),
         children: [
+          const AppearanceSection(),
           const SectionHeader('Asal merek yang diutamakan di rekomendasi'),
           Wrap(
             spacing: AppTokens.spacingSm,

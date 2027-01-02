@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../usage/ui/spray_sheet.dart';
@@ -74,7 +75,7 @@ class _TodayCardState extends ConsumerState<TodayCard> {
             if (dayPartOf(DateTime.now()) != DayPart.sore)
               Text(
                 'Disesuaikan dengan waktu: ${dayPartOf(DateTime.now()).label} hari',
-                style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+                style: text.bodySmall?.copyWith(color: context.colors.inkMuted),
               ),
             const WeatherEnableTile(),
           ],

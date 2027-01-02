@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 
 const kMaxAccords = 5;
@@ -38,7 +39,7 @@ class AccordPicker extends StatelessWidget {
             avatar: selected.contains(accord)
                 ? CircleAvatar(
                     backgroundColor: AppTokens.onBrand,
-                    foregroundColor: AppTokens.brandDeep,
+                    foregroundColor: context.colors.brandText,
                     child: Text('${selected.indexOf(accord) + 1}'),
                   )
                 : null,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
 
 /// Kolom cari LGDS: putih 54px, sudut `radiusField`, garis tepi tipis.
@@ -21,9 +22,11 @@ class SearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const rounded = OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(AppTokens.radiusField)),
-      borderSide: BorderSide(color: AppTokens.line),
+    final rounded = OutlineInputBorder(
+      borderRadius: const BorderRadius.all(
+        Radius.circular(AppTokens.radiusField),
+      ),
+      borderSide: BorderSide(color: context.colors.line),
     );
     return TextField(
       key: fieldKey,
@@ -33,16 +36,18 @@ class SearchField extends StatelessWidget {
       style: Theme.of(context).textTheme.bodyMedium,
       decoration: InputDecoration(
         hintText: hintText,
-        prefixIcon: const Icon(Icons.search, color: AppTokens.inkMuted),
+        prefixIcon: Icon(Icons.search, color: context.colors.inkMuted),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppTokens.spacingMd,
           vertical: 16,
         ),
         border: rounded,
         enabledBorder: rounded,
-        focusedBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppTokens.radiusField)),
-          borderSide: BorderSide(color: AppTokens.brandDeep, width: 2),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(
+            Radius.circular(AppTokens.radiusField),
+          ),
+          borderSide: BorderSide(color: context.colors.brandText, width: 2),
         ),
       ),
     );

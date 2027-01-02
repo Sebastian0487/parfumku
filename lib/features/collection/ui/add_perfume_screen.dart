@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/catalog/catalog_perfume.dart';
 import '../../../core/db/db_providers.dart';
 import '../../../core/domain/scent.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/glow_card.dart';
 import '../../../core/widgets/search_field.dart';
@@ -140,7 +141,7 @@ class _AddPerfumeScreenState extends ConsumerState<AddPerfumeScreen> {
                         Text(
                           '${p.brand} · ${p.brandGroup.label}',
                           style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: AppTokens.inkMuted),
+                              ?.copyWith(color: context.colors.inkMuted),
                         ),
                         if (p.accordNames.isNotEmpty)
                           Text(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/format/formatters.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/glow_card.dart';
@@ -154,7 +155,7 @@ class _EntryTile extends StatelessWidget {
                 Text(e.label, style: text.titleSmall),
                 Text(
                   '${formatDate(e.date)} · ${e.detail}',
-                  style: text.bodySmall?.copyWith(color: AppTokens.inkMuted),
+                  style: text.bodySmall?.copyWith(color: context.colors.inkMuted),
                 ),
               ],
             ),
@@ -163,7 +164,7 @@ class _EntryTile extends StatelessWidget {
           Text(
             '${e.isSale ? '+' : '−'}${formatRupiah(e.amount)}',
             style: text.titleSmall?.copyWith(
-              color: e.isSale ? AppTokens.success : AppTokens.ink,
+              color: e.isSale ? context.colors.success : context.colors.ink,
             ),
           ),
         ],

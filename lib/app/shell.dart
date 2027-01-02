@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/theme/app_colors.dart';
 import '../core/theme/app_tokens.dart';
 import '../core/widgets/glow_button.dart';
 import '../features/home/ui/spray_action.dart';
@@ -56,7 +57,7 @@ class AppShell extends ConsumerWidget {
                   child: ImageIcon(
                     AssetImage(icon),
                     size: 22,
-                    color: selected ? AppTokens.onBrand : AppTokens.inkMuted,
+                    color: selected ? AppTokens.onBrand : context.colors.inkMuted,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -68,7 +69,7 @@ class AppShell extends ConsumerWidget {
                       fontSize: 11,
                       height: 16 / 11,
                       fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                      color: selected ? AppTokens.ink : AppTokens.inkMuted,
+                      color: selected ? context.colors.ink : context.colors.inkMuted,
                     ),
                   ),
                 ),
@@ -97,9 +98,9 @@ class AppShell extends ConsumerWidget {
                 height: AppTokens.sizeNav,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: AppTokens.surface,
+                    color: context.colors.surface,
                     borderRadius: BorderRadius.circular(AppTokens.radiusPill),
-                    border: Border.all(color: AppTokens.line),
+                    border: Border.all(color: context.colors.line),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
