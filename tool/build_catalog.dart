@@ -86,7 +86,10 @@ Future<void> main(List<String> args) async {
   out.parent.createSync(recursive: true);
   if (out.existsSync()) out.deleteSync();
   final db = CatalogDatabase(NativeDatabase(out));
-  await writeCatalog(db, withoutUnusedNotes(items));
+  await writeCatalog(
+    db,
+    withoutUnusedNotes(fillGapsFromLocal(items, localBuilt)),
+  );
   await db.customStatement('VACUUM');
   await db.close();
 

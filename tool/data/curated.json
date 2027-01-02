@@ -145,5 +145,12 @@
     "notes": {"top": ["bergamot", "black amber", "blackcurrant", "lemon"], "middle": ["musk", "praline", "violet"], "base": ["cedarwood", "vetiver"]},
     "popular": true,
     "source": "https://vivir.com/article/velixir-comus"
+  },
+  {
+    "name": "Constantine", "brand": "Mykonos", "group": "lokal", "gender": "unisex",
+    "accords": ["citrus", "fruity", "aromatic", "floral", "woody"],
+    "notes": {"top": ["cardamom", "violet leaf", "pineapple", "mandarin orange"], "middle": ["lily of the valley", "jasmine", "lavender", "artemisia"], "base": ["amberwood", "moss", "white musk"]},
+    "popular": false,
+    "source": "https://officialmykonos.com/products/mykonos-constantine-extrait-de-parfum-50ml"
   }
 ]

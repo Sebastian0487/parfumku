@@ -93,6 +93,7 @@ class BuiltPerfume {
   double popularityScore = 0;
 
   String get key => foldForSearch('$name $brand');
+  Iterable<String> get allNotes => notes.values.expand((n) => n);
 }
 
 String decodeCsvBytes(List<int> bytes) {
@@ -386,6 +387,47 @@ List<BuiltPerfume> dedupeByKey(Iterable<BuiltPerfume> items) {
   return byKey.values.toList();
 }
 
+/// Parfum lokal yang juga ada di Fragrantica: data toko mengisi kolom yang
+/// kosong saja, suara dan data Fragrantica tetap dipakai. Jalankan setelah
+/// [assignPopularity] agar peringkat popularitas tidak ikut berubah.
+List<BuiltPerfume> fillGapsFromLocal(
+  List<BuiltPerfume> base,
+  List<BuiltPerfume> local,
+) {
+  final byKey = {for (final l in dedupeByKey(local)) l.key: l};
+  return [
+    for (final p in base)
+      if (byKey[p.key] case final l? when !p.listedInStore)
+        BuiltPerfume(
+            name: p.name,
+            brand: p.brand,
+            country: p.country ?? l.country,
+            gender: p.gender ?? l.gender,
+            ratingValue: p.ratingValue,
+            ratingCount: p.ratingCount,
+            priceIdr: p.priceIdr ?? l.priceIdr,
+            sizeMl: p.sizeMl ?? l.sizeMl,
+            year: p.year,
+            longevity: p.longevity,
+            sillage: p.sillage,
+            seasons: p.seasons,
+            brandGroup: p.brandGroup,
+            accords: p.accords.isEmpty ? l.accords : p.accords,
+            notes: p.allNotes.isEmpty ? l.notes : p.notes,
+            isCurated: p.isCurated,
+            curatedPopular: p.curatedPopular,
+            listedInStore: true,
+            accordsInferred: p.accords.isEmpty
+                ? l.accordsInferred
+                : p.accordsInferred,
+          )
+          ..isPopular = p.isPopular
+          ..popularityScore = p.popularityScore
+      else
+        p,
+  ];
+}
+
 List<BuiltPerfume> mergeCurated(
   List<BuiltPerfume> base,
   List<BuiltPerfume> curated,
@@ -451,7 +493,7 @@ void assignPopularity(List<BuiltPerfume> items) {
 
 List<BuiltPerfume> withoutUnusedNotes(List<BuiltPerfume> items) => [
   for (final p in items)
-    if (p.isPopular)
+    if (p.isPopular || p.listedInStore)
       p
     else
       BuiltPerfume(

@@ -366,6 +366,46 @@ void main() {
     });
   });
 
+  test('fillGapsFromLocal fills only what the Fragrantica row lacks', () {
+    BuiltPerfume rated(Map<NoteLayer, List<String>> notes) => BuiltPerfume(
+      name: 'Farhampton',
+      brand: 'HMNS',
+      brandGroup: BrandGroup.lokal,
+      ratingCount: 9,
+      accords: const ['woody'],
+      notes: notes,
+    )..popularityScore = 0.7;
+    final local = BuiltPerfume(
+      name: 'farhampton',
+      brand: 'hmns',
+      brandGroup: BrandGroup.lokal,
+      ratingCount: 0,
+      priceIdr: 369000,
+      sizeMl: 100,
+      accords: const ['citrus'],
+      notes: const {
+        NoteLayer.top: ['bergamot'],
+      },
+      listedInStore: true,
+      accordsInferred: true,
+    );
+    final filled = fillGapsFromLocal([rated(const {})], [local]).single;
+    expect(filled.notes[NoteLayer.top], ['bergamot']);
+    expect(filled.priceIdr, 369000);
+    expect(filled.sizeMl, 100);
+    expect(filled.ratingCount, 9);
+    expect(filled.isPopular, isFalse);
+    expect(filled.popularityScore, 0.7);
+    expect(filled.accords, ['woody']);
+    expect(filled.accordsInferred, isFalse);
+    expect(withoutUnusedNotes([filled]).single.notes, isNotEmpty);
+
+    final own = {
+      NoteLayer.base: ['musk'],
+    };
+    expect(fillGapsFromLocal([rated(own)], [local]).single.notes, own);
+  });
+
   test('dedupeByKey keeps the first entry per name+brand', () {
     final items = dedupeByKey([
       BuiltPerfume(
