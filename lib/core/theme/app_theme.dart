@@ -105,7 +105,8 @@ ThemeData buildAppTheme([Brightness brightness = Brightness.light]) {
       titleLarge: _sans(c.ink, 20, 28, FontWeight.w600),
       titleMedium: _sans(c.ink, 17, 24, FontWeight.w600),
       titleSmall: _sans(c.ink, 15, 22, FontWeight.w600),
-      bodyLarge: _sans(c.ink, 15, 22, FontWeight.w400),
+      // Gaya teks kolom input: Safari iOS men-zoom halaman bila < 16px.
+      bodyLarge: _sans(c.ink, 16, 24, FontWeight.w400),
       bodyMedium: _sans(c.ink, 14, 22, FontWeight.w400),
       bodySmall: _sans(c.ink, 12, 18, FontWeight.w400),
       labelLarge: _sans(c.ink, 15, 20, FontWeight.w600),

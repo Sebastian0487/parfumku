@@ -33,13 +33,13 @@ class SearchField extends StatelessWidget {
       controller: controller,
       autofocus: autofocus,
       onChanged: onChanged,
-      style: Theme.of(context).textTheme.bodyMedium,
+      style: Theme.of(context).textTheme.bodyLarge,
       decoration: InputDecoration(
         hintText: hintText,
         prefixIcon: Icon(Icons.search, color: context.colors.inkMuted),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppTokens.spacingMd,
-          vertical: 16,
+          vertical: 15,
         ),
         border: rounded,
         enabledBorder: rounded,
