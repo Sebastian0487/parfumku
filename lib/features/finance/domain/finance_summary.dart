@@ -61,3 +61,33 @@ double? pricePerMl(int? price, double sizeMl) {
   if (price == null || sizeMl <= 0) return null;
   return price / sizeMl;
 }
+
+class SmallBottlesSummary {
+  const SmallBottlesSummary({
+    required this.count,
+    required this.totalMl,
+    required this.totalSpent,
+    required this.pricePerMl,
+  });
+
+  final int count;
+  final double totalMl;
+  final int totalSpent;
+  final double? pricePerMl;
+}
+
+/// Ringkasan dekan/sampel, terpisah dari total botol penuh.
+SmallBottlesSummary summarizeSmall(
+  int count,
+  double totalMl,
+  List<PurchaseRecord> purchases,
+) {
+  final spent = purchases.fold(0, (s, p) => s + p.price);
+  final ml = purchases.fold(0.0, (s, p) => s + p.sizeMl);
+  return SmallBottlesSummary(
+    count: count,
+    totalMl: totalMl,
+    totalSpent: spent,
+    pricePerMl: pricePerMl(spent, ml),
+  );
+}

@@ -18,6 +18,10 @@ final purchasesProvider = StreamProvider<List<PurchaseRecord>>(
   (ref) => ref.watch(financeRepositoryProvider).watchPurchases(),
 );
 
+final smallPurchasesProvider = StreamProvider<List<PurchaseRecord>>(
+  (ref) => ref.watch(financeRepositoryProvider).watchSmallPurchases(),
+);
+
 final salesProvider = StreamProvider<List<SaleRecord>>(
   (ref) => ref.watch(financeRepositoryProvider).watchSales(),
 );

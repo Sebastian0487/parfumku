@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/format/formatters.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../domain/collection_models.dart';
 
 class BottleFormData {
   const BottleFormData({
@@ -12,8 +13,10 @@ class BottleFormData {
     this.purchasePrice,
     this.purchaseDate,
     this.store,
+    this.kind = BottleKind.full,
   });
 
+  final BottleKind kind;
   final double sizeMl;
   final double initialMl;
   final double mlPerSpray;
@@ -22,6 +25,8 @@ class BottleFormData {
   final DateTime? purchaseDate;
   final String? store;
 }
+
+const _smallSizes = [1, 2, 5, 10];
 
 class BottleForm extends StatefulWidget {
   const BottleForm({
@@ -45,6 +50,7 @@ class _BottleFormState extends State<BottleForm> {
   final _price = TextEditingController();
   final _store = TextEditingController();
   DateTime _purchaseDate = DateUtils.dateOnly(DateTime.now());
+  BottleKind _kind = BottleKind.full;
   bool _saving = false;
 
   @override
@@ -98,6 +104,7 @@ class _BottleFormState extends State<BottleForm> {
           purchasePrice: parseRupiah(_price.text),
           purchaseDate: _price.text.trim().isEmpty ? null : _purchaseDate,
           store: _store.text.trim().isEmpty ? null : _store.text.trim(),
+          kind: _kind,
         ),
       );
     } finally {
@@ -113,13 +120,40 @@ class _BottleFormState extends State<BottleForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          SegmentedButton<BottleKind>(
+            key: const Key('kindField'),
+            segments: [
+              for (final k in BottleKind.values)
+                ButtonSegment(value: k, label: Text(k.label)),
+            ],
+            selected: {_kind},
+            onSelectionChanged: (s) => setState(() => _kind = s.first),
+          ),
+          gap,
           TextFormField(
             key: const Key('sizeField'),
             controller: _size,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: const InputDecoration(labelText: 'Ukuran botol (ml)'),
+            decoration: InputDecoration(
+              labelText: _kind == BottleKind.full
+                  ? 'Ukuran botol (ml)'
+                  : 'Ukuran ${_kind.label.toLowerCase()} (ml)',
+            ),
             validator: _positiveNumber,
           ),
+          if (_kind != BottleKind.full) ...[
+            const SizedBox(height: AppTokens.spacingSm),
+            Wrap(
+              spacing: AppTokens.spacingSm,
+              children: [
+                for (final ml in _smallSizes)
+                  ActionChip(
+                    label: Text('$ml ml'),
+                    onPressed: () => setState(() => _size.text = '$ml'),
+                  ),
+              ],
+            ),
+          ],
           gap,
           TextFormField(
             key: const Key('initialField'),

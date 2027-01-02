@@ -23,7 +23,7 @@ class AccordSurplus {
 }
 
 List<AccordSurplus> findSurplusAccords(List<BottleSnapshot> bottles) {
-  final active = bottles.where((b) => b.isActive).toList();
+  final active = bottles.where((b) => b.isActive && b.isFull).toList();
   if (active.length < kSurplusMinBottles) return [];
 
   final byMain = <String, List<BottleSnapshot>>{};

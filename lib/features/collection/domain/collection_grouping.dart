@@ -12,9 +12,12 @@ class PerfumeGroup {
 List<PerfumeGroup> groupByPerfume(
   List<BottleSnapshot> bottles, {
   required bool active,
+  bool smallOnly = false,
 }) {
   final grouped = <int, List<BottleSnapshot>>{};
-  for (final b in bottles.where((b) => b.isActive == active)) {
+  for (final b in bottles.where(
+    (b) => b.isActive == active && (!smallOnly || b.isSmall),
+  )) {
     grouped.putIfAbsent(b.perfumeId, () => []).add(b);
   }
   final groups = [

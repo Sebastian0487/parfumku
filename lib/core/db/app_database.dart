@@ -46,6 +46,7 @@ class Bottles extends Table {
   DateTimeColumn get purchaseDate => dateTime().nullable()();
   TextColumn get store => text().nullable()();
   DateTimeColumn get ignoredUntil => dateTime().nullable()();
+  TextColumn get kind => text().withDefault(const Constant('full'))();
 }
 
 @DataClassName('UsageLogRow')
@@ -130,7 +131,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -139,6 +140,7 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) await m.createTable(perfumeOccasions);
       if (from < 3) await m.createTable(tryItems);
       if (from < 4) await migrateToStableCatalogIds();
+      if (from < 5) await m.addColumn(bottles, bottles.kind);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

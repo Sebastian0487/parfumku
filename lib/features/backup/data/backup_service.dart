@@ -10,6 +10,9 @@ const kTableSinceVersion = {'perfume_occasions': 2, 'try_items': 3};
 /// Cadangan sebelum versi ini membawa nomor katalog urut yang sudah tidak berlaku.
 const kStableCatalogIdSince = 4;
 
+/// Cadangan sebelum versi ini belum punya kolom `kind` pada botol.
+const kBottleKindSince = 5;
+
 class BackupFormatException implements Exception {
   const BackupFormatException(this.message);
 
@@ -72,6 +75,17 @@ class BackupService {
     });
   }
 
+  Map<String, dynamic> _upgradeRow(
+    String table,
+    int version,
+    Map<String, dynamic> row,
+  ) {
+    if (table == 'bottles' && version < kBottleKindSince) {
+      return {...row, 'kind': 'full'};
+    }
+    return row;
+  }
+
   ({int version, Map<String, List<Insertable>> tables}) _parse(String json) {
     final Object? decoded;
     try {
@@ -104,7 +118,8 @@ class BackupService {
       }
       try {
         result[name] = [
-          for (final row in rows) fromJson(row as Map<String, dynamic>),
+          for (final row in rows)
+            fromJson(_upgradeRow(name, version, row as Map<String, dynamic>)),
         ];
       } catch (_) {
         throw BackupFormatException('Data $name di cadangan rusak.');

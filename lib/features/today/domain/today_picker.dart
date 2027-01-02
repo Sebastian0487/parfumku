@@ -13,6 +13,10 @@ const kIdleWeeksReasonDays = 14;
 const kFullReasonFraction = 0.8;
 const kDayPartWeight = 25.0;
 const kDayPartReasonAffinity = 0.6;
+
+/// Dorongan skor untuk dekan/sampel: makin sedikit sisanya, makin besar.
+const kSmallBonusMax = 15.0;
+const kSmallReasonFraction = 0.5;
 const kFallbackReason =
     'Tidak ada yang pas untuk suasana ini — coba yang lama tak dipakai';
 
@@ -65,11 +69,20 @@ class _Ctx {
     final base =
         min(_idleDays(b, now), kMaxIdleDaysScore) +
         b.remainingFraction * 100 * kRemainingScoreWeight;
+    final small = b.isSmall
+        ? kSmallBonusMax * (1 - b.remainingFraction.clamp(0.0, 1.0))
+        : 0.0;
     final aff = affinity(b);
-    return aff == null ? base : base + (aff - 0.5) * 2 * kDayPartWeight;
+    return aff == null
+        ? base + small
+        : base + small + (aff - 0.5) * 2 * kDayPartWeight;
   }
 
   String reason(BottleSnapshot b, Occasion? occasion) {
+    if (b.isSmall && b.remainingFraction <= kSmallReasonFraction) {
+      return '${b.kind.label} tinggal '
+          '${(b.remainingFraction * 100).round()}%, habiskan dulu';
+    }
     final w = weather;
     if (w != null) {
       final wa = affinity(b);

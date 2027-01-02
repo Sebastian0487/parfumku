@@ -73,6 +73,7 @@ class _AddPerfumeScreenState extends ConsumerState<AddPerfumeScreen> {
       purchasePrice: bottle.purchasePrice,
       purchaseDate: bottle.purchaseDate,
       store: bottle.store,
+      kind: bottle.kind,
     );
     if (!mounted) return;
     if (widget.onSaved != null) {

@@ -40,10 +40,19 @@ class FinanceRepository {
     });
   }
 
-  Stream<List<PurchaseRecord>> watchPurchases() {
+  /// Pembelian botol penuh; dekan dan sampel dipisah di [watchSmallPurchases].
+  Stream<List<PurchaseRecord>> watchPurchases() => _watchPurchases(full: true);
+
+  Stream<List<PurchaseRecord>> watchSmallPurchases() =>
+      _watchPurchases(full: false);
+
+  Stream<List<PurchaseRecord>> _watchPurchases({required bool full}) {
+    final isFull = _db.bottles.kind.equals(BottleKind.full.name);
     final query = _db.select(_db.bottles).join([
       innerJoin(_db.perfumes, _db.perfumes.id.equalsExp(_db.bottles.perfumeId)),
-    ])..where(_db.bottles.purchasePrice.isNotNull());
+    ])..where(
+      _db.bottles.purchasePrice.isNotNull() & (full ? isFull : isFull.not()),
+    );
     return query.watch().map(
       (rows) => [
         for (final r in rows)

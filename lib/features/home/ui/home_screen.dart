@@ -20,6 +20,8 @@ import '../../insights/ui/insights_providers.dart';
 import '../../usage/ui/spray_sheet.dart';
 import '../../recap/ui/recap_home_card.dart';
 import '../../today/ui/today_card.dart';
+import '../../try_list/ui/sample_decision_card.dart';
+import '../../try_list/ui/try_providers.dart';
 import 'home_hero.dart';
 import 'home_providers.dart';
 
@@ -82,12 +84,17 @@ class _HomeBody extends ConsumerWidget {
     final top = ref.watch(topUsedThisWeekProvider);
     final spending = ref.watch(monthSpendingProvider);
     final dna = ref.watch(scentDnaProvider);
+    final decisions = ref.watch(pendingSampleDecisionsProvider);
     const gap = SizedBox(height: AppTokens.spacingSm);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const TodayCard(),
+        for (final b in decisions.take(2)) ...[
+          const SizedBox(height: AppTokens.spacingSm),
+          SampleDecisionCard(bottle: b),
+        ],
         const SectionHeader('Semprot cepat'),
         SizedBox(
           height: 48,

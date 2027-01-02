@@ -10,6 +10,7 @@ import '../../../core/widgets/section_header.dart';
 import '../domain/finance_summary.dart';
 import 'cost_per_use_section.dart';
 import 'finance_providers.dart';
+import 'small_bottles_section.dart';
 
 enum _Period { month, year, all }
 
@@ -94,6 +95,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
             ),
           ),
           const CostPerUseSection(),
+          const SmallBottlesSection(),
           const SectionHeader('Transaksi'),
           if (entries.isEmpty)
             const EmptyState(message: 'Belum ada transaksi di periode ini.'),

@@ -1776,6 +1776,16 @@ class $BottlesTable extends Bottles with TableInfo<$BottlesTable, BottleRow> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('full'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1789,6 +1799,7 @@ class $BottlesTable extends Bottles with TableInfo<$BottlesTable, BottleRow> {
     purchaseDate,
     store,
     ignoredUntil,
+    kind,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1885,6 +1896,12 @@ class $BottlesTable extends Bottles with TableInfo<$BottlesTable, BottleRow> {
         ),
       );
     }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    }
     return context;
   }
 
@@ -1938,6 +1955,10 @@ class $BottlesTable extends Bottles with TableInfo<$BottlesTable, BottleRow> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}ignored_until'],
       ),
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
     );
   }
 
@@ -1959,6 +1980,7 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
   final DateTime? purchaseDate;
   final String? store;
   final DateTime? ignoredUntil;
+  final String kind;
   const BottleRow({
     required this.id,
     required this.perfumeId,
@@ -1971,6 +1993,7 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
     this.purchaseDate,
     this.store,
     this.ignoredUntil,
+    required this.kind,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1994,6 +2017,7 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
     if (!nullToAbsent || ignoredUntil != null) {
       map['ignored_until'] = Variable<DateTime>(ignoredUntil);
     }
+    map['kind'] = Variable<String>(kind);
     return map;
   }
 
@@ -2018,6 +2042,7 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
       ignoredUntil: ignoredUntil == null && nullToAbsent
           ? const Value.absent()
           : Value(ignoredUntil),
+      kind: Value(kind),
     );
   }
 
@@ -2038,6 +2063,7 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
       purchaseDate: serializer.fromJson<DateTime?>(json['purchaseDate']),
       store: serializer.fromJson<String?>(json['store']),
       ignoredUntil: serializer.fromJson<DateTime?>(json['ignoredUntil']),
+      kind: serializer.fromJson<String>(json['kind']),
     );
   }
   @override
@@ -2055,6 +2081,7 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
       'purchaseDate': serializer.toJson<DateTime?>(purchaseDate),
       'store': serializer.toJson<String?>(store),
       'ignoredUntil': serializer.toJson<DateTime?>(ignoredUntil),
+      'kind': serializer.toJson<String>(kind),
     };
   }
 
@@ -2070,6 +2097,7 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
     Value<DateTime?> purchaseDate = const Value.absent(),
     Value<String?> store = const Value.absent(),
     Value<DateTime?> ignoredUntil = const Value.absent(),
+    String? kind,
   }) => BottleRow(
     id: id ?? this.id,
     perfumeId: perfumeId ?? this.perfumeId,
@@ -2084,6 +2112,7 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
     purchaseDate: purchaseDate.present ? purchaseDate.value : this.purchaseDate,
     store: store.present ? store.value : this.store,
     ignoredUntil: ignoredUntil.present ? ignoredUntil.value : this.ignoredUntil,
+    kind: kind ?? this.kind,
   );
   BottleRow copyWithCompanion(BottlesCompanion data) {
     return BottleRow(
@@ -2106,6 +2135,7 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
       ignoredUntil: data.ignoredUntil.present
           ? data.ignoredUntil.value
           : this.ignoredUntil,
+      kind: data.kind.present ? data.kind.value : this.kind,
     );
   }
 
@@ -2122,7 +2152,8 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
           ..write('purchasePrice: $purchasePrice, ')
           ..write('purchaseDate: $purchaseDate, ')
           ..write('store: $store, ')
-          ..write('ignoredUntil: $ignoredUntil')
+          ..write('ignoredUntil: $ignoredUntil, ')
+          ..write('kind: $kind')
           ..write(')'))
         .toString();
   }
@@ -2140,6 +2171,7 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
     purchaseDate,
     store,
     ignoredUntil,
+    kind,
   );
   @override
   bool operator ==(Object other) =>
@@ -2155,7 +2187,8 @@ class BottleRow extends DataClass implements Insertable<BottleRow> {
           other.purchasePrice == this.purchasePrice &&
           other.purchaseDate == this.purchaseDate &&
           other.store == this.store &&
-          other.ignoredUntil == this.ignoredUntil);
+          other.ignoredUntil == this.ignoredUntil &&
+          other.kind == this.kind);
 }
 
 class BottlesCompanion extends UpdateCompanion<BottleRow> {
@@ -2170,6 +2203,7 @@ class BottlesCompanion extends UpdateCompanion<BottleRow> {
   final Value<DateTime?> purchaseDate;
   final Value<String?> store;
   final Value<DateTime?> ignoredUntil;
+  final Value<String> kind;
   const BottlesCompanion({
     this.id = const Value.absent(),
     this.perfumeId = const Value.absent(),
@@ -2182,6 +2216,7 @@ class BottlesCompanion extends UpdateCompanion<BottleRow> {
     this.purchaseDate = const Value.absent(),
     this.store = const Value.absent(),
     this.ignoredUntil = const Value.absent(),
+    this.kind = const Value.absent(),
   });
   BottlesCompanion.insert({
     this.id = const Value.absent(),
@@ -2195,6 +2230,7 @@ class BottlesCompanion extends UpdateCompanion<BottleRow> {
     this.purchaseDate = const Value.absent(),
     this.store = const Value.absent(),
     this.ignoredUntil = const Value.absent(),
+    this.kind = const Value.absent(),
   }) : perfumeId = Value(perfumeId),
        sizeMl = Value(sizeMl),
        initialMl = Value(initialMl),
@@ -2211,6 +2247,7 @@ class BottlesCompanion extends UpdateCompanion<BottleRow> {
     Expression<DateTime>? purchaseDate,
     Expression<String>? store,
     Expression<DateTime>? ignoredUntil,
+    Expression<String>? kind,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -2224,6 +2261,7 @@ class BottlesCompanion extends UpdateCompanion<BottleRow> {
       if (purchaseDate != null) 'purchase_date': purchaseDate,
       if (store != null) 'store': store,
       if (ignoredUntil != null) 'ignored_until': ignoredUntil,
+      if (kind != null) 'kind': kind,
     });
   }
 
@@ -2239,6 +2277,7 @@ class BottlesCompanion extends UpdateCompanion<BottleRow> {
     Value<DateTime?>? purchaseDate,
     Value<String?>? store,
     Value<DateTime?>? ignoredUntil,
+    Value<String>? kind,
   }) {
     return BottlesCompanion(
       id: id ?? this.id,
@@ -2252,6 +2291,7 @@ class BottlesCompanion extends UpdateCompanion<BottleRow> {
       purchaseDate: purchaseDate ?? this.purchaseDate,
       store: store ?? this.store,
       ignoredUntil: ignoredUntil ?? this.ignoredUntil,
+      kind: kind ?? this.kind,
     );
   }
 
@@ -2291,6 +2331,9 @@ class BottlesCompanion extends UpdateCompanion<BottleRow> {
     if (ignoredUntil.present) {
       map['ignored_until'] = Variable<DateTime>(ignoredUntil.value);
     }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
     return map;
   }
 
@@ -2307,7 +2350,8 @@ class BottlesCompanion extends UpdateCompanion<BottleRow> {
           ..write('purchasePrice: $purchasePrice, ')
           ..write('purchaseDate: $purchaseDate, ')
           ..write('store: $store, ')
-          ..write('ignoredUntil: $ignoredUntil')
+          ..write('ignoredUntil: $ignoredUntil, ')
+          ..write('kind: $kind')
           ..write(')'))
         .toString();
   }
@@ -5421,6 +5465,7 @@ typedef $$BottlesTableCreateCompanionBuilder =
       Value<DateTime?> purchaseDate,
       Value<String?> store,
       Value<DateTime?> ignoredUntil,
+      Value<String> kind,
     });
 typedef $$BottlesTableUpdateCompanionBuilder =
     BottlesCompanion Function({
@@ -5435,6 +5480,7 @@ typedef $$BottlesTableUpdateCompanionBuilder =
       Value<DateTime?> purchaseDate,
       Value<String?> store,
       Value<DateTime?> ignoredUntil,
+      Value<String> kind,
     });
 
 final class $$BottlesTableReferences
@@ -5570,6 +5616,11 @@ class $$BottlesTableFilterComposer
 
   ColumnFilters<DateTime> get ignoredUntil => $composableBuilder(
     column: $table.ignoredUntil,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5731,6 +5782,11 @@ class $$BottlesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$PerfumesTableOrderingComposer get perfumeId {
     final $$PerfumesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -5801,6 +5857,9 @@ class $$BottlesTableAnnotationComposer
     column: $table.ignoredUntil,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
 
   $$PerfumesTableAnnotationComposer get perfumeId {
     final $$PerfumesTableAnnotationComposer composer = $composerBuilder(
@@ -5945,6 +6004,7 @@ class $$BottlesTableTableManager
                 Value<DateTime?> purchaseDate = const Value.absent(),
                 Value<String?> store = const Value.absent(),
                 Value<DateTime?> ignoredUntil = const Value.absent(),
+                Value<String> kind = const Value.absent(),
               }) => BottlesCompanion(
                 id: id,
                 perfumeId: perfumeId,
@@ -5957,6 +6017,7 @@ class $$BottlesTableTableManager
                 purchaseDate: purchaseDate,
                 store: store,
                 ignoredUntil: ignoredUntil,
+                kind: kind,
               ),
           createCompanionCallback:
               ({
@@ -5971,6 +6032,7 @@ class $$BottlesTableTableManager
                 Value<DateTime?> purchaseDate = const Value.absent(),
                 Value<String?> store = const Value.absent(),
                 Value<DateTime?> ignoredUntil = const Value.absent(),
+                Value<String> kind = const Value.absent(),
               }) => BottlesCompanion.insert(
                 id: id,
                 perfumeId: perfumeId,
@@ -5983,6 +6045,7 @@ class $$BottlesTableTableManager
                 purchaseDate: purchaseDate,
                 store: store,
                 ignoredUntil: ignoredUntil,
+                kind: kind,
               ),
           withReferenceMapper: (p0) => p0
               .map(

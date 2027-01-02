@@ -44,6 +44,7 @@ List<BottleSnapshot> almostEmpty(
 ) => [
   for (final b in bottles)
     if (b.isActive &&
+        b.isFull &&
         (b.remainingFraction <= kAlmostEmptyFraction ||
             (estimates[b.bottleId]?.daysLeft ?? kAlmostEmptyDays + 1) <=
                 kAlmostEmptyDays))

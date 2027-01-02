@@ -65,6 +65,7 @@ class CollectionRepository {
     int? purchasePrice,
     DateTime? purchaseDate,
     String? store,
+    BottleKind kind = BottleKind.full,
   }) {
     return _db
         .into(_db.bottles)
@@ -78,6 +79,7 @@ class CollectionRepository {
             purchasePrice: Value(purchasePrice),
             purchaseDate: Value(purchaseDate),
             store: Value(store),
+            kind: Value(kind.name),
           ),
         );
   }
@@ -208,6 +210,7 @@ class CollectionRepository {
       ),
       mlPerSpray: b.mlPerSpray,
       status: BottleStatus.fromName(b.status),
+      kind: BottleKind.fromName(b.kind),
       startedAt: b.startedAt,
       lastUsedAt: lastUsed,
       ignoredUntil: b.ignoredUntil,

@@ -13,10 +13,13 @@ import '../../../core/widgets/section_header.dart';
 import '../../bottle/ui/bottle_share_sheet.dart';
 import '../../finance/ui/sell_bottle_sheet.dart';
 import '../../today/ui/occasion_editor.dart';
+import '../../try_list/ui/sample_decision_card.dart';
+import '../../try_list/ui/try_providers.dart';
 import '../../usage/ui/bottle_usage_section.dart';
 import '../domain/collection_models.dart';
-import 'bottle_form.dart';
+import 'add_bottle_sheet.dart';
 import 'catalog_traits.dart';
+import 'kind_badge.dart';
 import 'perfume_badge.dart';
 import 'remaining_bar.dart';
 
@@ -24,42 +27,6 @@ class PerfumeDetailScreen extends ConsumerWidget {
   const PerfumeDetailScreen({super.key, required this.perfumeId});
 
   final int perfumeId;
-
-  Future<void> _addBottle(BuildContext context, WidgetRef ref) async {
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (sheetContext) => Padding(
-        padding: EdgeInsets.only(
-          left: AppTokens.gutter,
-          right: AppTokens.gutter,
-          top: AppTokens.spacingSm,
-          bottom:
-              MediaQuery.of(sheetContext).viewInsets.bottom + AppTokens.gutter,
-        ),
-        child: SingleChildScrollView(
-          child: BottleForm(
-            submitLabel: 'Tambah botol',
-            onSubmit: (data) async {
-              await ref
-                  .read(collectionRepositoryProvider)
-                  .addBottle(
-                    perfumeId: perfumeId,
-                    sizeMl: data.sizeMl,
-                    initialMl: data.initialMl,
-                    mlPerSpray: data.mlPerSpray,
-                    startedAt: data.startedAt,
-                    purchasePrice: data.purchasePrice,
-                    purchaseDate: data.purchaseDate,
-                    store: data.store,
-                  );
-              if (sheetContext.mounted) Navigator.of(sheetContext).pop();
-            },
-          ),
-        ),
-      ),
-    );
-  }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final ok = await showDialog<bool>(
@@ -103,6 +70,10 @@ class PerfumeDetailScreen extends ConsumerWidget {
           );
         }
         final p = bottles.first;
+        final decisions = [
+          for (final d in ref.watch(pendingSampleDecisionsProvider))
+            if (d.perfumeId == perfumeId) d,
+        ];
         final text = Theme.of(context).textTheme;
         return Scaffold(
           appBar: AppBar(
@@ -131,7 +102,7 @@ class PerfumeDetailScreen extends ConsumerWidget {
           ),
           floatingActionButton: GlowButton(
             variant: GlowButtonVariant.tangerine,
-            onPressed: () => _addBottle(context, ref),
+            onPressed: () => showAddBottleSheet(context, ref, perfumeId),
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -149,6 +120,10 @@ class PerfumeDetailScreen extends ConsumerWidget {
               AppTokens.spacingMd,
             ),
             children: [
+              for (final d in decisions) ...[
+                SampleDecisionCard(bottle: d),
+                const SizedBox(height: AppTokens.spacingMd),
+              ],
               Row(
                 children: [
                   PerfumeBadge(color: perfumeColor(p.mainAccord)),
@@ -192,7 +167,7 @@ class PerfumeDetailScreen extends ConsumerWidget {
                   footer: BottleUsageSection(
                     bottle: b,
                     extraActions: [
-                      if (b.isActive)
+                      if (b.isActive && b.isFull)
                         OutlinedButton.icon(
                           onPressed: () => showSellBottleSheet(context, b),
                           icon: const Icon(Icons.sell_outlined),
@@ -235,9 +210,19 @@ class BottleCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
-                  'Botol ${formatMl(b.sizeMl)}',
-                  style: text.titleSmall,
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        '${b.isFull ? 'Botol' : b.kind.label} ${formatMl(b.sizeMl)}',
+                        style: text.titleSmall,
+                      ),
+                    ),
+                    if (b.isSmall) ...[
+                      const SizedBox(width: AppTokens.spacingSm),
+                      KindBadge(b.kind),
+                    ],
+                  ],
                 ),
               ),
               Chip(label: Text(b.status.label)),

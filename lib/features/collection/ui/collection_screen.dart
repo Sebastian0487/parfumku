@@ -9,6 +9,7 @@ import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/glow_button.dart';
 import '../../../core/widgets/glow_card.dart';
 import '../domain/collection_grouping.dart';
+import 'kind_badge.dart';
 import 'perfume_badge.dart';
 import 'remaining_bar.dart';
 
@@ -21,6 +22,7 @@ class CollectionScreen extends ConsumerStatefulWidget {
 
 class _CollectionScreenState extends ConsumerState<CollectionScreen> {
   bool _showActive = true;
+  bool _smallOnly = false;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +54,11 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => EmptyState(message: 'Gagal memuat koleksi: $e'),
         data: (bottles) {
-          final groups = groupByPerfume(bottles, active: _showActive);
+          final groups = groupByPerfume(
+            bottles,
+            active: _showActive,
+            smallOnly: _smallOnly,
+          );
           return ListView(
             padding: const EdgeInsets.fromLTRB(
               AppTokens.gutter,
@@ -70,10 +76,22 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                 onSelectionChanged: (s) =>
                     setState(() => _showActive = s.first),
               ),
-              const SizedBox(height: AppTokens.spacingMd),
+              const SizedBox(height: AppTokens.spacingSm),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: FilterChip(
+                  key: const Key('smallOnlyChip'),
+                  label: const Text('Sampel & dekan'),
+                  selected: _smallOnly,
+                  onSelected: (v) => setState(() => _smallOnly = v),
+                ),
+              ),
+              const SizedBox(height: AppTokens.spacingSm),
               if (groups.isEmpty)
                 EmptyState(
-                  message: _showActive
+                  message: _smallOnly
+                      ? 'Belum ada sampel atau dekan.'
+                      : _showActive
                       ? 'Belum ada parfum. Tambah parfum pertama Anda.'
                       : 'Belum ada botol yang habis atau terjual.',
                 ),
@@ -127,6 +145,10 @@ class _PerfumeCard extends StatelessWidget {
                   ),
                 for (final b in group.bottles) ...[
                   const SizedBox(height: AppTokens.spacingSm),
+                  if (b.isSmall) ...[
+                    KindBadge(b.kind),
+                    const SizedBox(height: AppTokens.spacingXs),
+                  ],
                   if (b.isActive)
                     RemainingBar(b)
                   else

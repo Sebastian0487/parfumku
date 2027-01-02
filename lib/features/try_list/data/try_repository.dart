@@ -38,6 +38,20 @@ class TryRepository {
     );
   }
 
+  /// Simpan putusan untuk parfum katalog; menambahkannya ke daftar coba bila
+  /// belum ada. Catatan yang sudah ada dipertahankan.
+  Future<void> decide(int catalogId, TryVerdict verdict) async {
+    await add(catalogId);
+    final row = await (_db.select(
+      _db.tryItems,
+    )..where((t) => t.catalogId.equals(catalogId))).getSingle();
+    await setVerdict(row.id, verdict, note: row.note);
+  }
+
+  Future<void> markBoughtByCatalog(int catalogId) =>
+      (_db.update(_db.tryItems)..where((t) => t.catalogId.equals(catalogId)))
+          .write(TryItemsCompanion(boughtAt: Value(DateTime.now())));
+
   Future<void> markBought(int id) =>
       (_db.update(_db.tryItems)..where((t) => t.id.equals(id))).write(
         TryItemsCompanion(boughtAt: Value(DateTime.now())),

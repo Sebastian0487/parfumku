@@ -35,7 +35,7 @@ List<CostPerUse> costPerUse(
   }
   final rows = [
     for (final b in bottles)
-      if (b.purchasePrice != null && b.purchasePrice! > 0)
+      if (b.isFull && b.purchasePrice != null && b.purchasePrice! > 0)
         CostPerUse(
           bottle: b,
           price: b.purchasePrice!,

@@ -22,7 +22,7 @@ List<IdleBottle> findIdleBottles(
   final threshold = DateTime(now.year, now.month - idleMonths, now.day);
   final result = <IdleBottle>[];
   for (final b in bottles) {
-    if (!b.isActive) continue;
+    if (!b.isActive || !b.isFull) continue;
     if (b.ignoredUntil != null && b.ignoredUntil!.isAfter(now)) continue;
     final reference = b.lastUsedAt ?? b.startedAt;
     if (reference.isAfter(threshold)) continue;

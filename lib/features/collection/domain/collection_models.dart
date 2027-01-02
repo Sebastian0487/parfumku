@@ -12,6 +12,21 @@ enum BottleStatus {
       BottleStatus.values.firstWhere((s) => s.name == name);
 }
 
+/// Jenis wadah: botol penuh, dekan (isi ulang kecil), atau sampel (vial/tester).
+enum BottleKind {
+  full('Botol penuh'),
+  decant('Dekan'),
+  sample('Sampel');
+
+  const BottleKind(this.label);
+  final String label;
+
+  static BottleKind fromName(String name) => BottleKind.values.firstWhere(
+    (k) => k.name == name,
+    orElse: () => BottleKind.full,
+  );
+}
+
 class BottleSnapshot {
   const BottleSnapshot({
     required this.bottleId,
@@ -25,6 +40,7 @@ class BottleSnapshot {
     required this.remainingMl,
     required this.mlPerSpray,
     required this.status,
+    this.kind = BottleKind.full,
     required this.startedAt,
     this.lastUsedAt,
     this.ignoredUntil,
@@ -46,6 +62,7 @@ class BottleSnapshot {
   final double remainingMl;
   final double mlPerSpray;
   final BottleStatus status;
+  final BottleKind kind;
   final DateTime startedAt;
   final DateTime? lastUsedAt;
   final DateTime? ignoredUntil;
@@ -56,6 +73,11 @@ class BottleSnapshot {
   final Map<NoteLayer, List<String>> notes;
 
   bool get isActive => status == BottleStatus.active;
+
+  bool get isFull => kind == BottleKind.full;
+
+  /// Dekan atau sampel.
+  bool get isSmall => kind != BottleKind.full;
 
   double get remainingFraction => sizeMl <= 0 ? 0 : remainingMl / sizeMl;
 

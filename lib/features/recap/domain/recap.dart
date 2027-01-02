@@ -197,11 +197,13 @@ Recap buildRecap({
     aromaSentence: families.isEmpty ? null : dnaSentence(families, time),
     wearTime: time,
     bought: bottles
+        .where((b) => b.isFull)
         .where((b) => period.contains(b.purchaseDate ?? b.startedAt))
         .length,
     emptied: bottles
         .where(
           (b) =>
+              b.isFull &&
               b.status == BottleStatus.empty &&
               b.lastUsedAt != null &&
               period.contains(b.lastUsedAt!),
